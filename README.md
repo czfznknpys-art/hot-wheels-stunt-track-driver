@@ -2,6 +2,8 @@
 
 I wanted to play the original PC game on a PS Vita. That meant figuring out how the English version of `STUNT.EXE` worked, from the way the game plays its track videos to how it counts your crashes at the end of a race. The result is a C port that also runs on Linux and in a browser.
 
+**[Play in the browser (private Site)](https://stunt-track-driver-web.icynorth17.chatgpt.site)** · [Run the web player locally](source/web/README.md)
+
 **[Install on PS Vita](source/vita/README.md#install)**
 
 You'll need a homebrew-enabled Vita with VitaShell and a copy of the English PC game. The VPK installs the app. The tracks, movies and sounds come from your disc. The guide walks you through building the VPK, getting the files off the disc and copying everything over USB or FTP.
@@ -48,10 +50,10 @@ python3 source/vita/prepare.py "/path/to/disc.iso" STUNT
 **In a browser**, start a local server with Python.
 
 ```sh
-python3 -m http.server 8088 --bind 127.0.0.1 --directory build/browser
+python3 build/browser/play.py "$PWD/STUNT"
 ```
 
-Open [localhost:8088](http://localhost:8088) and choose your `STUNT` folder when prompted.
+The launcher opens the game automatically at [127.0.0.1](http://127.0.0.1:8197/). Leave it running while you play.
 
 ## Decompilation
 

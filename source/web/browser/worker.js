@@ -35,19 +35,69 @@ function persist(){
  tx.objectStore('saves').put(now,profile)
  previous=now
 }
-// WORKERFS reads synchronously. Keep only the current video in the worker.
-let currentVideo
+// WORKERFS reads synchronously. Retain only two chunks of the current movie.
+const blocks=new Map()
+const blockSize=4194304
+// A hosted chunk is either raw or a shorter LZ4 block.
+function unpack(input,size){
+ const src=new Uint8Array(input),dst=new Uint8Array(size)
+ let i=0,j=0
+ function length(n){
+  if(n===15){
+   let b
+   do{
+    if(i>=src.length)throw Error('Incomplete length')
+    b=src[i++];n+=b
+   }while(b===255)
+  }
+  return n
+ }
+ while(i<src.length){
+  const token=src[i++],n=length(token>>4)
+  if(i+n>src.length || j+n>size)throw Error('Invalid literals')
+  dst.set(src.subarray(i,i+n),j);i+=n;j+=n
+  if(i===src.length)break
+  if(i+2>src.length)throw Error('Missing distance')
+  const distance=src[i++]|src[i++]<<8
+  const end=j+length(token&15)+4
+  if(!distance || distance>j || end>size)throw Error('Invalid video match')
+  while(j<end){dst[j]=dst[j-distance];j++}
+ }
+ if(j!==size)throw Error('Incomplete video')
+ return dst
+}
+function block(url,index,size){
+ const split=url.startsWith('media/')
+ const key=split?url+'-'+index:url
+ if(!blocks.has(key)){
+  const req=new XMLHttpRequest()
+  req.open('GET',key,false)
+  req.responseType=split?'arraybuffer':'blob'
+  req.send()
+  const expected=split?Math.min(blockSize,size-index*blockSize):size
+  if(req.status!==200)throw Error('Missing track video')
+  let data=req.response
+  if(split)data=new Blob([data.byteLength<expected?unpack(data,expected):data])
+  if(data.size!==expected)
+   throw Error('Unable to load track video. Retry the race.')
+  if(!split)blocks.clear()
+  if(blocks.size===2)blocks.delete(blocks.keys().next().value)
+  blocks.set(key,data)
+ }
+ return blocks.get(key)
+}
 function videoFile({url,size}){
  return {size,slice(start,end){
-  if(currentVideo?.url!==url){
-   const req=new XMLHttpRequest()
-   req.open('GET',url,false)
-   req.responseType='blob'
-   req.send()
-   if(req.status!==200||req.response.size!==size)throw Error('Incomplete track video. Please retry.')
-   currentVideo={url,blob:req.response}
+  if(!url.startsWith('media/'))return block(url,0,size).slice(start,end)
+  const parts=[]
+  end=Math.min(size,end)
+  while(start<end){
+   const index=Math.floor(start/blockSize)
+   const base=index*blockSize
+   parts.push(block(url,index,size).slice(start-base,end-base))
+   start=base+blockSize
   }
-  return currentVideo.blob.slice(start,end)
+  return parts.length===1?parts[0]:new Blob(parts)
  }}
 }
 async function mount(files){

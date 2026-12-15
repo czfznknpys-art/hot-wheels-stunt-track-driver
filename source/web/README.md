@@ -20,3 +20,14 @@ Use Enter to select, arrows or WASD to drive, Z/X or Q/E to roll and Escape to p
 Auto layout checks screen segments and device posture. On a folded display, the game sits above the controls. If your browser hides the fold, choose Folded for a half-screen split. Standard restores the usual touch or keyboard view. The browser remembers your selection. See [Safari feature flags](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) for Device Posture and Viewport Segments on iPhone Duo.
 
 With the local server running and Playwright, Chromium, Firefox and WebKit installed, run `node source/web/tests/layout.cjs` from the repository root. These layout tests use simulated segments and require no disc files.
+
+## Private static build
+
+Install the LZ4 shared library for the packaging step. To prepare a private deployment with automatic loading, first run the browser build above. From the repo root, use a clean output directory and the SHA256SUMS manifest from the prepared game data.
+
+```sh
+cc -O3 -I source source/web/hosted/reduce.c -o build/reduce
+python3 source/web/hosted/prepare.py "/path/to/StuntTrackDriver" build/reduce build/private-site
+```
+
+The generated directory contains game assets. Keep it private and out of source control. This version samples each racing background in 3×3 blocks to save space. Original timing, course data, car rendering, menus, intro, ending and custom track footage are preserved. The local launcher uses the full-resolution assets.

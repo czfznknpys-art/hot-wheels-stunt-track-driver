@@ -129,6 +129,17 @@ int jam_read(Jam *j, JamMode mode, unsigned index) {
         if (kind==0) {
             unsigned slot=mode==JAM_ALTERNATE ? index&1 : 0;
             if (n!=(size_t)j->width*j->height) return 0;
+#ifdef __EMSCRIPTEN__
+            /* Hosted preview. Expand one palette index per 3x3 block. */
+            if (codec == 0x33424557u) {
+                unsigned stride=(j->width+2)/3;
+                if (total-16 != stride*((j->height+2)/3)) return 0;
+                for (unsigned y=0; y<j->height; ++y)
+                    for (unsigned x=0; x<j->width; ++x)
+                        j->slot[slot][y*j->width+x]=p[y/3*stride+x/3];
+                return 1;
+            }
+#endif
             return decode(p,total-16,j->slot[slot],j->slot[slot^1],n,codec);
         }
         if (kind==2) {
