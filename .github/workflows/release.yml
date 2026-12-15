@@ -1,0 +1,38 @@
+name: Publish platform releases
+on:
+  push:
+    branches: [main]
+    paths: ['releases/notes/*.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: platform-releases
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish new versioned packages with their changelogs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for notes in releases/notes/*.md; do
+            tag=$(basename "$notes" .md)
+            [[ "$tag" =~ ^(web|vita)-v[0-9]+\.[0-9]+\.[0-9]+-alpha$ ]] || exit 1
+            if gh release view "$tag" >/dev/null 2>&1; then continue; fi
+            version=${tag#*-}
+            case "$tag" in
+              vita-*) platform='PS Vita'; asset="releases/STUNT-$version.vpk";;
+              web-*) platform='Web'; asset="releases/STUNT-Web-$version.zip";;
+            esac
+            unzip -tq "$asset"
+            checksum=$(basename "$asset").sha256
+            (cd releases && sha256sum "$(basename "$asset")") > "$checksum"
+            gh release create "$tag" "$asset" "$checksum" --target "$GITHUB_SHA" \
+              --title "Stunt Track Driver · $platform $version" --prerelease --notes-file "$notes"
+          done
