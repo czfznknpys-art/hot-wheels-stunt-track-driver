@@ -15,8 +15,9 @@ static unsigned tap(int x,int y){
     switch(a.page){
     case TITLE:
         if(x>445)a.choice=y<193?1:y<350?2:0;
-        else if(back)a.choice=3;
+        else if(back || (x>=107 && x<208 && y>=409 && y<464))a.choice=3;
         else if(y<380)a.choice=0;
+        else return 0;
         return UI_OK;
     case PRIX:return back?UI_BACK:UI_OK;
     case TRACKS:

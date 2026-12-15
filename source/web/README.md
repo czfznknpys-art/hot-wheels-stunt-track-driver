@@ -1,5 +1,9 @@
 # Play in a browser
 
+**[Play online](https://stunt-track-driver-web.icynorth17.chatgpt.site)**
+
+## Run locally
+
 Install Emscripten, Node.js, GNU Make and Python 3. From the repository root, run
 
 ```sh

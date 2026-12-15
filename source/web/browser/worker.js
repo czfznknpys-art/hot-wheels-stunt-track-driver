@@ -1,5 +1,5 @@
 'use strict'
-importScripts('game.js?v=9')
+importScripts('game.js?v=10')
 let engine, db, profile, previous, pending=0, page=10, due, stopped=false
 const held=new Set(), pulses=new Set(), events=[]
 const keys={up:1,w:1,front:4096,down:2,s:2,back:8192,left:4,a:4,right:8,d:8,
@@ -163,7 +163,7 @@ function tick(){
  }catch(error){fail(error)}
 }
 async function boot(files){
- engine=await createStunt()
+ engine=await createStunt({locateFile:path=>path+"?v=10"})
  await mount(files)
  if(!engine._browser_open())
   throw new Error('Missing or incompatible data.')

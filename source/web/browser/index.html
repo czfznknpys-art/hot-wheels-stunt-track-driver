@@ -331,7 +331,7 @@ function launch(files){
 
  loadMessage.textContent='Opening game files…'
  try{
-  const current=worker=new Worker('worker.js?v=9')
+  const current=worker=new Worker('worker.js?v=10')
   current.onerror=e=>{
    if(worker===current)fail(e.message || 'Could not start the game worker.')
   }

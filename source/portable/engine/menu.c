@@ -18,7 +18,7 @@ static void port_credit(void)
         for (int y=0; y<14; ++y) for (int x=0; x<300; ++x) {
             unsigned a=(credit_ink[y][x/2] >> ((x&1)?0:4)) & 15;
             if (!a) continue;
-            if (!pass) a=a*2/3;
+            if (!pass) a=a/3;
             uint32_t *pixel=&canvas[(y+390+shift)*640+213+x+shift];
             unsigned color=0xff000000u;
             for (int bit=0; bit<24; bit+=8) {
@@ -95,8 +95,8 @@ static void title(const App *a)
     if(a->choice==4)label("EXIT",143,451,1);
 #else
     if (touch_layout()) {
-        rect(1,409,87,58,NAVY);
-        label("CREDITS",44,438,a->choice==3);
+        /* Keep the door visible. The web player uses it for credits. */
+        label("CREDITS",153,436,a->choice==3);
     } else {
         sprite("EXIT", a->choice == 4, 52, 436);
     }
@@ -107,15 +107,14 @@ static void title(const App *a)
     label("CREDITS",57,352,a->choice==3);
     if(a->choice==4)label("EXIT",87,451,1);
 #else
-    rect(89, 381, 348, 54, NAVY);
-    rect(89, 381, 348, 3, GOLD);
-    text_at(options[a->choice], 263, 409, 3, GOLD);
     if (touch_layout()) {
-        ribbon("GRAND PRIX",547,168,71,a->choice==1);
-        ribbon("BUILD A TRACK",540,330,85,a->choice==2);
-        ribbon("PRACTICE",533,461,61,a->choice==0);
-        label("TAP A MODE TO PLAY",263,455,0);
+        label("GRAND PRIX",547,188,a->choice==1);
+        label("BUILD A TRACK",546,334,a->choice==2);
+        label("PRACTICE",541,463,a->choice==0);
     } else {
+        rect(89, 381, 348, 54, NAVY);
+        rect(89, 381, 348, 3, GOLD);
+        text_at(options[a->choice], 263, 409, 3, GOLD);
         label(PROMPT_TITLE, 263, 455, 0);
     }
 #endif

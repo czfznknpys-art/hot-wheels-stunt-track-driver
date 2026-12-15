@@ -1,38 +1,48 @@
-# Stunt Track Driver for Vita
-
-This is a playable engineering candidate for the English Windows disc. The original dashboard uses MENU.ASP for the segmented timer, speed bar and logo animation. Practice counts up and Grand Prix counts down. Results display whole seconds.
-
-The native Vita app uses the recovered C game logic, software rendering, disc artwork and movies. STNT00001 is a local test ID. The VPK contains the application and LiveArea files only. No firmware, Sony modules, PC executable or retail game data are bundled.
+# Stunt Track Driver for PS Vita
 
 ## Install
 
-You need a homebrew-enabled PS Vita with VitaShell, about 500 MiB free on `ux0:`, and two items on your computer.
+**Do I need the ISO on my Vita?** No. You only use the English PC disc image once, on your computer, to make a folder called `STUNT`. The Vita reads that folder directly. If you already have a prepared folder with `DATA`, `MENUDATA/GARAGE.BIN` and `SAVES`, [skip the extraction](#transfer-with-vitashell).
 
-- **STUNT.vpk** installs the app.
-- **The prepared STUNT folder** supplies the game data and saves.
+You'll need a homebrew-enabled Vita with VitaShell, at least 500 MiB free on `ux0:`, and a computer. The **VPK** installs the app. The **STUNT folder** supplies the game files. You need both.
 
-If you already have both, skip to [Transfer with VitaShell](#transfer-with-vitashell). The GitHub source ZIP contains neither. Run the commands below from the repository root.
+**Updating an existing install?** Back up `ux0:data/STUNT/SAVES`, then install the new VPK over the old one. Keep your existing game folder.
 
 ### Get the VPK
 
-To build it on Linux, install [VitaSDK](https://vitasdk.org/), GNU Make and Python 3. Set `VITASDK` to your SDK directory, then run
+Open the [Vita release](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/tag/vita-v0.0.10-alpha). Under **Assets**, download **[STUNT-v0.0.10-alpha.vpk](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/download/vita-v0.0.10-alpha/STUNT-v0.0.10-alpha.vpk)**. You can leave the filename as it is. The `.sha256` file is an optional checksum.
 
-```sh
-make vita
-```
+<details>
+<summary>Prefer to build your own VPK?</summary>
 
-The installer will be at `build/vita/STUNT.vpk`. You can skip the SDK setup if you already have the installer.
+On Linux, install VitaSDK, GNU Make and Python 3. Set `VITASDK` to the SDK directory and run `make vita` in the repo root. The installer will be at `build/vita/STUNT.vpk`.
+
+</details>
 
 ### Prepare your game data
 
-If you already have a prepared folder with `MENUDATA/GARAGE.BIN`, skip this step. Otherwise use your English PC disc ISO or a ZIP containing the ISO. With Python 3.12, run
+1. Use the **1998 English Windows CD-ROM**. You can Google `Hot Wheels Stunt Track Driver 1998 English PC ISO` to identify the right edition. Use a disc image you own or have permission to use. This repository doesn't host the ISO or the original game data.
+2. Download the [source ZIP](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/archive/refs/heads/main.zip) and extract it. Open the folder containing `README.md` and `source`.
+3. Put a copy of your disc image in that folder and name it `disc.iso`. A ZIP containing exactly one ISO also works. In that case, use `disc.zip` instead of `disc.iso` in the commands below.
+4. Install [Python 3.12](https://www.python.org/downloads/) and open a terminal in that folder. Allow about 1.5 GB of free space on your computer for extraction.
 
-```sh
-python3 -m pip install pycdlib==1.23.0
-python3 source/vita/prepare.py "/path/to/disc.iso" STUNT
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pycdlib==1.23.0
+.\.venv\Scripts\python.exe source/vita/prepare.py disc.iso STUNT
 ```
 
-On Windows, use `py -3.12` in place of `python3`. Replace the example path with your disc image. The script checks the executable and creates a **new** STUNT folder. It refuses to overwrite an existing folder.
+**macOS or Linux Terminal**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install pycdlib==1.23.0
+.venv/bin/python source/vita/prepare.py disc.iso STUNT
+```
+
+Look for **245 files extracted** and a new `STUNT` folder. The script checks the English executable and refuses to overwrite existing folders. If you see `Unexpected STUNT.EXE version`, check your disc edition. If `STUNT` already exists, move it somewhere safe before trying again.
 
 ### Transfer with VitaShell
 
@@ -47,7 +57,7 @@ Check the layout in VitaShell before installing.
 
 ```text
 ux0:/
-├── STUNT.vpk
+├── STUNT-v0.0.10-alpha.vpk
 └── data/
     └── STUNT/
         ├── DATA/
@@ -58,7 +68,7 @@ ux0:/
 
 ### Install and launch
 
-1. In VitaShell, open `ux0:`, select `STUNT.vpk` and press the confirm button. Accept the installation prompt.
+1. In VitaShell, open `ux0:`, select your `.vpk` file and press the confirm button. Accept the installation prompt.
 2. Return to the home screen, open **Stunt Track Driver** and select **Start**.
 3. Press **Cross** to skip the intro. Choose **Practice**, then select a course and car to check the installation.
 
