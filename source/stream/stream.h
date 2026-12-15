@@ -44,5 +44,6 @@ typedef struct {
 
 /* Software output. Sample table and optional stream borrowed for device lifetime. */
 int sound_init(SoundDevice *, uint32_t rate, const AudioClip *bank, int count, SoundStream *music);
+void sound_levels(unsigned master,unsigned music,unsigned effects);
 void sound_render(SoundDevice *, int16_t *stereo, size_t frames);
 #endif

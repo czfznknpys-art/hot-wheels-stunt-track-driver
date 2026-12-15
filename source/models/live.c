@@ -69,11 +69,11 @@ void car_unload(void)
     current=-1;
 }
 
-static void render_car(uint8_t *rgba,int width,int height,int x,int y,int pitch,
+static int raster_car(int width,int height,int x,int y,int pitch,
                        int roll,int yaw,float depth,int focal,int recenter)
 {
-    if(!rgba || current<0 || width<1 || width>640 || height<1 || height>480 ||
-       depth<1) return;
+    if(current<0 || width<1 || width>640 || height<1 || height>480 ||
+       depth<1) return 0;
     ModelSurface surface={&cars,coverage,width,height,0};
     memset(coverage,0,(size_t)width*height);
     instances_clear(&view);
@@ -88,6 +88,31 @@ static void render_car(uint8_t *rgba,int width,int height,int x,int y,int pitch,
     if(recenter) for(int k=0;k<3;k++) o->offset[k]=-center[k];
     scene_render(&view,&cars,0);
     scene_draw(&view,NULL,raster_face,&surface);
+    return 1;
+}
+
+/* The indexed surface is valid until the next car render. */
+const uint8_t *car_pose_indices(const int pose[6],uint32_t colors[256])
+{
+    if(!raster_car(640,480,pose[0],pose[1],pose[2],pose[3],pose[4],pose[5],1000,0))
+        return NULL;
+    const uint8_t *rgb=cars.slots[current].palette;
+    colors[0]=0;
+    for(int i=1;i<256;i++){
+        uint32_t c=0xff000000u;
+        for(int k=0;k<3;k++){
+            unsigned v=rgb[3*i+k];
+            c|=(((v<<2)|(v>>4))&255u)<<(8*k);
+        }
+        colors[i]=c;
+    }
+    return coverage;
+}
+
+static void render_car(uint8_t *rgba,int width,int height,int x,int y,int pitch,
+                       int roll,int yaw,float depth,int focal,int recenter)
+{
+    if(!rgba || !raster_car(width,height,x,y,pitch,roll,yaw,depth,focal,recenter))return;
     const uint8_t *rgb=cars.slots[current].palette;
     for(int j=0;j<width*height;j++) if(coverage[j]) {
         const uint8_t *color=rgb+3*coverage[j];

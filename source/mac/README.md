@@ -1,6 +1,6 @@
 # Build on macOS
 
-You can use the same SDL2 target as the Linux build to compile a native Mac executable. I haven't tested this on a Mac yet.
+You can use the same SDL2 target as the Linux build to compile a native Mac executable.
 
 Open Terminal and run `xcode-select --install` if you don't already have Apple's Command Line Tools. Once the installer finishes, install [Homebrew](https://brew.sh/) if you need it, then grab the build tools.
 
@@ -26,3 +26,15 @@ gmake -j4 mac
 ```
 
 Once you've [prepared the game data](../../README.md#get-the-files-from-your-disc), run `./build/mac/stunt "$PWD/STUNT"` from the repo root.
+
+## Install the Mac application
+
+Place your prepared DATA, MENUDATA and SAVES directories in
+`~/Library/Application Support/StuntTrackDriver/`. Run `sh source/mac/install.sh`
+from the repository root with Homebrew SDL2 and GNU Make installed.
+Open **Hot Wheels - Stunt Track Driver** in your user Applications folder.
+
+The Mac target uses its own keyboard prompts. Use the arrow keys and Return
+to choose a mode, Esc to go back, Delete to open trophies from the title
+screen, and T to select Wire in Practice once unlocked. Space pauses a race.
+The Vita controls and display settings stay on the handheld.

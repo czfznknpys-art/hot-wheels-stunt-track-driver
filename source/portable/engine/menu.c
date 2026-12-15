@@ -1,4 +1,5 @@
-#include "app.h"
+#include "prompts.h"
+#include "difficulty.h"
 #include "../../stream/live.h"
 #include "../../tuning/tuning.h"
 #include <stdio.h>
@@ -52,12 +53,28 @@ static void controls(const char *back, const char *go, const char *prompt)
 static void title(const App *a)
 {
     static const char *const options[] = {
-        "PRACTICE", "GRAND PRIX", "BUILD A TRACK", "CREDITS", "EXIT"
+        "PRACTICE", "GRAND PRIX", "BUILD A TRACK", "CREDITS", "EXIT", "SETTINGS"
     };
     background("HWTITLE");
     sprite("TITL_TRO", a->choice == 1, 552, 102);
     sprite("TITL_TRK", a->choice == 2, 548, 268);
     sprite("TITL_FLG", a->choice == 0, 530, 400);
+#if defined(__vita__) || defined(TEST_VITA_MENU)
+    for(int row=0;row<3;row++){
+        int id=title_order[3+row],chosen=a->choice==id;
+        int y=SETTINGS_Y+row*TITLE_STEP;
+        rect(SETTINGS_X,y,SETTINGS_W,SETTINGS_H,chosen?RED:NAVY);
+        rect(SETTINGS_X,y+SETTINGS_H-3,SETTINGS_W,3,chosen?GOLD:RED);
+        label(options[id],SETTINGS_X+SETTINGS_W/2,y+SETTINGS_H/2,chosen);
+    }
+    rect(160,381,277,54,NAVY);
+    rect(160,381,277,3,GOLD);
+    text_at(options[a->choice],298,409,3,GOLD);
+    ribbon("GRAND PRIX",547,168,71,a->choice==1);
+    ribbon("BUILD A TRACK",540,330,85,a->choice==2);
+    ribbon("PRACTICE",533,461,61,a->choice==0);
+    label("TAP OR PRESS X",298,455,0);
+#else
     if (touch_layout()) {
         rect(1,409,87,58,NAVY);
         label("CREDITS",44,438,a->choice==3);
@@ -73,8 +90,9 @@ static void title(const App *a)
         ribbon("PRACTICE",533,461,61,a->choice==0);
         label("TAP A MODE TO PLAY",263,455,0);
     } else {
-        label("D-PAD  CHOOSE     X  SELECT", 263, 455, 0);
+        label(PROMPT_TITLE, 263, 455, 0);
     }
+#endif
 }
 
 static void tracks(const App *a)
@@ -92,10 +110,10 @@ static void tracks(const App *a)
             frame = 3;
         sprite(art[i], frame, xy[i][0], xy[i][1]);
     }
-    if (a->available[6] || a->choice == 6)
-        label("WIRE", 270, 126, a->choice == 6);
+    if (a->available[5])
+        ribbon(PROMPT_WIRE, 320, 126, 114, 1);
     text_at(course_name[a->choice], 321, 409, 3, GOLD);
-    controls("SELTR_ST", "SELTR_GO", a->available[a->choice] ? "O  BACK     X  SELECT" : "LOCKED");
+    controls("SELTR_ST", "SELTR_GO", a->available[a->choice] ? PROMPT_TRACK : "LOCKED");
 }
 
 static void prix(const App *a)
@@ -129,14 +147,14 @@ static void prix(const App *a)
     if (touch_layout()) {
         label("BACK",53,369,0);
     } else {
-        label("O  BACK", 53, 369, 0);
+        label(PROMPT_BACK, 53, 369, 0);
     }
     sprite("PRIX_STP", 0, 50, 426);
     sprite("PRIX_GO", 0, 585, 426);
     if (touch_layout()) {
         label("NEXT",546,368,1);
     } else {
-        label("X  NEXT", 546, 368, 1);
+        label(PROMPT_NEXT, 546, 368, 1);
     }
 }
 
@@ -168,7 +186,7 @@ static void cars(const App *a)
     if (touch_layout()) {
         label("TAP CAR   RACE >",420,429,1);
     } else {
-        label("O BACK   X RACE", 423, 429, 1);
+        label(PROMPT_CAR, 423, 429, 1);
     }
 }
 
@@ -180,7 +198,7 @@ static void slots(const App *a)
         sprite("THMNL", a->choice == i, x, y);
         sprite("SELEDIT", 3*i + (a->choice == i), x, y);
     }
-    controls("STOP", "GO", "O  BACK     X  EDIT");
+    controls("STOP", "GO", PROMPT_SLOT);
 }
 
 static void pause_menu(const App *a)
@@ -236,7 +254,7 @@ static void result(const App *a)
         background("CONGRATF");
     for(int i=0;i<3;i++){
         rect(podium[i]-9,394,48,22,NAVY);
-        result_clock(a->times.group[group][i].time,podium[i],405,11*(i+1));
+        result_clock(medal_target(a,a->difficulty,group,i),podium[i],405,11*(i+1));
     }
     result_clock(a->info[8]/1000,130,196,0);
     if(!a->success)ribbon("TIME UP",320,136,65,1);
@@ -284,7 +302,7 @@ static void result(const App *a)
         ribbon(line,320,135,113,1);
     }
     sprite("CON_GO",0,585,426);
-    label("X  NEXT",559,375,1);
+    label(PROMPT_NEXT,559,375,1);
 }
 
 static void victory(const App *a)
@@ -294,7 +312,7 @@ static void victory(const App *a)
     text_at("GRAND PRIX", 335, 201, 3, WHITE);
     text_at("CHAMPION", 335, 257, 4, GOLD);
     sprite("CON_GO", 0, 585, 426);
-    label("X  NEXT", 559, 375, 1);
+    label(PROMPT_NEXT, 559, 375, 1);
 }
 
 void draw_menu(const App *a)
@@ -310,7 +328,7 @@ void draw_menu(const App *a)
     case VICTORY: victory(a); break;
     case CREDITS:
         background("CREDITS");
-        label("O  BACK", 320, 449, 1);
+        label(PROMPT_BACK, 320, 449, 1);
         break;
     default: return;
     }

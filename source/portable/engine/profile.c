@@ -1,5 +1,5 @@
 #include "../../race/race.h"
-#include "app.h"
+#include "difficulty.h"
 #include "../bytes.h"
 #include "../../tracks/tracks.h"
 #include <errno.h>
@@ -215,7 +215,14 @@ int profile_finish(App *a, int rolls, int flips, int spins, int points, int whee
     if (a->success) {
         Placements placements = {0};
         times_insert(&a->times, group, seconds, &placements);
-        a->medal=placements.first?1:placements.second?2:placements.third?3:0;
+        if(a->difficulty==LEVEL_HARD || a->mode==CUSTOM)
+            a->medal=placements.first?1:placements.second?2:placements.third?3:0;
+        else for(int i=0;i<3;i++){
+            if(seconds<=medal_target(a,a->difficulty,group,i)){
+                a->medal=i+1;
+                break;
+            }
+        }
     }
     return profile_save(a);
 }

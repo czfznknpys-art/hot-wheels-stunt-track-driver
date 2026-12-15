@@ -1,3 +1,4 @@
+#include "prompts.h"
 #include "app.h"
 #include "../../garage/decode.h"
 #include <inttypes.h>
@@ -23,6 +24,8 @@ static GarageData data;
 static uint8_t mask[640 * 480];
 static int slot = -1;
 static int selected;
+static int last_selected;
+static const char *last_notice;
 static const char *notice;
 
 /* Negative means an I/O error, zero means missing, positive means bytes read. */
@@ -189,7 +192,13 @@ static void draw_piece(int frame, int x, int y, int highlight) {
     sprite("PIECES", frame, left + f->width / 2, top + f->height / 2);
 }
 
+int editor_changed(void){
+    return last_selected!=selected || last_notice!=notice;
+}
+
 void editor_draw(const App *a) {
+    last_selected=selected;
+    last_notice=notice;
     const Garage *g = &a->garage;
     if (!background("GARAGE")) memset(canvas, 0, sizeof canvas);
     if (slot < 0 || slot != a->slot) {
@@ -227,7 +236,7 @@ void editor_draw(const App *a) {
         }
     } else {
         fill(0, 449, 640, 31, 0xff29180e);
-        text_at("D-PAD PICK  X ADD  SQ UNDO  START SAVE/RACE  O BACK",
+        text_at(PROMPT_BUILD,
                 320, 464, 2, 0xffffffff);
     }
 }

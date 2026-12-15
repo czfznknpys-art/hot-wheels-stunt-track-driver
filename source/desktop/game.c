@@ -67,6 +67,10 @@ void race_stats(int stats[5]) {
     stats[4] = best.wheels;
 }
 
+void race_deadline(int milliseconds){
+    target=car.target_ms=car.remaining=milliseconds;
+}
+
 void race_timed(int enabled) {
     car.timed = enabled && !car.mode;
 }

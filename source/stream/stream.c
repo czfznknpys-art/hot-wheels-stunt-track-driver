@@ -191,6 +191,15 @@ static double background_level(double mix)
     return level < 0 ? -peak : peak;
 }
 
+/* Keep user gains across bank changes. Only the mixer producer changes
+   levels, while playback consumes previously mixed PCM. */
+static double master_gain=1.0,music_gain=1.0,effects_gain=1.0;
+void sound_levels(unsigned master,unsigned music,unsigned effects){
+    master_gain=(master>100?100:master)/100.0;
+    music_gain=(music>100?100:music)/100.0;
+    effects_gain=(effects>100?100:effects)/100.0;
+}
+
 void sound_render(SoundDevice *d, int16_t *out, size_t frames)
 {
     SoundStream *s = d->music;
@@ -202,7 +211,7 @@ void sound_render(SoundDevice *d, int16_t *out, size_t frames)
     while (frames--) {
         double l = 0, r = 0;
         if (s && s->playing) {
-            l = r = s->pcm[s->cursor/2];
+            l = r = s->pcm[s->cursor/2]*music_gain;
             d->remainder += s->source.rate;
             while (d->remainder >= d->rate && s->playing) {
                 d->remainder -= d->rate;
@@ -230,8 +239,8 @@ void sound_render(SoundDevice *d, int16_t *out, size_t frames)
             size_t width = c->bits/8;
             const uint8_t *p = c->data + (v->phase/d->rate)*width;
             int sample = width == 1 ? (p[0]-128)*256 : (int16_t)(p[0]|p[1]<<8);
-            l += sample*v->left;
-            r += sample*v->right;
+            l += sample*v->left*effects_gain;
+            r += sample*v->right*effects_gain;
             v->phase += v->frequency;
             uint64_t end = c->size/width*(uint64_t)d->rate;
             if (v->phase >= end) {
@@ -243,7 +252,7 @@ void sound_render(SoundDevice *d, int16_t *out, size_t frames)
             l = background_level(l);
             r = background_level(r);
         }
-        *out++ = saturate(l);
-        *out++ = saturate(r);
+        *out++ = saturate(l*master_gain);
+        *out++ = saturate(r*master_gain);
     }
 }

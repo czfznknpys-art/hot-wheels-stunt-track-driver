@@ -3,6 +3,9 @@ OUT ?= /tmp/stunt-vita
 PREFIX := $(VITASDK)/bin/arm-vita-eabi-
 CC_ARM := $(PREFIX)gcc
 CFLAGS := -O2 -std=c11 -I../portable/engine -ffp-contract=off -Wall -Wextra -Werror -ffunction-sections -fdata-sections
+ifeq ($(PROFILE),1)
+CFLAGS += -DRACE_PROFILE
+endif
 ARMFLAGS := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard
 STUNT_ROOT := ..
 include ../portable/sources.mk
@@ -20,7 +23,7 @@ $(OUT)/libstunt.a: $(OBJ)
 	rm -f $@
 	$(PREFIX)ar rcsD $@ $^
 $(OUT)/stunt.elf: $(OUT)/main.o $(OUT)/libstunt.a
-	$(CC_ARM) $(ARMFLAGS) -Wl,-q,-Map=$@.map $< -Wl,--whole-archive $(OUT)/libstunt.a -Wl,--no-whole-archive -lm -lSceCtrl_stub -lSceDisplay_stub -lSceAudio_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -o $@
+	$(CC_ARM) $(ARMFLAGS) -Wl,-q,-Map=$@.map $< -Wl,--whole-archive $(OUT)/libstunt.a -Wl,--no-whole-archive -lm -lSceTouch_stub -lScePower_stub -lSceCtrl_stub -lSceDisplay_stub -lSceAudio_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -o $@
 	$(PREFIX)size $@
 $(OUT)/stunt.self: $(OUT)/stunt.elf
 	$(VITASDK)/bin/vita-elf-create $< $(OUT)/stunt.velf
@@ -40,7 +43,7 @@ compare: $(OUT)/stunt.elf
 stage: $(OUT)/stunt.self
 	mkdir -p $(OUT)/ux0/app/STNT00001/sce_sys
 	cp $(OUT)/stunt.self $(OUT)/ux0/app/STNT00001/eboot.bin
-	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=STNT00001 "Stunt Track Driver" $(OUT)/ux0/app/STNT00001/sce_sys/param.sfo
+	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=STNT00001 -s STITLE="Hot Wheels: Stunt Track Driver" "Hot Wheels: Stunt Track Driver" $(OUT)/ux0/app/STNT00001/sce_sys/param.sfo
 
 .PHONY: package replay extended
 package: stage
@@ -54,6 +57,6 @@ results: replay
 extended: TEST_FLAGS=-DEXTENDED
 extended: replay
 replay: $(OUT)/libstunt.a
-	$(CC_ARM) $(CFLAGS) $(ARMFLAGS) -DVITA_TEST $(TEST_FLAGS) -Inative -Wl,-q $(TEST_SOURCE) -Wl,--whole-archive $< -Wl,--no-whole-archive -lm -lSceCtrl_stub -lSceDisplay_stub -lSceAudio_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -o $(OUT)/replay.elf
+	$(CC_ARM) $(CFLAGS) $(ARMFLAGS) -DVITA_TEST $(TEST_FLAGS) -Inative -Wl,-q $(TEST_SOURCE) -Wl,--whole-archive $< -Wl,--no-whole-archive -lm -lSceTouch_stub -lScePower_stub -lSceCtrl_stub -lSceDisplay_stub -lSceAudio_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -o $(OUT)/replay.elf
 	$(VITASDK)/bin/vita-elf-create $(OUT)/replay.elf $(OUT)/replay.velf
 	$(VITASDK)/bin/vita-make-fself $(OUT)/replay.velf $(OUT)/replay.self

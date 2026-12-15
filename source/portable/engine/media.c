@@ -33,8 +33,23 @@ static FILE *open_data(const char *base, const char *extension)
     return fopen(path, "rb");
 }
 
+/* Keep only the two menu audio sources across races. The mixer takes
+   its own writable copy. Release the cache when the app closes. */
+static struct { uint8_t *bytes; size_t size; } menu_audio[2];
+
+void release_menu_audio(void){
+    for(int i=0;i<2;i++)free(menu_audio[i].bytes);
+    memset(menu_audio,0,sizeof menu_audio);
+}
+
 static int load_sound(const char *base, const char *extension, int bank)
 {
+    int cache=!strcmp(base,"MENU") && !strcmp(extension,bank?"TAD":"SAG");
+    if(cache && menu_audio[bank].bytes){
+        const uint8_t *data=menu_audio[bank].bytes;
+        size_t size=menu_audio[bank].size;
+        return bank ? live_bank(data,size) : live_init(data,size,NULL,0);
+    }
     FILE *file = open_data(base, extension);
     if (!file) return 0;
     int ok = 0;
@@ -45,7 +60,10 @@ static int load_sound(const char *base, const char *extension, int bank)
             /* The device retains its own copy of the source bytes. */
             ok = bank ? live_bank(data, size) : live_init(data, size, NULL, 0);
         }
-        free(data);
+        if(cache && ok){
+            menu_audio[bank].bytes=data;
+            menu_audio[bank].size=size;
+        }else free(data);
     }
     fclose(file);
     return ok;
@@ -85,6 +103,7 @@ int film_begin(const char *base)
     film_end();
     film.file = open_data(base, "JAM");
     if (!film.file) return 0;
+    setvbuf(film.file,NULL,_IOFBF,128*1024);
     if (fread(film.packet, 1, JAM_HEADER, film.file) != JAM_HEADER ||
         !jam_open(&film.jam, film.packet, JAM_HEADER, film.pixels, sizeof film.pixels) ||
         film.jam.width != FILM_WIDTH || film.jam.height != FILM_HEIGHT ||
@@ -123,7 +142,7 @@ static int read_frame(void)
     return jam_read(&film.jam, JAM_ALTERNATE, film.next);
 }
 
-int film_tick(unsigned tick)
+int film_draw(unsigned tick, uint32_t *wide)
 {
     if (!film.file) return 0;
     /* 00413d44 uses milliseconds * 20. Keep fractional ticks across frames. */
@@ -140,6 +159,22 @@ int film_tick(unsigned tick)
         colors[i] = 0xff000000u | rgb[0] | rgb[1] << 8 | rgb[2] << 16;
     }
     const uint8_t *src = film.jam.slot[frame & 1];
+    if(wide){
+        uint32_t line[960];
+        int last=-1;
+        for(int y=0;y<544;y++){
+            int sy=y*15/34;
+            if(sy!=last){
+                for(int x=0;x<320;x++){
+                    uint32_t c=colors[src[sy*320+x]];
+                    line[3*x]=line[3*x+1]=line[3*x+2]=c;
+                }
+                last=sy;
+            }
+            memcpy(wide+y*960,line,sizeof line);
+        }
+        return 1;
+    }
     for (int y = 0; y < FILM_HEIGHT; ++y) {
         uint32_t *row = canvas + 2 * y * 640;
         for (int x = 0; x < FILM_WIDTH; ++x) {
@@ -150,3 +185,5 @@ int film_tick(unsigned tick)
     }
     return 1;
 }
+
+int film_tick(unsigned tick){return film_draw(tick,NULL);}

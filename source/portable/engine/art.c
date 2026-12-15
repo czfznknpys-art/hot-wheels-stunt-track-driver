@@ -31,7 +31,8 @@ static Backdrop backdrops[MAX_BACKGROUNDS];
 static Sheet sheets[MAX_SHEETS];
 static unsigned backdrop_count, sheet_count;
 static size_t sheet_bytes;
-static const Backdrop *current;
+static const Backdrop *current,*decoded;
+static uint32_t background_pixels[AREA];
 static uint8_t *garage_blend, *extract;
 static uint8_t indexed[AREA], source[MAX_FRAME], alpha[MAX_FRAME];
 
@@ -80,7 +81,7 @@ void art_close(void) {
     free(garage_blend);
     free(extract);
     garage_blend = extract = NULL;
-    current = NULL;
+    current = decoded = NULL;
     sheet_bytes = sheet_count = backdrop_count = 0;
 }
 
@@ -142,7 +143,11 @@ int background(const char *name) {
     current = name ? load_background(name) : NULL;
     if (!current) return 0;
     memcpy(indexed, current->indices, AREA);
-    for (int i = 0; i < AREA; ++i) canvas[i] = current->colors[indexed[i]];
+    if(decoded!=current){
+        for(int i=0;i<AREA;i++)background_pixels[i]=current->colors[indexed[i]];
+        decoded=current;
+    }
+    memcpy(canvas,background_pixels,sizeof background_pixels);
     return 1;
 }
 

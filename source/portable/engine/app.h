@@ -8,6 +8,20 @@
 extern const char *root_path;
 extern uint32_t canvas[640*480]; /* AABBGGRR */
 enum { UI_UP=1,UI_DOWN=2,UI_LEFT=4,UI_RIGHT=8,UI_OK=16,UI_BACK=32,UI_START=64,UI_SELECT=128,UI_L=256,UI_R=512,UI_SQUARE=1024,UI_TRIANGLE=2048 };
+#if defined(__vita__) || defined(TEST_VITA_MENU)
+enum { TITLE_SETTINGS=5, TITLE_COUNT=6, SETTINGS_X=8, SETTINGS_Y=324,
+       SETTINGS_W=144, SETTINGS_H=44, TITLE_STEP=52 };
+/* Keep the original mode IDs for saved state and submenu returns. */
+static const int title_order[TITLE_COUNT]={1,2,0,TITLE_SETTINGS,3,4};
+static inline int title_move(int choice,int dir,unsigned pressed){
+    int i=0;
+    while(i<TITLE_COUNT && title_order[i]!=choice)i++;
+    if(pressed&(UI_LEFT|UI_RIGHT))return title_order[(i+3)%TITLE_COUNT];
+    return title_order[(i+dir+TITLE_COUNT)%TITLE_COUNT];
+}
+#else
+enum { TITLE_COUNT=5 };
+#endif
 enum Page {TITLE,PRIX,TRACKS,CARS,SLOTS,EDITOR,DRIVING,PAUSED,RESULT,VICTORY,INTRO,CREDITS,QUIT,OUTRO};
 enum Mode {PRACTICE,GRAND_PRIX,CUSTOM};
 typedef struct {
@@ -16,6 +30,7 @@ typedef struct {
     int choice,course,slot,car,stage; /* course 1..7 or 0 garage, slot 0..3, car model 1..12, stage 1..6 */
     int info[15],success,award,save_error; /* game_view, award=model ID or 0 */
     int medal,stars;
+    int difficulty; /* captured at race start */
     int launching,launch_tick,gear;
     unsigned race_tick;
     unsigned outro_frames,outro_due_ms;
@@ -37,12 +52,17 @@ int profile_finish(App *a,int rolls,int flips,int spins,int points,int wheel_tim
 int profile_save(App *a);
 int editor_open(App *a);
 int editor_input(App *a,unsigned pressed); /* 0 stay, 1 saved ready to select car, -1 back to slots */
+int editor_changed(void);
+int editor_idle(const App *a);
+extern int defer_finish;
+void release_menu_audio(void);
 void editor_draw(const App *a);
 int race_custom(const char *root,unsigned car,const uint8_t *pieces);
 void race_stats(int stats[5]); /* rolls,flips,spins,points,max wheel timer */
 int music_begin(const char *base); /* MENU INTRO WIN */
 void menu_sound(int id);
 int film_begin(const char *base);
+int film_draw(unsigned tick,uint32_t *wide);
 int film_tick(unsigned tick); /* 30Hz draw canvas, 1 playing, 0 done */
 void film_end(void);
 int skip_fireworks(void);
@@ -52,6 +72,7 @@ void game_instruments(int *logo,int *bar);
 void instrument(int frame,int x,int y);
 void game_launch(int gear);
 void race_timed(int enabled);
+void race_deadline(int milliseconds);
 int race_won(void);
 int preview_load(const char *,unsigned);
 int app_start(App *,const char *root,int touch);

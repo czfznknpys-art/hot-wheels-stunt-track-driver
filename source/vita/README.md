@@ -106,3 +106,24 @@ Successful preset races play their course endings (650 JAM frames across seven c
 Finish sequences use the recovered camera transforms and model depth. The playback clock follows the race interval, waits 31 ms for the first impact frame and then advances every 26 ms. The 60 Hz presentation loop gives each impact frame at least one display interval. Repeated race frames reuse the last pose so the camera stays in sync with motion. Sound selection and celebration particles share a single Watcom random stream seeded from the platform millisecond clock. Controlled tests use fixed seeds. Live runs can differ with startup timing. The replay logs in evidence cover gameplay. The four results cases in tests/results.c use controlled scores on a test profile.
 
 For isolated medal tests, use make -C source/vita results in place of replay. Run the resulting replay.self with disposable data as above. RESULTS.TXT contains the two sampled celebration hashes and the gold, silver, bronze and unplaced cases. This log matched on Vita3K, Linux and WebAssembly with seed 1.
+
+## Local trophies
+
+Press Square at the title screen to view trophies and per-track gold medals.
+Circle returns to the menu. In Practice, press Triangle to select Wire once
+Basement is unlocked.
+
+| Grade | Trophy | Goal |
+| --- | --- | --- |
+| Bronze | First Gear | Finish a standard race successfully |
+| Bronze | Airborne | Record a stunt |
+| Silver | Stunt Master | Record 50 stunts across successful races |
+| Gold | Track Champion | Finish the six main courses successfully |
+| Gold | Gold Rush | Earn a gold medal on each of the six main courses and Wire |
+| Platinum | Off the Grid | Unlock Wire, independently of other trophies |
+
+Practice and Grand Prix count. Custom courses do not. Existing Wire access
+earns Platinum on load. The original profile has no per-track medal history,
+so other progress starts with this build. The game alternates between
+`SAVES/TROPHY0.VIT` and `SAVES/TROPHY1.VIT` locally. These trophies do not sync
+to PSN. Back up both files with your game saves.

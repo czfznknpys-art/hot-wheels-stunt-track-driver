@@ -11,4 +11,5 @@ void race_draw(uint32_t *dst,int status[15],int drop);
 void race_frame(uint32_t *dst,int status[15]);
 void race_audio(int16_t out[1600]);
 void race_close(void);
+void race_load_music(void (*callback)(int));
 #endif
