@@ -28,8 +28,8 @@ def check_sfo(data):
         if name in fields or length > capacity or values+offset+length > len(data):
             raise ValueError("invalid SFO entry")
         fields[name] = data[values+offset:values+offset+length].rstrip(b"\0")
-    if fields.get("TITLE_ID") != b"STNT00001" or fields.get("APP_VER") != b"01.09":
-        raise ValueError("expected STNT00001 version 01.09")
+    if fields.get("TITLE_ID") != b"STNT00001" or fields.get("APP_VER") != b"01.10":
+        raise ValueError("expected STNT00001 version 01.10")
 
 
 def check(path):
@@ -91,4 +91,4 @@ if __name__ == "__main__":
             build(args.stage, args.vpk)
     except (OSError, ValueError, BadZipFile, ET.ParseError, struct.error) as exc:
         parser.error(str(exc))
-    print(f"OK {args.vpk} (STNT00001 01.09, {len(FILES)} allowlisted files)")
+    print(f"OK {args.vpk} (STNT00001 01.10, {len(FILES)} allowlisted files)")

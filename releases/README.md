@@ -1,3 +1,9 @@
+# Vita 0.0.10 alpha
+
+[Download Vita VPK](STUNT-v0.0.10-alpha.vpk?raw=true) · [Changelog](notes/vita-v0.0.10-alpha.md)
+
+Drag to rotate, hold to steady the car and flick to release it with momentum.
+
 # Vita 0.0.9 alpha
 
 [Download Vita VPK](STUNT-v0.0.9-alpha.vpk?raw=true) · [Changelog](notes/vita-v0.0.9-alpha.md)

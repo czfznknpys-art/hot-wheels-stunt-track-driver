@@ -16,6 +16,8 @@ all: $(OUT)/stunt.self
 $(OUT)/objects/%.o: ../%.c
 	@mkdir -p $(@D)
 	$(CC_ARM) $(CFLAGS) $(ARMFLAGS) -MMD -c $< -o $@
+# Keep the Vita entry point compact to leave room for module metadata.
+$(OUT)/main.o: CFLAGS += -Os
 $(OUT)/%.o: native/%.c
 	@mkdir -p $(@D)
 	$(CC_ARM) $(CFLAGS) $(ARMFLAGS) -MMD -c $< -o $@
@@ -43,7 +45,7 @@ compare: $(OUT)/stunt.elf
 stage: $(OUT)/stunt.self
 	mkdir -p $(OUT)/ux0/app/STNT00001/sce_sys
 	cp $(OUT)/stunt.self $(OUT)/ux0/app/STNT00001/eboot.bin
-	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=STNT00001 -s APP_VER=01.09 -s STITLE="Hot Wheels: Stunt Track Driver" "Hot Wheels: Stunt Track Driver" $(OUT)/ux0/app/STNT00001/sce_sys/param.sfo
+	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=STNT00001 -s APP_VER=01.10 -s STITLE="Hot Wheels: Stunt Track Driver" "Hot Wheels: Stunt Track Driver" $(OUT)/ux0/app/STNT00001/sce_sys/param.sfo
 
 .PHONY: package replay extended
 package: stage

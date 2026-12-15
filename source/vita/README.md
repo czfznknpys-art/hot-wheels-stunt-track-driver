@@ -76,7 +76,7 @@ Profiles alternate between SAVES/PROFILE0.VIT and PROFILE1.VIT. They preserve be
 
 * D-pad or stick navigates menus. Cross confirms and Circle goes back. Cross can skip intro and win movies.
 * Choose Practice, Grand Prix, Build a Track, Credits or Exit. Triangle on the course screen selects Wire once Basement is available.
-* With Air Touch enabled, flick the car on the front screen or swipe the rear pad during a jump. Swipe vertically for pitch or horizontally for roll. Faster flicks spin the car faster and coast longer. Slow drags make small corrections. Lift to coast, then touch again to catch the spin. Landing still depends on the angle of the car.
+* With Air Touch enabled, flick the car on the front screen or swipe the rear pad during a jump. Swipe vertically for pitch or horizontally for roll. Faster flicks spin the car faster and coast longer. Drag to set the angle directly. Hold still to stop turning. Lift to coast, then touch again to catch the spin. Landing still depends on the angle of the car.
 * With Air Stick enabled, either stick controls pitch vertically. The right stick also rolls the car horizontally. Push farther for faster rotation. The left stick still steers horizontally.
 * Steer with Left and Right or the horizontal stick. Cross or Up accelerates. Square or Down brakes. Release the accelerator after takeoff, then use Up or Down for pitch. L and R roll. Start pauses for resume, restart or quit to title.
 * In the garage, Left and Right change piece, Up and Down move by four, Cross adds and Square undoes. Start saves and continues to car selection. Circle returns to the slots.

@@ -37,6 +37,7 @@ static int throw_steps(int front,int distance){
     rear_motion(&d,155000);
     int steps=0;
     int32_t pitch=0,roll=0;
+    vita_air_step(&pitch,&roll); /* queued displacement */
     while(drag_air.roll){
         int before=drag_air.roll;
         assert(vita_air_step(&pitch,&roll)==1);
@@ -63,12 +64,16 @@ int main(void){
     d.report[1].y-=80;
     rear_motion(&d,120000);
     assert(vita_air_step(&pitch,&roll)==3 && roll<0 && pitch<0);
-    int speed=-roll;
+    assert(roll==-480 && pitch==-240);
+    int speed=-drag_air.roll;
+    /* Holding steady must not repeat a drag on a second physics tick. */
+    vita_air_step(&pitch,&roll);
+    assert(roll==-480 && pitch==-240);
     assert(speed>200 && speed>flick_speed(160,80000));
     d.reportNum=1; /* A resting grip is not a catch. */
     rear_motion(&d,140000);
     vita_air_step(&pitch,&roll);
-    assert(roll==-2*speed && -drag_air.roll<speed);
+    assert(roll==-480-speed && -drag_air.roll<speed);
     int last=roll;
     d.reportNum=2;
     rear_motion(&d,160000);
@@ -107,5 +112,23 @@ int main(void){
     assert(front_capture(3,270,310,270,310,1));
     rear_motion(&d,260000);
     assert(drag_air.caught && !drag_air.roll && !drag_air.pitch);
+    /* The same travel produces the same angle at different sample rates. */
+    for(int samples=1;samples<=4;samples++){
+        memset(&drag_air,0,sizeof drag_air);
+        front_air.active=0;
+        d=(SceTouchData){1,{{1,300,300}}};
+        rear_motion(&d,100000);
+        pitch=roll=0;
+        for(int i=1;i<=samples;i++){
+            d.report[0].x=300+120*i/samples;
+            rear_motion(&d,100000+40000*i/samples);
+        }
+        vita_air_step(&pitch,&roll);
+        assert(roll==-360 && !pitch);
+        rear_motion(&d,205000);
+        rear_motion(&(SceTouchData){0},225000);
+        vita_air_step(&pitch,&roll);
+        assert(roll==-360 && !drag_air.roll && !drag_air.caught);
+    }
     return 0;
 }
