@@ -65,7 +65,7 @@ static int decode_word(const uint8_t word[4]) {
 int bank_header_count(FILE *file) {
     uint8_t word[4] = {0};
     fseek(file, COUNT_POSITION, SEEK_SET);
-    fread(word, sizeof word, 1, file);
+    if (fread(word, sizeof word, 1, file) != 1) return 0;
     return decode_word(word);
 }
 
