@@ -270,7 +270,7 @@ long binary_load(const char *path,void *dest)
     FILE *file = fopen(path,"rb");
     if (!file) return 0;
     long n = file_length(file);
-    if (n>0) fread(dest,n,1,file);
+    if (n>0 && fread(dest,n,1,file)!=1) n=0;
     fclose(file);
     return n;
 }
