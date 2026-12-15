@@ -25,7 +25,8 @@ wasm:
 	    -sINITIAL_MEMORY=67108864 -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=4194304 \
 	    -lworkerfs.js -o $(OUT)/browser/game.js
 browser: wasm
-	cp web/browser/index.html web/browser/worker.js web/browser/layout.js web/browser/layout.css $(OUT)/browser/
+	cp $(addprefix web/browser/,index.html worker.js layout.js layout.css app.webmanifest play.py Play.command) $(OUT)/browser/
+	cp vita/livearea/icon0.png $(OUT)/browser/icon.png
 
 .PHONY: replay wasm-replay
 replay: $(OUT)/libstunt.a

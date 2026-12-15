@@ -1,17 +1,20 @@
-const {chromium, webkit} = require('playwright')
+const {chromium, firefox, webkit} = require('playwright')
 const assert = require('node:assert/strict')
 
 async function test(engine) {
   const browser = await engine.launch()
   try {
     const page = await browser.newPage({viewport:{width:860,height:820}})
-    await page.goto(process.argv[2] || 'http://127.0.0.1:8088/')
+    await page.route('**/assets.json',route=>route.fulfill({status:404}))
+    await page.goto(process.argv[2] || 'http://127.0.0.1:8197/')
+    await page.waitForSelector('#retry')
     await page.evaluate(() => {
       loader.hidden = true
       game.hidden = false
       game.append(layoutTools)
       setPage({page:6,flags:0})
     })
+    assert.equal(await page.locator('input[type=file]').count(),0)
     const layout = value => page.waitForSelector('html[data-layout='+value+']',{timeout:3000})
     await layout('keyboard')
     await page.keyboard.down('w')
@@ -43,7 +46,7 @@ async function test(engine) {
     await browser.close()
   }
 }
-test(chromium).then(()=>test(webkit)).catch(error=>{
+test(chromium).then(()=>test(firefox)).then(()=>test(webkit)).catch(error=>{
   console.error(error)
   process.exitCode=1
 })

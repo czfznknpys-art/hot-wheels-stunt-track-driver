@@ -16,7 +16,7 @@ html[data-layout=touch] body.racing #layoutTools{display:none}
  :root{--screen-end:env(viewport-segment-bottom 0 0,50dvh);--deck-start:env(viewport-segment-top 0 1,50dvh)}
 }
 html[data-layout=folded] body{padding:0;min-height:0;height:100dvh;overflow:hidden;overscroll-behavior:none}
-html[data-layout=folded] #loader{position:absolute;top:calc(var(--deck-start,50dvh) + 6px);max-height:calc(100dvh - var(--deck-start,50dvh) - 12px - env(safe-area-inset-bottom));padding:12px}
+html[data-layout=folded] #loader{position:absolute;top:calc(var(--deck-start,50vh) + 6px);top:calc(var(--deck-start,50dvh) + 6px);max-height:calc(100vh - var(--deck-start,50vh) - 20px - env(safe-area-inset-bottom));max-height:calc(100dvh - var(--deck-start,50dvh) - 20px - env(safe-area-inset-bottom));padding:12px}
 html[data-layout=folded] #loader p{margin:6px 0}
 html[data-layout=folded] main{
  --edge:max(10px,env(safe-area-inset-left),env(safe-area-inset-right));
@@ -47,3 +47,4 @@ html[data-layout=folded] main :is(.pad,#navigation) button{border-radius:14px;mi
 html[data-layout=folded] body:not(.racing) #navigation{grid-column:1/-1;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));padding-right:var(--edge)}
 #navigation button[data-k=enter]{background:#ffcf26;color:#161f43;text-shadow:none}
 html[data-layout=folded] body[data-mode=intro]:after{bottom:auto;top:calc(var(--screen-end,50dvh) - 42px)}
+#progress{width:80%;height:10px;margin-top:20px;accent-color:#ffdc37}

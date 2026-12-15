@@ -10,7 +10,7 @@ const mutable=/^(PROFILE[01]\.VIT|TRACK[0-3]\.(VIT|BAK))$/
 function fail(error){
  if(stopped)return
  stopped=true
- postMessage({type:'error',message:error?.message||'Could not read game data. Choose a prepared STUNT folder.'})
+ postMessage({type:'error',message:error?.message||'Could not read game data.'})
 }
 function request(req){
  return new Promise((resolve,reject)=>{
@@ -35,20 +35,35 @@ function persist(){
  tx.objectStore('saves').put(now,profile)
  previous=now
 }
+// WORKERFS reads synchronously. Keep only the current video in the worker.
+let currentVideo
+function videoFile({url,size}){
+ return {size,slice(start,end){
+  if(currentVideo?.url!==url){
+   const req=new XMLHttpRequest()
+   req.open('GET',url,false)
+   req.responseType='blob'
+   req.send()
+   if(req.status!==200||req.response.size!==size)throw Error('Incomplete track video. Please retry.')
+   currentVideo={url,blob:req.response}
+  }
+  return currentVideo.blob.slice(start,end)
+ }}
+}
 async function mount(files){
  const assets={DATA:[],MENUDATA:[]}, saves=[]
  let folder
- for(const {file,path} of files){
+ for(const {file,path,video} of files){
   const [base,dir,...parts]=path.split('/')
   if(!dir||!parts.length||parts.some(n=>!n||n==='.'||n==='..'))continue
   folder=base
   const name=parts.join('/')
   if(dir==='SAVES' && parts.length===1 && file.size<65536 &&
       (mutable.test(name)||/^(ONOFF|TIMES|WHEEL|CONFIG|TRACK[0-3])\.DAT$/.test(name)))saves.push([name,file])
-  else if(dir==='DATA'||dir==='MENUDATA')assets[dir].push({name,data:file})
+  else if(dir==='DATA'||dir==='MENUDATA')assets[dir].push({name,data:video?videoFile(video):file})
  }
  if(!assets.DATA.length||!assets.MENUDATA.length||!saves.length)
-  throw new Error('Choose the folder containing DATA, MENUDATA and SAVES.')
+  throw new Error('Incomplete game data on server.')
  const fs=engine.FS
  fs.mkdir('/game')
  for(const dir of ['DATA','MENUDATA']){
@@ -101,7 +116,7 @@ async function boot(files){
  engine=await createStunt()
  await mount(files)
  if(!engine._browser_open())
-  throw new Error('Missing or incompatible data. Prepare the English disc and select the STUNT folder.')
+  throw new Error('Missing or incompatible data.')
  postMessage({type:'ready'})
  due=performance.now()
  tick()
@@ -117,7 +132,7 @@ onmessage=({data:k})=>{
   const [,x,y]=k.split(' ').map(Number)
   if(x>=0&&x<640&&y>=0&&y<480)events.push(['',x,y])
  }else if(k.startsWith('-'))held.delete(k.slice(1))
- else if(Object.hasOwn(keys,k)&&!held.has(k)){
+ else if(Object.prototype.hasOwnProperty.call(keys,k)&&!held.has(k)){
   held.add(k)
   if(page===6&&drive.has(k))pulses.add(k)
   else events.push([k,-1,-1])

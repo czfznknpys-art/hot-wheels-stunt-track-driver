@@ -33,7 +33,10 @@ function setupLayout(resetInputs){
   status.textContent=folded?'Game above · controls below':coarse.matches?'Touch controls':'Keyboard and mouse'
  }
  function refresh(){requestAnimationFrame(update)}
- for(const media of [stacked,book,bent,coarse])media.addEventListener('change',refresh)
+ for(const media of [stacked,book,bent,coarse]){
+  if(media.addEventListener)media.addEventListener('change',refresh)
+  else media.addListener(refresh)
+ }
  posture?.addEventListener('change',refresh)
  window.addEventListener('resize',refresh)
  window.addEventListener('pageshow',refresh)

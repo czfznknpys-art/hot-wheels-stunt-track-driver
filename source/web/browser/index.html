@@ -4,7 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b101d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="data:,"><title>Stunt Track Driver</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png"><title>Stunt Track Driver</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(ellipse at 48% 4%,#252f46,#0a0e18 77%);color:#fff;font:600 14px system-ui;min-height:100svh;display:grid;place-items:center}
@@ -124,7 +126,7 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
  .tools:last-child{grid-template-columns:1.2fr 1fr}
  .tools button{min-width:0;font-size:clamp(10px,1.45vw,14px)}
 }
-/* Only the local folder prompt is visible until the first frame. */
+
 [hidden]{display:none!important}
 #loader{
  width:min(94vw,34rem);max-height:92dvh;padding:clamp(12px,4vh,28px) clamp(14px,5vw,36px);
@@ -139,11 +141,11 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
 }
 #loader p{margin:clamp(8px,2.5vh,18px) 0}
 #loader small{display:block;color:#c5d8ff;font-weight:500}
-#choose{
+#retry{
  min-height:44px;padding:10px 22px;background:linear-gradient(#fff176,#ffcd14 48%,#ff9d07 50%,#ffdc1c);
  border-color:#ffffcc #c7750d #8c3209 #fff591;color:#181331;text-shadow:1px 1px #ffdb48;
 }
-#choose:disabled{cursor:progress}
+#retry:disabled{cursor:progress}
 #loadMessage{font-size:13px;color:#ffe479;overflow-wrap:anywhere}
 #loadMessage:empty{display:none}
 </style>
@@ -152,11 +154,9 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
 <body>
 <section id="loader" aria-labelledby="heading">
  <h1 id="heading">Stunt Track Driver</h1>
- <p>Choose the game folder containing <b>DATA</b>, <b>MENUDATA</b> and <b>SAVES</b>.</p>
- <input id="folder" aria-label="Game folder" type="file" webkitdirectory multiple hidden>
- <button id="choose" type="button">Choose game folder</button>
- <p id="loadMessage" role="status" aria-live="polite"></p>
- <p><small>Game files stay on this device.</small></p>
+ <progress id="progress" aria-label="Loading game"></progress>
+ <p id="loadMessage" role="status" aria-live="polite">Starting engines…</p>
+ <button id="retry" type="button" hidden>Retry</button>
  <div id="layoutTools">
   <select id="layout" aria-label="Screen layout">
    <option value="auto">Auto layout</option>
@@ -205,7 +205,7 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),statusEl=document.querySelector('#status')
 const sound=document.querySelector('#sound'),down=new Map()
 const game=document.querySelector('main'),loader=document.querySelector('#loader')
-const folder=document.querySelector('#folder'),choose=document.querySelector('#choose')
+const retry=document.querySelector('#retry'),progress=document.querySelector('#progress')
 const loadMessage=document.querySelector('#loadMessage')
 let worker=null,audio,when=0,muted=false
 const gasLabel=document.querySelector('#gas strong'),brakeLabel=document.querySelector('#brake strong')
@@ -318,18 +318,17 @@ function fail(message){
  game.hidden=true
  loader.append(layoutTools)
  loader.hidden=false
- choose.disabled=false
- choose.textContent='Choose game folder'
+ retry.hidden=false
+ progress.hidden=true
  document.body.classList.remove('racing','airborne')
  delete document.body.dataset.mode
  gasLabel.textContent='GAS'
  brakeLabel.textContent='BRAKE'
- loadMessage.textContent=message || 'Could not open the game folder.'
- choose.focus({preventScroll:true})
+ loadMessage.textContent=message || 'Could not load game data.'
+ retry.focus({preventScroll:true})
 }
 function launch(files){
- choose.disabled=true
- choose.textContent='Loading…'
+
  loadMessage.textContent='Opening game files…'
  try{
   const current=worker=new Worker('worker.js?v=5')
@@ -356,25 +355,40 @@ function launch(files){
   fail(error.message)
  }
 }
-choose.onclick=()=>{
- awaken()
- folder.click()
+async function start(){
+ retry.hidden=true
+ progress.hidden=false
+ progress.removeAttribute('value')
+ loadMessage.textContent='Starting engines…'
+ try{
+  if(!window.Worker||!window.WebAssembly)throw Error('This browser needs Web Workers and WebAssembly.')
+  if(location.protocol==='file:')throw Error('Open the game with the included launcher.')
+  const response=await fetch('assets.json')
+  if(!response.ok)throw Error('Game data unavailable. Check the server and retry.')
+  const {profile,assets}=await response.json()
+  const queue=Object.entries(assets),files=[]
+  progress.max=queue.length
+  async function load(){
+   while(queue.length){
+    const [url,entry]=queue.pop()
+    const [name,size]=Array.isArray(entry)?entry:[entry,0]
+    if(size && name.endsWith('.JAM')){
+     files.push({path:profile+'/'+name,video:{url,size}})
+     continue
+    }
+    const result=await fetch(url)
+    if(!result.ok)throw Error('Unable to load '+name)
+    files.push({file:await result.blob(),path:profile+'/'+name})
+    progress.value=files.length
+    loadMessage.textContent='Loading game · '+Math.floor(100*files.length/progress.max)+'%'
+   }
+  }
+  await Promise.all(Array.from({length:4},load))
+  launch(files)
+ }catch(error){fail(error.message)}
 }
-folder.onchange=()=>{
- if(!folder.files.length || worker)return
- // WebKit drops webkitRelativePath when a File is cloned into a worker.
- const files=Array.from(folder.files,file=>({file,path:file.webkitRelativePath}))
- folder.value=''
- awaken()
- launch(files)
-}
-if(location.protocol==='file:'){
- choose.disabled=true
- loadMessage.textContent='Open this page through a local web server so the game worker can load.'
-}else if(!('webkitdirectory' in folder) || !window.Worker || !window.WebAssembly){
- choose.disabled=true
- loadMessage.textContent='Use a browser with folder selection, Web Workers and WebAssembly support.'
-}
+retry.onclick=start
+start()
 function key(e){return e.key.toLowerCase().replace('arrow','').replace(' ','space')}
 onkeydown=e=>{
  if(game.hidden||e.target.matches?.("select")||e.ctrlKey||e.altKey||e.metaKey)return
@@ -446,6 +460,15 @@ canvas.onpointerdown=e=>{
 }
 sound.onclick=()=>{awaken();muted=!muted;if(muted)stopAudio();sound.textContent=muted?'Muted':'Sound';sound.setAttribute('aria-pressed',String(!muted))}
 const full=document.querySelector('#full')
-if(!canvas.requestFullscreen)full.hidden=true
-full.onclick=()=>canvas.requestFullscreen()
+if(!document.fullscreenEnabled)full.hidden=true
+full.onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else await document.documentElement.requestFullscreen()
+ }catch{full.hidden=true}
+}
+document.addEventListener('fullscreenchange',()=>{
+ full.textContent=document.fullscreenElement?'Exit full screen':'Full screen'
+ clearKeys()
+})
 </script></body></html>

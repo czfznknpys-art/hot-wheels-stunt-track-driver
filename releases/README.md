@@ -1,3 +1,9 @@
+# Web 0.0.7 alpha
+
+[Download web build](STUNT-Web-v0.0.7-alpha.zip?raw=true) · [Launcher instructions](../source/web/README.md)
+
+Automatic startup without a file picker, on-demand track videos and full screen with touch controls. Requires Python 3 and local game data. The Vita build remains at 0.0.6.
+
 # Vita and web 0.0.6 alpha
 
 [Download Vita VPK](STUNT-v0.0.6-alpha.vpk?raw=true) · [Download web build](STUNT-Web-v0.0.6-alpha.zip?raw=true)
