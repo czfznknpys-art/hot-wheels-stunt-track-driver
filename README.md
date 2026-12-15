@@ -2,7 +2,7 @@
 
 I wanted to play the original PC game on a PS Vita. That meant figuring out how the English version of `STUNT.EXE` worked, from the way the game plays its track videos to how it counts your crashes at the end of a race. The result is a C port that also runs on Linux and in a browser.
 
-**[Play in the browser (private Site)](https://stunt-track-driver-web.icynorth17.chatgpt.site)** · [Run the web player locally](source/web/README.md)
+**[Play in the browser](https://stunt-track-driver-web.icynorth17.chatgpt.site)** · [Run the web player locally](source/web/README.md)
 
 **[Install on PS Vita](source/vita/README.md#install)**
 

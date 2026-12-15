@@ -23,13 +23,21 @@ static int car_in_air(void){
            !app.info[11] && app.info[12]>0;
 }
 
+#include "front_air.h"
+void vita_car_center(int *x,int *y);
+
 static void front_input(unsigned *held,unsigned *pressed){
     static int down,blocked,old_page,old_edit;
     SceTouchData data;
+    front_air.active=0;
     if(!touch_enabled || sceTouchPeek(SCE_TOUCH_PORT_FRONT,&data,1)<=0)return;
-    if(!data.reportNum){down=blocked=0;return;}
+    front_contacts(&data);
+    if(!data.reportNum){down=blocked=0;front_remember(&data);return;}
     if(down && (old_page!=(int)app.page || old_edit!=editing))blocked=1;
     if(blocked)return;
+    int cx=0,cy=0;
+    int gesture=config.air && !editing && car_in_air();
+    if(gesture)vita_car_center(&cx,&cy);
     int tap=!down;
     down=1;
     old_page=app.page;
@@ -51,6 +59,7 @@ static void front_input(unsigned *held,unsigned *pressed){
             y=(sy-2)*8/9;
         }
         if(app.page==DRIVING){
+            if(front_capture(data.report[i].id,x,y,cx,cy,gesture))continue;
             if(tap && y<135 && x>=240 && x<400)*pressed|=UI_START;
             *held|=drive_zone(x,y);
         }else if(tap){
@@ -58,4 +67,5 @@ static void front_input(unsigned *held,unsigned *pressed){
             return;
         }
     }
+    front_remember(&data);
 }

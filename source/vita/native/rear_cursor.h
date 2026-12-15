@@ -86,13 +86,16 @@ static int rear_input(unsigned *pressed){
     if(active!=cursor.enabled){
         cursor.down=0;cursor.blocked=1;
         if(sceTouchSetSamplingState(SCE_TOUCH_PORT_BACK,active?
-               SCE_TOUCH_SAMPLING_STATE_START:SCE_TOUCH_SAMPLING_STATE_STOP)<0)return 0;
+               SCE_TOUCH_SAMPLING_STATE_START:SCE_TOUCH_SAMPLING_STATE_STOP)<0){
+            if(driving && car_in_air())rear_motion(&(SceTouchData){0},(unsigned)sceKernelGetSystemTimeWide());
+            return 0;
+        }
         cursor.enabled=active;
     }
     if(!active)return 0;
     SceTouchData data;
     if(sceTouchPeek(SCE_TOUCH_PORT_BACK,&data,1)<=0){
-        memset(&drag_air,0,sizeof drag_air);
+        if(driving && car_in_air())rear_motion(&(SceTouchData){0},(unsigned)sceKernelGetSystemTimeWide());
         return 0;
     }
     if(driving){

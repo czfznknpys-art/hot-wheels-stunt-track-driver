@@ -8,6 +8,7 @@ typedef struct {unsigned reportNum; Finger report[6];} SceTouchData;
 static struct {int stick;} config={1};
 static int editing,airborne=1;
 static int car_in_air(void){return airborne;}
+#include "../native/front_air.h"
 #include "../native/rear_air.h"
 
 int main(void){
@@ -39,5 +40,28 @@ int main(void){
     air_stick(255,0,0);
     assert(!vita_air_step(&pitch,&roll));
     assert(flick_speed(1800,1)==480 && flick_speed(-1800,1)==-480);
+    memset(&drag_air,0,sizeof drag_air);
+    airborne=1;
+    d=(SceTouchData){1,{{4,1200,800}}};
+    front_contacts(&d);
+    assert(!front_capture(4,560,410,320,300,1)); /* gas */
+    front_remember(&d);
+    assert(!front_capture(4,320,300,320,300,1)); /* slide in */
+    assert(!front_capture(2,320,100,320,160,1)); /* pause */
+    assert(!front_capture(2,320,300,320,300,0)); /* ground */
+    assert(!front_capture(2,320,300,490,300,1)); /* away from car */
+    assert(front_capture(2,320,300,320,300,1));
+    d=(SceTouchData){1,{{2,900,300}}}; /* rear has the same ID */
+    rear_motion(&d,200000);
+    assert(front_capture(2,540,180,320,300,1)); /* leaves touch zone */
+    rear_motion(&d,220000);
+    assert(drag_air.roll<0 && drag_air.pitch<0);
+    assert(front_capture(2,570,180,320,300,0)); /* landing */
+    front_contacts(&(SceTouchData){0});
+    rear_motion(&d,240000);
+    assert(!drag_air.tracking && drag_air.roll);
+    assert(front_capture(3,270,310,270,310,1));
+    rear_motion(&d,260000);
+    assert(drag_air.caught && !drag_air.roll && !drag_air.pitch);
     return 0;
 }

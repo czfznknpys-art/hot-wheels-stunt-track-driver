@@ -1,9 +1,9 @@
 #pragma once
-/* Rear contacts are sampled at display rate. Rotation advances only when
+/* Front and rear contacts are sampled at display rate. Rotation advances only when
    the game advances physics, in 4096 units per turn. */
 typedef struct { int id,x,y; unsigned time; } AirContact;
 static struct {
-    AirContact points[SCE_TOUCH_MAX_REPORT];
+    AirContact points[SCE_TOUCH_MAX_REPORT+1];
     unsigned count,last_move;
     int owner,tracking,roll,pitch,caught;
 } drag_air;
@@ -17,11 +17,15 @@ static int flick_speed(int delta,unsigned elapsed){
 }
 
 static void rear_motion(const SceTouchData *data,unsigned now){
-    AirContact next[SCE_TOUCH_MAX_REPORT];
+    AirContact next[SCE_TOUCH_MAX_REPORT+1];
     unsigned count=0;
     int owner_present=0,new_contact=0;
-    for(unsigned i=0;i<data->reportNum && i<SCE_TOUCH_MAX_REPORT;i++){
-        int id=data->report[i].id,x=data->report[i].x,y=data->report[i].y;
+    unsigned rear=data->reportNum<SCE_TOUCH_MAX_REPORT?data->reportNum:SCE_TOUCH_MAX_REPORT;
+    for(unsigned i=0;i<rear+(unsigned)front_air.active;i++){
+        int front=i==rear;
+        int id=front?256+front_air.owner:data->report[i].id;
+        int x=front?front_air.x:data->report[i].x;
+        int y=front?front_air.y:data->report[i].y;
         AirContact p={id,x,y,now};
         unsigned j=0;
         while(j<drag_air.count && drag_air.points[j].id!=id)j++;

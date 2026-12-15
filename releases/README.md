@@ -1,8 +1,14 @@
+# Vita 0.0.8 alpha
+
+[Download Vita VPK](STUNT-v0.0.8-alpha.vpk?raw=true) · [Controls](../source/vita/README.md#settings-and-controls)
+
+Vita 01.08 adds front touchscreen flicks and catches over the airborne car. Air Touch also works from the rear pad. A finger that began on a pedal or steering control keeps its original role.
+
 # Web 0.0.8 alpha
 
 [Download local web player](STUNT-Web-v0.0.8-alpha.zip?raw=true) · [Setup](../source/web/README.md)
 
-Adds the decompilation and recompilation credit. The local player uses your original full-resolution game files. The private Site uses compact track backgrounds.
+Adds the decompilation and recompilation credit. The local player uses your original full-resolution game files. The hosted Site uses compact track backgrounds.
 
 # Vita 0.0.7 alpha
 

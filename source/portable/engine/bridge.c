@@ -18,6 +18,12 @@ static int active,delay,elapsed,pending,dirty;
 static uint8_t frame[320*240*3],overlay[640*480*4];
 static int16_t last[2];
 static int race_pose[6],pose_format;
+#ifdef __vita__
+void vita_car_center(int *x,int *y){
+    *x=race_pose[0];
+    *y=race_pose[1];
+}
+#endif
 static const uint8_t *indices;
 static uint32_t colors[256];
 
