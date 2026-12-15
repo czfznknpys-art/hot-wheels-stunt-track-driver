@@ -1,3 +1,14 @@
+# Desktop 0.0.4 alpha
+
+[Windows x64 download](STUNT-Windows-x64-v0.0.4-alpha.zip?raw=true) · [Mac install instructions](../source/mac/README.md#install-the-mac-application)
+
+Mac and Windows load the red arrow from your own MENUDATA/MOUSE.ASP.
+Click the trophy cup for Grand Prix, track pieces for the editor, or flags
+for Practice. The intro fills the window. Menus and driving retain their
+4:3 aspect ratio. The Windows archive was cross-compiled on macOS.
+
+The latest Vita build remains 0.0.3 alpha.
+
 # Version 0.0.3 alpha
 
 - [Vita VPK](STUNT-v0.0.3-alpha.vpk?raw=true) – VitaShell version 01.03. Compact title buttons, a dedicated Trophies button and the original exit door. Tested with a host rendering and input check. Hardware playtesting is pending.

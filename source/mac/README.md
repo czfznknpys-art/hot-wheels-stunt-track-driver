@@ -42,7 +42,7 @@ The Vita controls and display settings stay on the handheld.
 ### Mouse controls
 
 Click a mode, course or car to select it. Click the race button or car
-preview to start. Click the trophy banner to view progress and click again
+preview to start. Press Delete to view progress and click
 to close it. Right-click to go back. Use the scroll wheel to cycle choices.
 
 Hold the left mouse button to accelerate. Move into the left or right

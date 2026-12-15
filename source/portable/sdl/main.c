@@ -118,10 +118,22 @@ static int run(SDL_Renderer *renderer,SDL_Texture *texture,SDL_AudioDeviceID dev
         unsigned held,pressed;
         if (!poll(&held,&pressed) || !app_tick(&game,held,pressed,frame)) break;
         if (!mix(device)) return 0;
-        /* The Vita scanout has two rows and 120 columns of border on each side. */
+        SDL_Rect *src=NULL,*dst=NULL;
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+        int w,h;
+        if(SDL_GetRendererOutputSize(renderer,&w,&h)<0)return 0;
+        SDL_Rect view=desktop_view(w,h,game.page==INTRO);
+        /* INTRO.JAM has encoded black rows above and below the image. */
+        SDL_Rect active={0,45,WIDTH,441};
+        if(game.page==INTRO)src=&active;
+        dst=&view;
+#endif
         if (SDL_UpdateTexture(texture,NULL,frame+2*STRIDE+120,STRIDE*4)<0 ||
             SDL_RenderClear(renderer)<0 ||
-            SDL_RenderCopy(renderer,texture,NULL,NULL)<0) return 0;
+            SDL_RenderCopy(renderer,texture,src,dst)<0) return 0;
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+        draw_pointer(renderer,view);
+#endif
         SDL_RenderPresent(renderer);
 #ifndef STUNT_SDL_TEST
         count+=app_samples(&game)/800;
@@ -154,7 +166,13 @@ int main(int argc,char **argv) {
     if (!window) goto error;
     renderer=SDL_CreateRenderer(window,-1,SDL_RENDERER_ACCELERATED);
     if (!renderer) renderer=SDL_CreateRenderer(window,-1,SDL_RENDERER_SOFTWARE);
-    if (!renderer || SDL_RenderSetLogicalSize(renderer,WIDTH,HEIGHT)<0) goto error;
+    if(!renderer)goto error;
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+    mouse_window=window;
+    SDL_ShowCursor(SDL_ENABLE);
+#else
+    if(SDL_RenderSetLogicalSize(renderer,WIDTH,HEIGHT)<0)goto error;
+#endif
     texture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ABGR8888,
                               SDL_TEXTUREACCESS_STREAMING,WIDTH,HEIGHT);
     if (!texture || SDL_SetTextureBlendMode(texture,SDL_BLENDMODE_NONE)<0) goto error;
@@ -162,6 +180,9 @@ int main(int argc,char **argv) {
         fprintf(stderr,"Check DATA, MENUDATA and SAVES in %s\n",root);
         goto done;
     }
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+    load_pointer(renderer);
+#endif
     device=open_audio();
     if (!device) fprintf(stderr,"Audio unavailable: %s\n",SDL_GetError());
     status=run(renderer,texture,device) ? 0 : 1;
@@ -171,6 +192,10 @@ error:
     fprintf(stderr,"SDL: %s\n",SDL_GetError());
 done:
     if (device) SDL_CloseAudioDevice(device);
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+    SDL_ShowCursor(SDL_ENABLE);
+    if(pointer_art)SDL_DestroyTexture(pointer_art);
+#endif
     if (texture) SDL_DestroyTexture(texture);
     if (renderer) SDL_DestroyRenderer(renderer);
     if (window) SDL_DestroyWindow(window);

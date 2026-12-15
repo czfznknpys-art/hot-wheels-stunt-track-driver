@@ -20,7 +20,15 @@ int main(int argc,char **argv){
     assert(app_open(&game,argv[1]));
     if(game.page==INTRO)click(350,230,1);
     assert(game.page==TITLE);
-    click(360,16,1);assert(trophy_shelf_open());
+    int x=1000,y=540;
+    assert(view_point(desktop_view(2000,1080,0),&x,&y) && x==360 && y==270);
+    x=20;y=400;assert(!view_point(desktop_view(2000,1080,0),&x,&y));
+    click(360,16,1);assert(!trophy_shelf_open());
+    send_event((SDL_Event){.motion={.type=SDL_MOUSEMOTION,.x=610,.y=130}});
+    assert(game.choice==1);
+    send_event((SDL_Event){.key={.type=SDL_KEYDOWN,.keysym.scancode=SDL_SCANCODE_DELETE}});
+    send_event((SDL_Event){.key={.type=SDL_KEYUP,.keysym.scancode=SDL_SCANCODE_DELETE}});
+    assert(trophy_shelf_open());
     click(610,115,1);assert(!trophy_shelf_open() && game.page==TITLE);
     click(610,470,1);assert(game.page==TRACKS);
     click(196,241,1);assert(game.page==CARS && game.course==1);

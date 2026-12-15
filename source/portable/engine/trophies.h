@@ -100,12 +100,6 @@ static void show_book(const App *a){
         return;
     }
     if(a->page!=RESULT && a->page!=TITLE && a->page!=VICTORY)return;
-#if !defined(__vita__) && !defined(TEST_VITA_MENU)
-    if(a->page==TITLE){
-        for(int y=2;y<25;y++)for(int x=183;x<457;x++)canvas[y*640+x]=navy;
-        text_at(PROMPT_SHELF,320,14,2,ice);
-    }
-#endif
     if(!notice_ticks && notices){
         current_notice=31u-__builtin_clz(notices);
         notices&=~(1u<<current_notice);notice_ticks=90;

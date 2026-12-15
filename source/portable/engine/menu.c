@@ -85,12 +85,11 @@ static void title(const App *a)
         sprite("EXIT", a->choice == 4, 52, 436);
     }
 #if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
-    /* The artwork already identifies each mode. Highlight only its own label. */
-    ribbon("CREDITS",58,352,56,a->choice==3);
-    ribbon("GRAND PRIX",547,168,71,a->choice==1);
-    ribbon("BUILD A TRACK",540,330,85,a->choice==2);
-    ribbon("PRACTICE",533,461,61,a->choice==0);
-    ribbon(a->choice==4?"EXIT GAME":PROMPT_TITLE,278,444,141,a->choice==4);
+    label("GRAND PRIX",547,188,a->choice==1);
+    label("BUILD A TRACK",546,334,a->choice==2);
+    label("PRACTICE",541,463,a->choice==0);
+    label("CREDITS",57,352,a->choice==3);
+    if(a->choice==4)label("EXIT",87,451,1);
 #else
     rect(89, 381, 348, 54, NAVY);
     rect(89, 381, 348, 3, GOLD);
