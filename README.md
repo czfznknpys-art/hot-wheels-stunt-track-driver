@@ -1,59 +1,98 @@
-# Stunt Track Driver · Portable C
+# Hot Wheels: Stunt Track Driver
 
-A reconstruction of the English PC game with a shared C11 engine for Linux, WebAssembly and PlayStation Vita. This repository contains the portable source, Vita launcher artwork, replay inputs and validation reports. The original game data, saves, compiled releases and separate Windows matching project are excluded.
+I wanted to play the original PC game on a PS Vita. That meant figuring out how the English version of `STUNT.EXE` worked, from the way the game plays its track videos to how it counts your crashes at the end of a race. The result is a C port that also runs on Linux and in a browser.
 
-## Play on PS Vita
+**[Install on PS Vita](source/vita/README.md#install)**
 
-**[PS Vita installation guide](source/vita/README.md#install)** — Build the VPK or use an existing one, prepare your game data, and transfer both over USB or FTP with VitaShell.
+You'll need a homebrew-enabled Vita with VitaShell and a copy of the English PC game. The VPK installs the app. The tracks, movies and sounds come from your disc. The guide walks you through building the VPK, getting the files off the disc and copying everything over USB or FTP.
+
+If you already have `STUNT.vpk` and a prepared `STUNT` folder, [skip straight to the transfer instructions](source/vita/README.md#transfer-with-vitashell).
+
+## Build the game
+
+The GitHub ZIP contains the source code. You'll need to build the version you want and supply your own game data.
+
+On Linux, install GNU Make and a C11 compiler, then run the command for your platform from the root of this repo.
+
+| Platform | What else you'll need | Command | Where to find the build |
+| --- | --- | --- | --- |
+| PS Vita | VitaSDK with `VITASDK` set and Python 3 | `make vita` | `build/vita/STUNT.vpk` |
+| Linux | SDL2 development headers and pkg-config | `make sdl` | `build/stunt` |
+| Browser | Emscripten and Node.js | `make browser` | `build/browser/` |
+
+### Get the files from your disc
+
+All three versions use the same `STUNT` folder. If yours already contains `DATA`, `MENUDATA` and `SAVES`, you can skip this step. Back up your saves before replacing an existing folder.
+
+To start fresh, replace `/path/to/disc.iso` with the path to your English disc image and run these commands from the repo root.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r source/requirements.txt
+python3 source/vita/prepare.py "/path/to/disc.iso" STUNT
+```
+
+### Start playing
+
+**On Vita**, copy the folder to `ux0:data/STUNT` and [install the VPK with VitaShell](source/vita/README.md#transfer-with-vitashell).
+
+**On Linux**, run `./build/stunt "$PWD/STUNT"`. You can find the [controls here](source/portable/sdl/README.md).
+
+**In a browser**, start a local server with Python.
+
+```sh
+python3 -m http.server 8088 --bind 127.0.0.1 --directory build/browser
+```
+
+Open [localhost:8088](http://localhost:8088) and choose your `STUNT` folder when prompted.
 
 ## Decompilation
 
-The project began with the English Windows release of *Hot Wheels Stunt Track Driver*. The [executable inventory](source/functions.tsv) contains 864 entries. Of those, 791 are game and runtime routines and 73 are jumps to Windows services. Function names and types were inferred during reverse engineering.
+There were two big questions along the way. Could I rebuild the exact Windows executable from the disc? And once I understood the code, could I get it running on a Vita without Windows?
 
-**Windows reconstruction.** A separate x86 build reproduced the original 501,248-byte `STUNT.EXE` byte for byte. It compiled 740 entries with Watcom compiler profiles and 51 with GCC. Together they matched 169,949 instruction bytes. The build depended on customized compiler behavior, original addresses and calling conventions, and assembly for imports and layout. The [per-entry hashes](docs/windows-matches.tsv) refer to that separate build. Its source paths are relative to the Windows recovery tree.
+The first part worked. A separate Windows build matched all 501,248 bytes of the original English `STUNT.EXE`. Getting there took two compilers, custom compiler settings and some assembly to put everything back where the original game expected it.
 
-SHA-256 of the original and rebuilt English executable
+This repo is home to the second part. The portable code uses each platform's own services for things like sound and input. You can play without `STUNT.EXE`.
+
+If you're curious about the code, try following one function through the project. Look up `00410011` in the [Windows matches](docs/windows-matches.tsv) to see its byte range and hash. Find the same address in the [portable C table](source/portable/validation/coverage.tsv) and you'll land on `decode` in [jam.c](source/jam.c). That's where the game unpacks compressed video from the disc.
+
+<details>
+<summary>What's covered by the byte-for-byte match?</summary>
+
+The [inventory](source/functions.tsv) lists 791 game and runtime routines plus 73 jumps to Windows services. The Windows build used Watcom for 740 routines and GCC for 51, matching 169,949 bytes of instructions. It relied on the original addresses and calling conventions, with assembly for imports and layout. Paths in the Windows matches table refer to that separate project.
+
+The original and rebuilt English executables share this SHA-256 hash.
 
 ```text
 a938949d705e2e06af80c22bdd76b10b52df811342e5a5b28bc23ba716903850
 ```
 
-**Portable C in this repository.** The [coverage table](source/portable/validation/coverage.tsv) maps all 791 addresses to C implementations. Some routines share code, and some runtime models run only in isolated tests. The playable ports use native platform services and run without the Windows executable.
+The portable C table accounts for all 791 routine addresses. Some share an implementation, and a few runtime routines only run in isolated tests. The function names and types are best estimates from reverse engineering.
 
-To follow one routine, look up `00410011` in both tables. The Windows table gives its original byte range and hash. The portable table points to `decode` in [jam.c](source/jam.c), where you can inspect how the game decodes compressed video. The [disc results](source/portable/validation/disc.txt) record comparisons against the original.
+</details>
 
-## Build from the repository root
+## How close is the port?
 
-Use Linux, GNU Make and a C11 compiler. The core and replay targets compile without game data.
+I checked the portable code against the [original disc version](source/portable/validation/disc.txt), then used recorded inputs to play through the same races on different platforms. The [Vita3K campaign](source/portable/validation/vita-campaign.txt) produced the same replay log and all six save files as the Linux and browser builds.
 
-    make -j4 core models replay
+Sound was a little trickier. The game uses the clock to pick a starting point for its random numbers. Even with identical inputs, reopening the game could change the sounds you heard. The replay test now resets that starting point every time it opens the game. When you play, the game still uses the clock.
 
-| Target | Additional tools | Output |
-| --- | --- | --- |
-| `make sdl` | SDL2 development headers and pkg-config | `build/stunt` |
-| `make browser` | Emscripten and Node.js | `build/browser/` |
-| `make vita` | VitaSDK with VITASDK set and Python 3 | `build/vita/STUNT.vpk` |
+Those checks cover the races and inputs in the tests. I haven't verified the port on a physical Vita, and some floating-point edge cases and Windows exception handling remain untested.
 
-## Supply the game data
+### Run the checks yourself
 
-Use an existing prepared STUNT folder or extract your English disc into a new directory. Back up existing saves before replacing data.
+You can build the core libraries and replay tools without a disc. This is also what CI builds.
 
-    python3 -m venv .venv
-    . .venv/bin/activate
-    python3 -m pip install -r source/requirements.txt
-    python3 source/vita/prepare.py "/path/to/disc.iso" STUNT
+```sh
+make -j4 core models replay
+```
 
-The prepared folder should contain DATA, MENUDATA and SAVES.
+To compare Linux and WebAssembly replays, you'll need Emscripten, Node.js and a prepared `STUNT` folder. **Use a copy of your saves** so the tests don't overwrite your progress.
 
-- **Linux** — Run `./build/stunt "$PWD/STUNT"`. See the [controls](source/portable/sdl/README.md).
-- **Browser** — Run `python3 -m http.server 8088 --bind 127.0.0.1 --directory build/browser`, open [localhost](http://localhost:8088), and choose STUNT.
-- **Vita** — Copy STUNT to `ux0:data/STUNT` and install the VPK. See the [Vita guide](source/vita/README.md).
+```sh
+make replay wasm-replay
+python3 source/portable/compare.py STUNT build
+```
 
-## Verification
-
-CI compiles the portable libraries and replay harness without proprietary data. With prepared data and Emscripten, compare desktop and WebAssembly replays using disposable saves.
-
-    make replay wasm-replay
-    python3 source/portable/compare.py STUNT build
-
-The [validation guide](source/portable/validation/README.md) explains how to repeat the tests. The [Vita3K campaign](source/portable/validation/vita-campaign.txt) reproduced the desktop and WebAssembly replay log and six save files. These checks cover specific inputs and paths. Floating-point edge cases, Windows exception handling and physical Vita hardware remain outside the verified scope.
+The [validation guide](source/portable/validation/README.md) covers the rest of the tests and how to repeat them.
