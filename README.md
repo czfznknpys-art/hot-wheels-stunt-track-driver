@@ -12,6 +12,8 @@ If you already have `STUNT.vpk` and a prepared `STUNT` folder, [skip straight to
 
 The GitHub ZIP contains the source code. You'll need to build the version you want and supply your own game data.
 
+On a Mac? [Jump to the macOS instructions](#build-on-macos).
+
 On Linux, install GNU Make and a C11 compiler, then run the command for your platform from the root of this repo.
 
 | Platform | What else you'll need | Command | Where to find the build |
@@ -19,6 +21,35 @@ On Linux, install GNU Make and a C11 compiler, then run the command for your pla
 | PS Vita | VitaSDK with `VITASDK` set and Python 3 | `make vita` | `build/vita/STUNT.vpk` |
 | Linux | SDL2 development headers and pkg-config | `make sdl` | `build/stunt` |
 | Browser | Emscripten and Node.js | `make browser` | `build/browser/` |
+
+### Build on macOS
+
+You can use the same SDL2 target as the Linux build to compile a native Mac executable. I haven't tested this on a Mac yet.
+
+Open Terminal and run `xcode-select --install` if you don't already have Apple's Command Line Tools. Once the installer finishes, install [Homebrew](https://brew.sh/) if you need it, then grab the build tools.
+
+```sh
+brew install make pkgconf sdl2 python
+```
+
+If you've already downloaded the source, open the repo folder in Terminal and skip the first two commands below. Keep the project in a path without spaces so Make can find the files.
+
+```sh
+git clone https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver.git
+cd hot-wheels-stunt-track-driver
+gmake -j4 sdl CC=clang
+```
+
+Homebrew calls GNU Make `gmake`. Run that last command again whenever you change the C code. It builds `build/stunt`, which you launch from Terminal.
+
+If the build can't find `SDL.h`, point `pkg-config` at Homebrew's SDL2 installation and try again.
+
+```sh
+export PKG_CONFIG_PATH="$(brew --prefix sdl2)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+gmake -j4 sdl CC=clang
+```
+
+Once you've [prepared the game data](#get-the-files-from-your-disc), run `./build/stunt "$PWD/STUNT"` from the repo root.
 
 ### Get the files from your disc
 
@@ -37,7 +68,7 @@ python3 source/vita/prepare.py "/path/to/disc.iso" STUNT
 
 **On Vita**, copy the folder to `ux0:data/STUNT` and [install the VPK with VitaShell](source/vita/README.md#transfer-with-vitashell).
 
-**On Linux**, run `./build/stunt "$PWD/STUNT"`. You can find the [controls here](source/portable/sdl/README.md).
+**On Linux or macOS**, run `./build/stunt "$PWD/STUNT"`. You can find the [controls here](source/portable/sdl/README.md).
 
 **In a browser**, start a local server with Python.
 
