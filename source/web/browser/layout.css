@@ -48,3 +48,7 @@ html[data-layout=folded] body:not(.racing) #navigation{grid-column:1/-1;grid-tem
 #navigation button[data-k=enter]{background:#ffcf26;color:#161f43;text-shadow:none}
 html[data-layout=folded] body[data-mode=intro]:after{bottom:auto;top:calc(var(--screen-end,50dvh) - 42px)}
 #progress{width:80%;height:10px;margin-top:20px;accent-color:#ffdc37}
+/* Keep the selector in menus so the race and key guide fit short laptop screens. */
+html[data-layout=keyboard] body.racing main>#layoutTools{display:none}
+html[data-layout=keyboard] body.racing main{width:min(96vw,calc((100dvh - 144px)*4/3),1280px)}
+html[data-layout=keyboard] main footer{font-size:clamp(12px,1.35vw,16px);gap:5px 10px}

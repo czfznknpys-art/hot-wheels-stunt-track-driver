@@ -4,6 +4,8 @@ I wanted to play the original PC game on a PS Vita. That meant figuring out how 
 
 **[Play in the browser](https://stunt-track-driver-web.icynorth17.chatgpt.site)** · [Run the web player locally](source/web/README.md)
 
+[Web releases and changelog](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/tag/web-v0.0.9-alpha) · [Vita releases and changelog](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/tag/vita-v0.0.8-alpha)
+
 **[Install on PS Vita](source/vita/README.md#install)**
 
 You'll need a homebrew-enabled Vita with VitaShell and a copy of the English PC game. The VPK installs the app. The tracks, movies and sounds come from your disc. The guide walks you through building the VPK, getting the files off the disc and copying everything over USB or FTP.

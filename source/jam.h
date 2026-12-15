@@ -12,6 +12,10 @@ typedef struct {
     uint8_t *slot[2];
     uint8_t rgb[768], lookup[16][256], mask[256];
     unsigned reserved, first_column;
+#ifdef __EMSCRIPTEN__
+    const uint8_t *jpeg;
+    uint32_t jpeg_size;
+#endif
 } Jam;
 
 typedef enum { JAM_ALTERNATE, JAM_INDEX, JAM_SEEK } JamMode;

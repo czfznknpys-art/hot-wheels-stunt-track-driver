@@ -130,13 +130,10 @@ int jam_read(Jam *j, JamMode mode, unsigned index) {
             unsigned slot=mode==JAM_ALTERNATE ? index&1 : 0;
             if (n!=(size_t)j->width*j->height) return 0;
 #ifdef __EMSCRIPTEN__
-            /* Hosted preview. Expand one palette index per 3x3 block. */
-            if (codec == 0x33424557u) {
-                unsigned stride=(j->width+2)/3;
-                if (total-16 != stride*((j->height+2)/3)) return 0;
-                for (unsigned y=0; y<j->height; ++y)
-                    for (unsigned x=0; x<j->width; ++x)
-                        j->slot[slot][y*j->width+x]=p[y/3*stride+x/3];
+            j->jpeg=NULL;
+            if (codec == 0x4745504au && mode==JAM_INDEX) {
+                j->jpeg=p;
+                j->jpeg_size=total-16;
                 return 1;
             }
 #endif

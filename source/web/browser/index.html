@@ -169,7 +169,7 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
 <main hidden>
 <header>
  <div class="tools"><button data-k="escape">Pause</button></div>
- <small id="status" role="status">LOCAL</small>
+ <small id="status" role="status">READY</small>
  <div class="tools"><button data-k="r">Restart</button><button id="sound" aria-pressed="true">Sound</button><button id="full">Full screen</button></div>
 </header>
 <canvas width="640" height="480" tabindex="0" aria-label="Live racing game"></canvas>
@@ -331,7 +331,7 @@ function launch(files){
 
  loadMessage.textContent='Opening game files…'
  try{
-  const current=worker=new Worker('worker.js?v=5')
+  const current=worker=new Worker('worker.js?v=9')
   current.onerror=e=>{
    if(worker===current)fail(e.message || 'Could not start the game worker.')
   }

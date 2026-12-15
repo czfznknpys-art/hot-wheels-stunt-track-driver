@@ -236,9 +236,33 @@ int game_step(int bits,int clock) {
     if (s->expired || s->end) return 0;
     return s->finished ? 0 : s->interval;
 }
+#ifdef __EMSCRIPTEN__
+#define STBI_ONLY_JPEG
+#define STBI_NO_STDIO
+#define STBI_MAX_DIMENSIONS 400
+#define STBI_NO_HDR
+#define STBI_NO_LINEAR
+#define STB_IMAGE_IMPLEMENTATION
+#include "../web/hosted/stb_image.h"
+#endif
+
 static void draw_background(uint8_t *rgb, int crop) {
     if(crop<0)crop=0;
     if(crop>(int)video.width-320)crop=video.width-320;
+#ifdef __EMSCRIPTEN__
+    /* Decode only displayed frames, keeping camera cropping and car/HUD
+       composition identical to the original paletted path. */
+    if(video.jpeg){
+        int width,height,channels;
+        unsigned char *pixels=stbi_load_from_memory(video.jpeg,video.jpeg_size,
+                                                    &width,&height,&channels,3);
+        if(pixels && width==(int)video.width && height==240){
+            for(int y=0;y<240;y++)memcpy(rgb+y*960,pixels+3*(y*width+crop),960);
+        }else memset(rgb,0,240*960);
+        stbi_image_free(pixels);
+        return;
+    }
+#endif
     for(int j=0;j<240;j++)for(int k=0;k<320;k++){
         unsigned index=video.slot[0][j*video.width+crop+k];
         memcpy(rgb,video.rgb+3*index,3);rgb+=3;

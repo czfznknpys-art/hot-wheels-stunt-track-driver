@@ -23,11 +23,11 @@ With the local server running and Playwright, Chromium, Firefox and WebKit insta
 
 ## Private static build
 
-Install the LZ4 shared library for the packaging step. To prepare a private deployment with automatic loading, first run the browser build above. From the repo root, use a clean output directory and the SHA256SUMS manifest from the prepared game data.
+Install libjpeg development headers and the LZ4 shared library for the packaging step. To prepare a private deployment with automatic loading, first run the browser build above. From the repo root, use a clean output directory and the SHA256SUMS manifest from the prepared game data.
 
 ```sh
-cc -O3 -I source source/web/hosted/reduce.c -o build/reduce
+cc -O3 -I source source/web/hosted/reduce.c -ljpeg -o build/reduce
 python3 source/web/hosted/prepare.py "/path/to/StuntTrackDriver" build/reduce build/private-site
 ```
 
-The generated directory contains game assets. Keep it private and out of source control. This version samples each racing background in 3×3 blocks to save space. Original timing, course data, car rendering, menus, intro, ending and custom track footage are preserved. The local launcher uses the full-resolution assets.
+The generated directory contains game assets. Keep it private and out of source control. The hosted build uses full-size JPEG frames for the seven sequential track backgrounds. It decodes displayed frames using [stb_image](https://github.com/nothings/stb) in WebAssembly. Original timing, course data, car rendering, menus, intro, ending and custom track footage are preserved. The local launcher uses the full-resolution assets.
