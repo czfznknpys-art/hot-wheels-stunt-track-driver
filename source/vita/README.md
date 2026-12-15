@@ -6,14 +6,69 @@ The native Vita app uses the recovered C game logic, software rendering, disc ar
 
 ## Install
 
-1. Back up any previous ux0/data/STUNT directory, especially SAVES. Keep unrelated titles with the same test ID separate.
-2. On a computer with Python 3.12, run these commands from the extracted kit root. Use the English ISO or its ZIP and a destination that does not exist yet.
+You need a homebrew-enabled PS Vita with VitaShell, about 500 MiB free on `ux0:`, and two items on your computer.
 
-       python3 -m pip install pycdlib==1.23.0
-       python3 source/vita/prepare.py "/path/to/disc.iso" STUNT
+- **STUNT.vpk** installs the app.
+- **The prepared STUNT folder** supplies the game data and saves.
 
-3. Copy the resulting STUNT directory to ux0:data/STUNT on a Vita or ux0/data/STUNT inside Vita3K storage. Keep uppercase DATA, MENUDATA and SAVES directly inside STUNT. Allow about 466 MiB. The tool verifies STUNT.EXE, extracts 244 files, builds MENUDATA/GARAGE.BIN and generates SHA256SUMS.
-4. Install STUNT.vpk through Vita3K or VitaShell and launch Stunt Track Driver. The app uses the Vita display and audio services directly. It needs no extra plugins.
+If you already have both, skip to [Transfer with VitaShell](#transfer-with-vitashell). The GitHub source ZIP contains neither. Run the commands below from the repository root.
+
+### Get the VPK
+
+To build it on Linux, install [VitaSDK](https://vitasdk.org/), GNU Make and Python 3. Set `VITASDK` to your SDK directory, then run
+
+```sh
+make vita
+```
+
+The installer will be at `build/vita/STUNT.vpk`. You can skip the SDK setup if you already have the installer.
+
+### Prepare your game data
+
+If you already have a prepared folder with `MENUDATA/GARAGE.BIN`, skip this step. Otherwise use your English PC disc ISO or a ZIP containing the ISO. With Python 3.12, run
+
+```sh
+python3 -m pip install pycdlib==1.23.0
+python3 source/vita/prepare.py "/path/to/disc.iso" STUNT
+```
+
+On Windows, use `py -3.12` in place of `python3`. Replace the example path with your disc image. The script checks the executable and creates a **new** STUNT folder. It refuses to overwrite an existing folder.
+
+### Transfer with VitaShell
+
+1. **Back up any existing `ux0:data/STUNT/` folder** to your computer, especially `SAVES`. Check that title ID `STNT00001` is not in use by another app.
+2. Open VitaShell. Press **START** and set **SELECT button** to **USB** or **FTP**. Close settings and press **SELECT** to connect.
+   - **USB** — Connect the cable. Use the storage device mounted as `ux0:`. Its root appears on your computer as a drive. Open or create the `data` folder there.
+   - **FTP** — Connect both devices to the same trusted Wi-Fi network. Enter the address and port shown by VitaShell in your FTP client and open `ux0:/data/`.
+3. Copy the whole `STUNT` folder into `data`. Copy the VPK separately to the root of `ux0:`. If upgrading only the app, keep your existing prepared data and saves.
+4. Wait for transfers to finish. Eject the USB drive or disconnect the FTP client, then close the connection in VitaShell.
+
+Check the layout in VitaShell before installing.
+
+```text
+ux0:/
+├── STUNT.vpk
+└── data/
+    └── STUNT/
+        ├── DATA/
+        ├── MENUDATA/
+        │   └── GARAGE.BIN
+        └── SAVES/
+```
+
+### Install and launch
+
+1. In VitaShell, open `ux0:`, select `STUNT.vpk` and press the confirm button. Accept the installation prompt.
+2. Return to the home screen, open **Stunt Track Driver** and select **Start**.
+3. Press **Cross** to skip the intro. Choose **Practice**, then select a course and car to check the installation.
+
+### Troubleshooting
+
+- **CHECK UX0:DATA/STUNT** — Check that the folders are uppercase and directly inside `ux0:data/STUNT/`. A common mistake is copying the folder twice, creating `STUNT/STUNT/`.
+- **Missing garage data** — Prepare the folder again from the disc image and check for `MENUDATA/GARAGE.BIN` before copying.
+- **Using Vita3K** — Install the VPK through the emulator and put the prepared folder in `ux0/data/STUNT/` under its configured storage directory. The [replay tests](../portable/validation/README.md) ran in Vita3K. Physical hardware remains unverified.
+
+### Saves and updates
 
 Profiles alternate between SAVES/PROFILE0.VIT and PROFILE1.VIT. They preserve best times, car unlocks and course availability. Custom courses use TRACK0.VIT through TRACK3.VIT. The original DAT defaults remain intact. Back up the whole SAVES directory when upgrading. A Grand Prix starts at stage one each time.
 

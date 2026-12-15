@@ -2,6 +2,10 @@
 
 A reconstruction of the English PC game with a shared C11 engine for Linux, WebAssembly and PlayStation Vita. This repository contains the portable source, Vita launcher artwork, replay inputs and validation reports. The original game data, saves, compiled releases and separate Windows matching project are excluded.
 
+## Play on PS Vita
+
+**[PS Vita installation guide](source/vita/README.md#install)** — Build the VPK or use an existing one, prepare your game data, and transfer both over USB or FTP with VitaShell.
+
 ## Build from the repository root
 
 Use Linux, GNU Make and a C11 compiler. The core and replay targets compile without game data.
