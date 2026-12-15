@@ -13,8 +13,8 @@ int next_difficulty;
 #include <time.h>
 #include <string.h>
 #include "trophies.h"
-#ifdef STUNT_MAC
-int mac_shelf_open(void){return shelf;}
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS) || defined(__vita__) || defined(TEST_VITA_MENU)
+int trophy_shelf_open(void){return shelf;}
 #endif
 
 #ifdef __vita__
@@ -334,6 +334,10 @@ static void hud(const App *a,uint32_t *screen) {
 }
 
 int app_tick(App *a,unsigned held,unsigned pressed,uint32_t *screen) {
+#if defined(__vita__) || defined(TEST_VITA_MENU)
+    if(a->page==TITLE && !shelf && a->choice==TITLE_TROPHIES &&
+       (pressed&(UI_OK|UI_START)))pressed=UI_SQUARE;
+#endif
     if(a->page==TITLE && (shelf || (pressed&UI_SQUARE))){
         if(pressed&UI_SQUARE)shelf=!shelf;
         if(pressed&UI_BACK)shelf=0;

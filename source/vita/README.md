@@ -109,8 +109,8 @@ For isolated medal tests, use make -C source/vita results in place of replay. Ru
 
 ## Local trophies
 
-Press Square at the title screen to view trophies and per-track gold medals.
-Circle returns to the menu. In Practice, press Triangle to select Wire once
+Tap Trophies or press Square at the title screen to view trophies and per-track gold medals.
+Tap the screen or press Circle to return. In Practice, press Triangle to select Wire once
 Basement is unlocked.
 
 | Grade | Trophy | Goal |

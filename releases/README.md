@@ -1,4 +1,16 @@
-# Vita builds
+# Version 0.0.3 alpha
+
+- [Vita VPK](STUNT-v0.0.3-alpha.vpk?raw=true) – VitaShell version 01.03. Compact title buttons, a dedicated Trophies button and the original exit door. Tested with a host rendering and input check. Hardware playtesting is pending.
+- [Windows x64](STUNT-Windows-x64-v0.0.3-alpha.zip?raw=true) – extract the archive and read README.txt. Cross-compiled on Mac, not playtested on Windows.
+- [Mac installation](../source/mac/README.md#install-the-mac-application) – keyboard and mouse controls.
+
+These builds require your own prepared game files. Back up your saves first.
+
+SHA-256 for the Vita VPK
+
+`32639a8e4c9c44e23f536a4ef973f5000d0845555bcf14bb941d1d5096e8e9cc`
+
+## Earlier Vita builds
 
 [Download v0.0.2-alpha](STUNT-v0.0.2-alpha.vpk?raw=true) · [Trophy guide](../source/vita/README.md#local-trophies)
 
@@ -8,7 +20,6 @@ SHA-256 for `STUNT-v0.0.2-alpha.vpk`
 
 `53995069ff0ea2dc7c449480fb357fc10ac35c89c18e06ba0a2fec9ea9dd0048`
 
-## Previous builds
 
 [Download v0.0.1-alpha](STUNT-v0.0.1-alpha.vpk?raw=true) · [Installation guide](../source/vita/README.md#install)
 

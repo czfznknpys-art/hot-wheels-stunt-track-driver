@@ -52,28 +52,31 @@ static void controls(const char *back, const char *go, const char *prompt)
 
 static void title(const App *a)
 {
+#if !defined(STUNT_MAC) && !defined(STUNT_WINDOWS)
     static const char *const options[] = {
-        "PRACTICE", "GRAND PRIX", "BUILD A TRACK", "CREDITS", "EXIT", "SETTINGS"
+        "PRACTICE", "GRAND PRIX", "BUILD A TRACK", "CREDITS", "EXIT", "SETTINGS", "TROPHIES"
     };
+#endif
     background("HWTITLE");
     sprite("TITL_TRO", a->choice == 1, 552, 102);
     sprite("TITL_TRK", a->choice == 2, 548, 268);
     sprite("TITL_FLG", a->choice == 0, 530, 400);
 #if defined(__vita__) || defined(TEST_VITA_MENU)
+    sprite("EXIT",a->choice==4,DOOR_X,DOOR_Y);
     for(int row=0;row<3;row++){
         int id=title_order[3+row],chosen=a->choice==id;
         int y=SETTINGS_Y+row*TITLE_STEP;
         rect(SETTINGS_X,y,SETTINGS_W,SETTINGS_H,chosen?RED:NAVY);
-        rect(SETTINGS_X,y+SETTINGS_H-3,SETTINGS_W,3,chosen?GOLD:RED);
+        rect(SETTINGS_X,y+SETTINGS_H-2,SETTINGS_W,2,chosen?GOLD:RED);
         label(options[id],SETTINGS_X+SETTINGS_W/2,y+SETTINGS_H/2,chosen);
     }
-    rect(160,381,277,54,NAVY);
-    rect(160,381,277,3,GOLD);
-    text_at(options[a->choice],298,409,3,GOLD);
+    rect(189,395,180,28,NAVY);
+    rect(189,395,180,2,GOLD);
+    text_at(options[a->choice],279,410,2,GOLD);
     ribbon("GRAND PRIX",547,168,71,a->choice==1);
     ribbon("BUILD A TRACK",540,330,85,a->choice==2);
     ribbon("PRACTICE",533,461,61,a->choice==0);
-    label("TAP OR PRESS X",298,455,0);
+    label("TAP OR PRESS X",279,443,0);
 #else
     if (touch_layout()) {
         rect(1,409,87,58,NAVY);
@@ -81,6 +84,14 @@ static void title(const App *a)
     } else {
         sprite("EXIT", a->choice == 4, 52, 436);
     }
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+    /* The artwork already identifies each mode. Highlight only its own label. */
+    ribbon("CREDITS",58,352,56,a->choice==3);
+    ribbon("GRAND PRIX",547,168,71,a->choice==1);
+    ribbon("BUILD A TRACK",540,330,85,a->choice==2);
+    ribbon("PRACTICE",533,461,61,a->choice==0);
+    ribbon(a->choice==4?"EXIT GAME":PROMPT_TITLE,278,444,141,a->choice==4);
+#else
     rect(89, 381, 348, 54, NAVY);
     rect(89, 381, 348, 3, GOLD);
     text_at(options[a->choice], 263, 409, 3, GOLD);
@@ -90,14 +101,9 @@ static void title(const App *a)
         ribbon("PRACTICE",533,461,61,a->choice==0);
         label("TAP A MODE TO PLAY",263,455,0);
     } else {
-#ifdef STUNT_MAC
-        ribbon("CREDITS",58,352,56,a->choice==3);
-        ribbon("GRAND PRIX",547,168,71,a->choice==1);
-        ribbon("BUILD A TRACK",540,330,85,a->choice==2);
-        ribbon("PRACTICE",533,461,61,a->choice==0);
-#endif
         label(PROMPT_TITLE, 263, 455, 0);
     }
+#endif
 #endif
 }
 

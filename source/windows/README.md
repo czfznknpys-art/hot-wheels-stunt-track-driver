@@ -15,4 +15,6 @@ If you already have the source, skip the clone and change into your existing rep
 ./build/windows/stunt.exe STUNT
 ```
 
+Press Backspace to view trophies at the title screen. Click to select, right-click to go back, or use arrows and Enter.
+
 This builds the shared [SDL2 port](../portable/sdl/). I haven't tested it on Windows yet. The [match records](windows-matches.tsv) describe the separate [Windows reconstruction](../../README.md#decompilation).

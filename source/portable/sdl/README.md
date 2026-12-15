@@ -24,7 +24,7 @@ The path defaults to the current directory. No Python interpreter, web server, W
 | Save garage track and choose car | P or Space |
 | Secondary track selection | T |
 
-The SDL window presents the 720 × 540 play area without the Vita screen borders. The game presents driving, finish sequences and results at 60 Hz and other pages at 30 Hz. Audio remains at 48 kHz. This adapter is keyboard-only. It keeps the handheld artwork and button prompts.
+The SDL window presents the 720 × 540 play area without the Vita screen borders. The game presents driving, finish sequences and results at 60 Hz and other pages at 30 Hz. Audio remains at 48 kHz. The Mac and Windows targets also support mouse navigation and driving. Hold left to accelerate, move left or right to steer, and hold right to brake. Middle-click pauses.
 
 ## Headless check
 

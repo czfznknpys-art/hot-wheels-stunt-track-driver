@@ -8,7 +8,7 @@ $(OUT)/libstunt.a: $(OBJECTS)
 	$(AR) rcs $@ $^
 $(OUT)/obj/%.o: %.c
 	@mkdir -p $(@D)
-	$(CC) $(FLAGS) $(CFLAGS) -MMD -c $< -o $@
+	$(CC) $(FLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
 -include $(OBJECTS:.o=.d)
 
 SDL_CFLAGS ?= $(shell pkg-config --cflags sdl2)

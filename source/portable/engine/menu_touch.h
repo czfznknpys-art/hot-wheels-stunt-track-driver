@@ -6,11 +6,17 @@ static unsigned menu_tap(App *a,int x,int y){
     switch(a->page){
     case TITLE:
 #if defined(__vita__) || defined(TEST_VITA_MENU)
+        if(trophy_shelf_open())return UI_BACK;
+        /* Both front touch and the rear cursor use this door region. */
+        if(x>=0 && x<DOOR_RIGHT && y>=DOOR_TOP && y<480){
+            a->choice=4;
+            return UI_OK;
+        }
         if(x>=SETTINGS_X && x<SETTINGS_X+SETTINGS_W && y>=SETTINGS_Y){
             int row=(y-SETTINGS_Y)/TITLE_STEP;
             if(row>=3 || (y-SETTINGS_Y)%TITLE_STEP>=SETTINGS_H)return 0;
             a->choice=title_order[row+3];
-            return a->choice==TITLE_SETTINGS?UI_SELECT:UI_OK;
+            return a->choice==TITLE_SETTINGS?UI_SELECT:a->choice==TITLE_TROPHIES?UI_SQUARE:UI_OK;
         }
         if(x<=445)return 0;
         a->choice=title_order[y<193?0:y<350?1:2];

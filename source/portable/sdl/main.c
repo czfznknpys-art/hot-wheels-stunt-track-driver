@@ -36,8 +36,8 @@ static unsigned actions(void) {
     return mask;
 }
 
-#ifdef STUNT_MAC
-#include "../../mac/mouse.h"
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+#include "mouse.h"
 #endif
 
 static int poll(unsigned *held,unsigned *pressed) {
@@ -45,8 +45,8 @@ static int poll(unsigned *held,unsigned *pressed) {
     *pressed=0;
     while (SDL_PollEvent(&ev)) {
         if (ev.type==SDL_QUIT) return 0;
-#ifdef STUNT_MAC
-        *pressed|=mac_event(&game,&ev);
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+        *pressed|=desktop_event(&game,&ev);
 #endif
         if (ev.type==SDL_WINDOWEVENT && ev.window.event==SDL_WINDOWEVENT_FOCUS_LOST) {
             memset(down,0,sizeof down);
@@ -62,8 +62,8 @@ static int poll(unsigned *held,unsigned *pressed) {
     }
     /* Preserve short taps that started and ended within the same frame. */
     *held=actions()|*pressed;
-#ifdef STUNT_MAC
-    *held|=mac_drive(&game);
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS)
+    *held|=desktop_drive(&game);
 #endif
     if (game.page==DRIVING && (*pressed&UI_BACK)) *pressed|=UI_START;
     return 1;

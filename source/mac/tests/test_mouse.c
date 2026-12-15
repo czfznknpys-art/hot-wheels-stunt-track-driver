@@ -20,8 +20,8 @@ int main(int argc,char **argv){
     assert(app_open(&game,argv[1]));
     if(game.page==INTRO)click(350,230,1);
     assert(game.page==TITLE);
-    click(360,16,1);assert(mac_shelf_open());
-    click(610,115,1);assert(!mac_shelf_open() && game.page==TITLE);
+    click(360,16,1);assert(trophy_shelf_open());
+    click(610,115,1);assert(!trophy_shelf_open() && game.page==TITLE);
     click(610,470,1);assert(game.page==TRACKS);
     click(196,241,1);assert(game.page==CARS && game.course==1);
     click(100,100,3);assert(game.page==TRACKS);
@@ -35,13 +35,13 @@ int main(int argc,char **argv){
     app_close();
     game.page=DRIVING;
     SDL_Event e={.button={.type=SDL_MOUSEBUTTONDOWN,.button=1,.x=100,.y=180}};
-    assert(mac_event(&game,&e)==UI_UP && mac_drive(&game)==(UI_UP|UI_LEFT));
-    e.motion.type=SDL_MOUSEMOTION;e.motion.x=360;mac_event(&game,&e);
-    assert(mac_drive(&game)==UI_UP);
-    e.motion.x=665;mac_event(&game,&e);assert(mac_drive(&game)==(UI_UP|UI_RIGHT));
+    assert(desktop_event(&game,&e)==UI_UP && desktop_drive(&game)==(UI_UP|UI_LEFT));
+    e.motion.type=SDL_MOUSEMOTION;e.motion.x=360;desktop_event(&game,&e);
+    assert(desktop_drive(&game)==UI_UP);
+    e.motion.x=665;desktop_event(&game,&e);assert(desktop_drive(&game)==(UI_UP|UI_RIGHT));
     e.button.type=SDL_MOUSEBUTTONDOWN;e.button.button=3;e.button.x=350;e.button.y=200;
-    assert(mac_event(&game,&e)==UI_DOWN && mac_drive(&game)==UI_DOWN);
+    assert(desktop_event(&game,&e)==UI_DOWN && desktop_drive(&game)==UI_DOWN);
     e.window.type=SDL_WINDOWEVENT;e.window.event=SDL_WINDOWEVENT_FOCUS_LOST;
-    mac_event(&game,&e);assert(mac_drive(&game)==0);
+    desktop_event(&game,&e);assert(desktop_drive(&game)==0);
     SDL_Quit();puts("PASS: Mac mouse menus, trophies, car selection, steering, brakes and focus loss");
 }

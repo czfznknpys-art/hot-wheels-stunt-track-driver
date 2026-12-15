@@ -1,17 +1,17 @@
 #pragma once
-#include "../portable/engine/menu_touch.h"
+#include "../engine/menu_touch.h"
 
 /* SDL supplies logical renderer coordinates, including on Retina displays. */
 static unsigned mouse_buttons;
 static int mouse_x;
-static unsigned mac_click(App *a,int x,int y){
+static unsigned desktop_click(App *a,int x,int y){
     if(a->page==TITLE){
-        if(mac_shelf_open())return UI_BACK;
-        if(y<26 && x>=20 && x<620)return UI_SQUARE;
+        if(trophy_shelf_open())return UI_BACK;
+        if(y<28 && x>=183 && x<457)return UI_SQUARE;
         if(x>=445 && y>=26)a->choice=y<193?1:y<350?2:0;
         else if(x<116 && y>=330 && y<374)a->choice=3;
         else if(x<89 && y>=389)a->choice=4;
-        else if(x<89 || x>=437 || y<381 || y>=435)return 0;
+        else if(x<137 || x>=419 || y<430 || y>=458)return 0;
         return UI_OK;
     }
     if(a->page==TRACKS && y>=112 && y<140 && x>=206 && x<434)
@@ -24,12 +24,12 @@ static unsigned mac_click(App *a,int x,int y){
     if(a->page==CARS && x>=292 && x<=550 && y>=410 && y<=447)return UI_OK;
     return menu_tap(a,x,y);
 }
-static unsigned mac_event(App *a,const SDL_Event *e){
+static unsigned desktop_event(App *a,const SDL_Event *e){
     if(e->type==SDL_WINDOWEVENT && e->window.event==SDL_WINDOWEVENT_FOCUS_LOST)
         mouse_buttons=0;
     if(e->type==SDL_MOUSEMOTION)mouse_x=e->motion.x;
     if(e->type==SDL_MOUSEWHEEL && e->wheel.y && a->page!=DRIVING &&
-       a->page!=INTRO && !mac_shelf_open()){
+       a->page!=INTRO && !trophy_shelf_open()){
         int up=e->wheel.y>0;
         if(e->wheel.direction==SDL_MOUSEWHEEL_FLIPPED)up=!up;
         return up?UI_LEFT:UI_RIGHT;
@@ -46,10 +46,10 @@ static unsigned mac_event(App *a,const SDL_Event *e){
         return b==SDL_BUTTON_LEFT?UI_UP:UI_DOWN;
     }
     if(b==SDL_BUTTON_RIGHT)return UI_BACK;
-    if(b==SDL_BUTTON_LEFT)return mac_click(a,x*640/WIDTH,y*480/HEIGHT);
+    if(b==SDL_BUTTON_LEFT)return desktop_click(a,x*640/WIDTH,y*480/HEIGHT);
     return 0;
 }
-static unsigned mac_drive(const App *a){
+static unsigned desktop_drive(const App *a){
     if(a->page!=DRIVING){mouse_buttons=0;return 0;}
     if(mouse_buttons&SDL_BUTTON_RMASK)return UI_DOWN;
     if(!(mouse_buttons&SDL_BUTTON_LMASK))return 0;

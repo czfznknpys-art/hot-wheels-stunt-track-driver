@@ -9,14 +9,15 @@ extern const char *root_path;
 extern uint32_t canvas[640*480]; /* AABBGGRR */
 enum { UI_UP=1,UI_DOWN=2,UI_LEFT=4,UI_RIGHT=8,UI_OK=16,UI_BACK=32,UI_START=64,UI_SELECT=128,UI_L=256,UI_R=512,UI_SQUARE=1024,UI_TRIANGLE=2048 };
 #if defined(__vita__) || defined(TEST_VITA_MENU)
-enum { TITLE_SETTINGS=5, TITLE_COUNT=6, SETTINGS_X=8, SETTINGS_Y=324,
-       SETTINGS_W=144, SETTINGS_H=44, TITLE_STEP=52 };
+enum { TITLE_SETTINGS=5, TITLE_TROPHIES=6, TITLE_COUNT=7, SETTINGS_X=8, SETTINGS_Y=284,
+       SETTINGS_W=108, SETTINGS_H=24, TITLE_STEP=34,
+       DOOR_X=52, DOOR_Y=436, DOOR_RIGHT=104, DOOR_TOP=392 };
 /* Keep the original mode IDs for saved state and submenu returns. */
-static const int title_order[TITLE_COUNT]={1,2,0,TITLE_SETTINGS,3,4};
+static const int title_order[TITLE_COUNT]={1,2,0,TITLE_TROPHIES,TITLE_SETTINGS,3,4};
 static inline int title_move(int choice,int dir,unsigned pressed){
     int i=0;
     while(i<TITLE_COUNT && title_order[i]!=choice)i++;
-    if(pressed&(UI_LEFT|UI_RIGHT))return title_order[(i+3)%TITLE_COUNT];
+    if(pressed&(UI_LEFT|UI_RIGHT))return title_order[i<3?i+3:i==6?2:i-3];
     return title_order[(i+dir+TITLE_COUNT)%TITLE_COUNT];
 }
 #else
@@ -39,8 +40,8 @@ typedef struct {
     Garage garage;
     uint8_t pieces[258];
 } App;
-#ifdef STUNT_MAC
-int mac_shelf_open(void);
+#if defined(STUNT_MAC) || defined(STUNT_WINDOWS) || defined(__vita__) || defined(TEST_VITA_MENU)
+int trophy_shelf_open(void);
 #endif
 int art_init(void);
 void art_close(void);
