@@ -236,8 +236,13 @@ void editor_draw(const App *a) {
         }
     } else {
         fill(0, 449, 640, 31, 0xff29180e);
+#ifdef STUNT_MAC
+        const char *buttons[]={"ESC BACK","RETURN ADD","DEL UNDO","SPACE RACE"};
+        for(int i=0;i<4;i++)text_at(buttons[i],80+160*i,464,2,0xffffffff);
+#else
         text_at(PROMPT_BUILD,
                 320, 464, 2, 0xffffffff);
+#endif
     }
 }
 

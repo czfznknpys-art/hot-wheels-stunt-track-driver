@@ -15,7 +15,7 @@ SDL_CFLAGS ?= $(shell pkg-config --cflags sdl2)
 SDL_LIBS ?= $(shell pkg-config --libs sdl2)
 .PHONY: sdl browser wasm
 sdl: $(OUT)/libstunt.a
-	$(CC) $(FLAGS) $(SDL_CFLAGS) portable/sdl/main.c $< $(SDL_LIBS) -lm -o $(OUT)/stunt
+	$(CC) $(FLAGS) $(CFLAGS) $(SDL_CFLAGS) portable/sdl/main.c $< $(SDL_LIBS) -lm -o $(OUT)/stunt
 wasm:
 	@mkdir -p $(OUT)/browser
 	emcc $(FLAGS) $(COMMON) web/browser/web.c web/browser/video.c -lm \

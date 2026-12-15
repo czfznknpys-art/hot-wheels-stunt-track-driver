@@ -90,6 +90,12 @@ static void title(const App *a)
         ribbon("PRACTICE",533,461,61,a->choice==0);
         label("TAP A MODE TO PLAY",263,455,0);
     } else {
+#ifdef STUNT_MAC
+        ribbon("CREDITS",58,352,56,a->choice==3);
+        ribbon("GRAND PRIX",547,168,71,a->choice==1);
+        ribbon("BUILD A TRACK",540,330,85,a->choice==2);
+        ribbon("PRACTICE",533,461,61,a->choice==0);
+#endif
         label(PROMPT_TITLE, 263, 455, 0);
     }
 #endif

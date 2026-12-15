@@ -38,3 +38,18 @@ The Mac target uses its own keyboard prompts. Use the arrow keys and Return
 to choose a mode, Esc to go back, Delete to open trophies from the title
 screen, and T to select Wire in Practice once unlocked. Space pauses a race.
 The Vita controls and display settings stay on the handheld.
+
+### Mouse controls
+
+Click a mode, course or car to select it. Click the race button or car
+preview to start. Click the trophy banner to view progress and click again
+to close it. Right-click to go back. Use the scroll wheel to cycle choices.
+
+Hold the left mouse button to accelerate. Move into the left or right
+side of the window to steer and return to the middle to straighten out.
+Hold the right button to brake. Click the middle button to pause, or use
+Space. In the editor, click a piece and use the bottom action bar to add,
+undo, save and race, or go back.
+
+Run `gmake -C source/mac test-mouse` after preparing your local data to
+exercise mouse input with synthetic SDL events.

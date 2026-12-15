@@ -39,6 +39,9 @@ typedef struct {
     Garage garage;
     uint8_t pieces[258];
 } App;
+#ifdef STUNT_MAC
+int mac_shelf_open(void);
+#endif
 int art_init(void);
 void art_close(void);
 uint32_t result_color(int index);

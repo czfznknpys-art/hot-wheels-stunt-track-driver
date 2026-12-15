@@ -13,6 +13,9 @@ int next_difficulty;
 #include <time.h>
 #include <string.h>
 #include "trophies.h"
+#ifdef STUNT_MAC
+int mac_shelf_open(void){return shelf;}
+#endif
 
 #ifdef __vita__
 #include <psp2/kernel/threadmgr/thread.h>
