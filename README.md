@@ -6,6 +6,22 @@ A reconstruction of the English PC game with a shared C11 engine for Linux, WebA
 
 **[PS Vita installation guide](source/vita/README.md#install)** — Build the VPK or use an existing one, prepare your game data, and transfer both over USB or FTP with VitaShell.
 
+## Decompilation
+
+The project began with the English Windows release of *Hot Wheels Stunt Track Driver*. The [executable inventory](source/functions.tsv) contains 864 entries. Of those, 791 are game and runtime routines and 73 are jumps to Windows services. Function names and types were inferred during reverse engineering.
+
+**Windows reconstruction.** A separate x86 build reproduced the original 501,248-byte `STUNT.EXE` byte for byte. It compiled 740 entries with Watcom compiler profiles and 51 with GCC. Together they matched 169,949 instruction bytes. The build depended on customized compiler behavior, original addresses and calling conventions, and assembly for imports and layout. The [per-entry hashes](docs/windows-matches.tsv) refer to that separate build. Its source paths are relative to the Windows recovery tree.
+
+SHA-256 of the original and rebuilt English executable
+
+```text
+a938949d705e2e06af80c22bdd76b10b52df811342e5a5b28bc23ba716903850
+```
+
+**Portable C in this repository.** The [coverage table](source/portable/validation/coverage.tsv) maps all 791 addresses to C implementations. Some routines share code, and some runtime models run only in isolated tests. The playable ports use native platform services and run without the Windows executable.
+
+To follow one routine, look up `00410011` in both tables. The Windows table gives its original byte range and hash. The portable table points to `decode` in [jam.c](source/jam.c), where you can inspect how the game decodes compressed video. The [disc results](source/portable/validation/disc.txt) record comparisons against the original.
+
 ## Build from the repository root
 
 Use Linux, GNU Make and a C11 compiler. The core and replay targets compile without game data.
@@ -40,6 +56,4 @@ CI compiles the portable libraries and replay harness without proprietary data. 
     make replay wasm-replay
     python3 source/portable/compare.py STUNT build
 
-The [validation guide](source/portable/validation/README.md) describes comparisons against the original and their limits. The [coverage table](source/portable/validation/coverage.tsv) maps 791 entries to C models. Coverage alone does not establish identical behavior on every path. The targets tested are little-endian with IEEE floating point.
-
-The [engine guide](source/portable/README.md) describes the original distribution layout and lower-level build commands. Use the paths above for this repository.
+The [validation guide](source/portable/validation/README.md) explains how to repeat the tests. The [Vita3K campaign](source/portable/validation/vita-campaign.txt) reproduced the desktop and WebAssembly replay log and six save files. These checks cover specific inputs and paths. Floating-point edge cases, Windows exception handling and physical Vita hardware remain outside the verified scope.
