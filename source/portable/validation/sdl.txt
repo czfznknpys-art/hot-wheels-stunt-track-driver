@@ -1,0 +1,1 @@
+SDL replay: 1973 inputs, 4419 audible blocks, pause 1, 338 outro ticks, 66707 ms, medal 2, PASS

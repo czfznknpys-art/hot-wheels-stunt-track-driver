@@ -1,0 +1,11 @@
+# Menu effects
+
+From the project root run `python3 menusfx/check.py /path/to/STUNT.EXE` with Unicorn and a C11 compiler. The 18 entries in map.tsv were previously unscored. Each has differential evidence only. No original symbol names, Watcom compiler comparison, byte matches or rule exceptions are claimed. Names describe observed behavior.
+
+* The two audio transitions select track 10 or restore the saved track. Release calls the asset cleanup and device cleanup in order. Dialog services stand in for formatting, window lookup, MessageBoxA and exit. The C wrappers bound formatting to 512 bytes. Tests cover short signed decimal messages.
+* The particle pool uses 20-byte records, three random draws per spawn, repeating 12-frame motion and a sound opportunity every 24 frames. The draw callback binds the active framebuffer and flags 15. Sound uses a zero pan and default options. The C allocator returns failure safely, while comparison assumes success.
+* Cursor targets carry the first sprite's byte dimensions. Forward motion checks action before testing the inclusive limit. Supply a readable target for every index inspected, including the wrap position. Backward motion ignores the action.
+* Preview colors replace palette entries 48 through 78. The host remap service binds the model palette, texture, size and page palette. Preview events project renderer calls into position, angle, camera and drawing arguments. The light service uses the original two vectors (0, -256, 0) and flag 1. The host binds the active framebuffer. Comparisons cover ordered calls and selected arguments, leaving rendering external. The phase update uses signed 64-bit arithmetic to truncate the complete expression. A zero rate or overflowing conversion yields INT32_MIN as in the tested x87 cases. Use ordinary game coordinate ranges.
+* Menu fonts own one allocation including a native pointer table. The source pixel table comes from the supplied executable at 00481120. Release loaded fonts and particle arrays with free. Clipping stays at 640 by 480 even for padded rows.
+
+The separate configuration path at 004260dc and resource loader at 00426cc8 remain open. Both need their own file and lifetime test cases.

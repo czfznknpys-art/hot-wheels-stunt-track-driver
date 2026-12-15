@@ -1,0 +1,4 @@
+Intro ticks 1576
+Time up 79037 limit 75000
+Practice Wire time 104229, full-scale 194
+Intro, timeout, retry, six tracks, Wire finish, exit PASS

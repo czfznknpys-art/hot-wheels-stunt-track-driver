@@ -1,0 +1,6 @@
+address	module	routine	evidence
+0041ecc0	championship	request_wheel	336 wheel request cases with x86 return and persistent flags
+0041ecf4	championship	toggle_wheel	336 wheel changes and file service traces
+00426394	championship	update_reward	336 timer cases including deadline, wrap, effects and save payload
+004264b0	championship	finish_reward	336 reward commits, table bytes and file service calls
+0042cf8c	championship	stunt_marker	336 stunt requests with marker placement and eligibility

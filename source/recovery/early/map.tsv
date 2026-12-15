@@ -1,0 +1,43 @@
+address	listing_name	module	routine	evidence
+0041028e	FUN_0041028e	recovery/early/early	early_expand	Clipping and cumulative OR in complete four-pixel groups
+00413298	FUN_00413298	recovery/early/early	early_open	Sequential JAM header and two-frame slab, bounds checked
+00413860	FUN_00413860	recovery/early/early	early_close	File and payload only, frame slab belongs to caller
+00413ac0	service_active_sound	recovery/early/early	early_service	Active channel test and service result offset
+00413d24	FUN_00413d24	recovery/early/early	early_exists	Text file existence check
+00414280	FUN_00414280	recovery/early/early	early_release	DirectDraw release order, callback for COM
+004142ec	FUN_004142ec	recovery/early/early	early_release	Duplicate DirectDraw release path
+0041438c	release_display_objects	recovery/early/early	early_shutdown	Cursor, object and window cleanup via callbacks
+00414434	FUN_00414434	recovery/early/early	early_error	Log, message box and shutdown via callbacks
+0041450c	init_ddraw	recovery/early/early	early_mode	63 DirectDraw x86 comparisons including all 240-line retries, descriptor, cooperative, failure and cleanup paths via mock COM and OS calls
+004150c4	FUN_004150c4	recovery/early/early	early_duplicate	SLE mutex last error test
+004152e8	FUN_004152e8	recovery/early/early	early_acquire	Driver choice and cooperative flags, COM work external
+00415914	FUN_00415914	recovery/early/early	early_load	Sprite manifest and default font lookup, sheet loader external
+00415ae4	FUN_00415ae4	recovery/early/early	early_find	Sixteen-byte name match with zero fallback
+00415b30	FUN_00415b30	recovery/early/early	early_pixel	Origin-relative indexed pixel write
+00415b78	FUN_00415b78	recovery/early/early	early_invalid	Sprite and frame bounds
+00415bc4	FUN_00415bc4	recovery/early/early	early_draw	SCREEN mode, sprite fallback and destination
+00415c58	FUN_00415c58	recovery/early/early	early_draw	TARGET mode, supplied destination
+00415ce8	FUN_00415ce8	recovery/early/early	early_draw	WORLD mode with origin subtraction
+00415d98	FUN_00415d98	recovery/early/early	early_draw	ALT_SCREEN mode, alternate blit arguments
+00415e34	FUN_00415e34	recovery/early/early	early_draw	ALT_WORLD mode, alternate origin-relative blit
+00415ef4	FUN_00415ef4	recovery/early/early	early_draw	ALT_ZERO mode, alternate blit with zero final flag
+00415fb4	FUN_00415fb4	recovery/early/early	early_clip	Clip rectangle assignment
+00415fcc	tick_ms	recovery/early/early	early_ticks	Host tick service, register preservation outside portable ABI
+00417250	shutdown_dsound	recovery/early/early	early_audio_close	Audio buffer release order, host stop and release
+004172c4	init_audio	recovery/early/early	early_audio_init	Capacity and buffer allocation, host device
+00417364	FUN_00417364	recovery/early/early	early_bank	Effect group and variant index, sample loading external
+00417e60	FUN_00417e60	recovery/early/early	early_play	Deadline loop, track markers and sound dispatch via event callbacks
+00417f88	FUN_00417f88	recovery/early/early	early_launch	Shared course ending setup
+00417fb8	FUN_00417fb8	recovery/early/early	early_launch	Shared course ending setup
+00417fe8	FUN_00417fe8	recovery/early/early	early_launch	Shared course ending setup
+00418018	FUN_00418018	recovery/early/early	early_finish	Course selection and completion flags
+004180b0	FUN_004180b0	recovery/early/early	early_stamp	Full resolution draw arguments
+004180d4	FUN_004180d4	recovery/early/early	early_render	66 frame dispatches against x86, model records, camera state, events and pixels. See early README for service boundaries
+00418e28	FUN_00418e28	recovery/early/early	early_stamp	Full or half resolution draw arguments
+0041902c	FUN_0041902c	recovery/early/early	early_sign	Stage one sign positions
+004199c4	FUN_004199c4	recovery/early/early	early_digits	Timer conversion and 9m59s clamp
+00419a30	FUN_00419a30	recovery/early/early	early_camera	Initial angle, fixed point coordinates and bounds, model selection external
+00419ae0	FUN_00419ae0	recovery/early/early	early_bounds	Polygon extrema and inset scaled limits
+00419cbc	FUN_00419cbc	recovery/early/early	early_clamp	Position clamp for integral bounds
+00419d48	FUN_00419d48	recovery/early/early	early_animate	Cue advance, overlay and rollover
+00419f68	FUN_00419f68	recovery/early/early	early_overlay	Transparent RGB zero and doubled scanlines, inclusive low-res bound

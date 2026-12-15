@@ -1,0 +1,129 @@
+address	listing_name	module	routine	evidence
+0043600c	FUN_0043600c	recovery/late/late	assign_scanned	C state and callback model, see late README for limits
+0043606a	FUN_0043606a	recovery/late/late	scan_class	256 retail calls compared on selected inputs
+004360ad	FUN_004360ad	recovery/late/late	scan_members	C state and callback model, see late README for limits
+004361a7	FUN_004361a7	recovery/late/late	scan_real	C state and callback model, see late README for limits
+004364be	FUN_004364be	recovery/late/late	scan_integer	C state and callback model, see late README for limits
+004366ae	FUN_004366ae	recovery/late/late	hex_digit	256 retail calls compared on selected inputs
+004366d5	FUN_004366d5	recovery/late/late	scan_limited	C state and callback model, see late README for limits
+004366fb	FUN_004366fb	recovery/late/late	allocation_payload	256 retail calls compared on selected inputs
+00436704	FUN_00436704	recovery/late/late	expand_in_place	C state and callback model, see late README for limits
+0043673e	FUN_0043673e	recovery/late/late	resize_chunk	C state and callback model, see late README for limits
+004368dc	FUN_004368dc	recovery/late/late	load_float_io	C state and callback model, see late README for limits
+004368f7	FUN_004368f7	recovery/late/late	save_environment	C state and callback model, see late README for limits
+004368fc	FUN_004368fc	recovery/late/late	restore_environment	C state and callback model, see late README for limits
+00436900	FUN_00436900	recovery/late/late	install_fp	C state and callback model, see late README for limits
+00436931	FUN_00436931	recovery/late/late	reset_fp	C state and callback model, see late README for limits
+0043693b	FUN_0043693b	recovery/late/late	probe_fp	C state and callback model, see late README for limits
+00436986	FUN_00436986	recovery/late/late	check_os_status	C state and callback model, see late README for limits
+00436991	FUN_00436991	recovery/late/late	record_os_error	C state and callback model, see late README for limits
+004369e2	FUN_004369e2	recovery/late/late	record_last_error	C state and callback model, see late README for limits
+004369f1	runtime_startup	recovery/late/late	launch_runtime	C state and callback model, see late README for limits
+00436ae2	FUN_00436ae2	recovery/late/late	configure_buffer	C state and callback model, see late README for limits
+00436b5b	FUN_00436b5b	recovery/late/late	descriptors_full	256 retail calls compared on selected inputs
+00436ba0	FUN_00436ba0	recovery/late/late	add_handle	C state and callback model, see late README for limits
+00436c19	FUN_00436c19	recovery/late/late	replace_handle	C state and callback model, see late README for limits
+00436cb5	FUN_00436cb5	recovery/late/late	forget_handle	C state and callback model, see late README for limits
+00436ce1	FUN_00436ce1	recovery/late/late	standard_handles	C state and callback model, see late README for limits
+00436d18	FUN_00436d18	recovery/late/late	increment_serial	256 retail calls compared on selected inputs
+00436d2a	FUN_00436d2a	recovery/late/late	create_access	256 retail calls compared on selected inputs
+00436d57	FUN_00436d57	recovery/late/late	open_access	256 retail calls compared on selected inputs
+00436d83	FUN_00436d83	recovery/late/late	share_access	256 retail calls compared on selected inputs
+00436db2	FUN_00436db2	recovery/late/late	compare_folded	256 retail calls compared on selected inputs
+00436df9	FUN_00436df9	recovery/late/late	character_device	C state and callback model, see late README for limits
+00436e3a	FUN_00436e3a	recovery/late/late	file_mode	256 retail calls compared on selected inputs
+00436e8f	FUN_00436e8f	recovery/late/late	set_file_mode	256 retail calls compared on selected inputs
+00436ea4	FUN_00436ea4	recovery/late/late	control_event	C state and callback model, see late README for limits
+00436ec8	FUN_00436ec8	recovery/late/late	console_signal	C state and callback model, see late README for limits
+00436efd	FUN_00436efd	recovery/late/late	needs_console_handler	C state and callback model, see late README for limits
+00436f3c	FUN_00436f3c	recovery/late/late	register_console_handler	C state and callback model, see late README for limits
+00436f68	FUN_00436f68	recovery/late/late	remove_console_handler	C state and callback model, see late README for limits
+00436f9f	FUN_00436f9f	recovery/late/late	raise_abort	C state and callback model, see late README for limits
+00436fa4	FUN_00436fa4	recovery/late/late	raise_runtime_signal	C state and callback model, see late README for limits
+00436fdd	FUN_00436fdd	recovery/late/late	raise_floating	C state and callback model, see late README for limits
+00437024	FUN_00437024	recovery/late/late	set_signal	C state and callback model, see late README for limits
+00437109	FUN_00437109	recovery/late/late	reset_signals	C state and callback model, see late README for limits
+00437154	FUN_00437154	recovery/late/late	dispatch_exception	C state and callback model, see late README for limits
+00437507	FUN_00437507	recovery/late/late	link_exception_frame	C state and callback model, see late README for limits
+00437545	FUN_00437545	recovery/late/late	unlink_exception_frame	C state and callback model, see late README for limits
+00437595	FUN_00437595	recovery/late/late	destroy_gate	C state and callback model, see late README for limits
+004375c1	FUN_004375c1	recovery/late/late	lock_table	C state and callback model, see late README for limits
+004375cb	FUN_004375cb	recovery/late/late	unlock_table	C state and callback model, see late README for limits
+004375d5	FUN_004375d5	recovery/late/late	lock_file	C state and callback model, see late README for limits
+004375e2	FUN_004375e2	recovery/late/late	unlock_file	C state and callback model, see late README for limits
+004375f2	thunk_FUN_00436ba0	recovery/late/late	add_handle	C state and callback model, see late README for limits
+004375f7	FUN_004375f7	recovery/late/late	discard_file	C state and callback model, see late README for limits
+00437613	FUN_00437613	recovery/late/late	lock_heap	C state and callback model, see late README for limits
+0043761a	FUN_0043761a	recovery/late/late	unlock_heap	C state and callback model, see late README for limits
+00437624	FUN_00437624	recovery/late/late	lock_other	C state and callback model, see late README for limits
+0043762b	FUN_0043762b	recovery/late/late	unlock_other	C state and callback model, see late README for limits
+00437635	FUN_00437635	recovery/late/late	lock_output	C state and callback model, see late README for limits
+0043763c	FUN_0043763c	recovery/late/late	unlock_output	C state and callback model, see late README for limits
+00437643	FUN_00437643	recovery/late/late	lock_signal	C state and callback model, see late README for limits
+00437648	FUN_00437648	recovery/late/late	enter_gate	C state and callback model, see late README for limits
+004376a5	FUN_004376a5	recovery/late/late	unlock_signal	C state and callback model, see late README for limits
+004376aa	FUN_004376aa	recovery/late/late	leave_gate	C state and callback model, see late README for limits
+004376cf	FUN_004376cf	recovery/late/late	get_thread	C state and callback model, see late README for limits
+004376ef	FUN_004376ef	recovery/late/late	initialize_thread	C state and callback model, see late README for limits
+0043772e	FUN_0043772e	recovery/late/late	allocate_tls	C state and callback model, see late README for limits
+0043777a	FUN_0043777a	recovery/late/late	attach_thread	C state and callback model, see late README for limits
+004377c7	FUN_004377c7	recovery/late/late	detach_thread	C state and callback model, see late README for limits
+00437814	FUN_00437814	recovery/late/late	shutdown_tls	C state and callback model, see late README for limits
+0043781e	FUN_0043781e	recovery/late/late	free_tls	C state and callback model, see late README for limits
+0043783e	FUN_0043783e	recovery/late/late	enable_threading	C state and callback model, see late README for limits
+00437957	FUN_00437957	recovery/late/late	disable_threading	C state and callback model, see late README for limits
+004379c2	FUN_004379c2	recovery/late/late	duplicate_command	C state and callback model, see late README for limits
+00437a08	FUN_00437a08	recovery/late/late	run_initializers	C state and callback model, see late README for limits
+00437a53	FUN_00437a53	recovery/late/late	run_finalizers	C state and callback model, see late README for limits
+00437aa2	FUN_00437aa2	recovery/late/late	list_streams	C state and callback model, see late README for limits
+00437b19	FUN_00437b19	recovery/late/late	cleanup_streams	C state and callback model, see late README for limits
+00437b25	FUN_00437b25	recovery/late/late	close_extra_streams	C state and callback model, see late README for limits
+00437b2a	FUN_00437b2a	recovery/late/late	close_streams	C state and callback model, see late README for limits
+00437b82	FUN_00437b82	recovery/late/late	remove_path	C state and callback model, see late README for limits
+00437b9b	FUN_00437b9b	recovery/late/late	exchange_threshold	C state and callback model, see late README for limits
+00437bbc	FUN_00437bbc	recovery/late/late	trim_arenas	C state and callback model, see late README for limits
+00437bd0	FUN_00437bd0	recovery/late/late	release_arena	C state and callback model, see late README for limits
+00437c2e	FUN_00437c2e	recovery/late/late	unlink_arena	C state and callback model, see late README for limits
+00437e89	FUN_00437e89	recovery/late/late	format_unsigned	256 retail calls compared on selected inputs
+00437ed3	FUN_00437ed3	recovery/late/late	format_signed	256 retail calls compared on selected inputs
+00437eee	FUN_00437eee	recovery/late/late	missing_float	C state and callback model, see late README for limits
+00437f25	FUN_00437f25	recovery/late/late	format_unsigned	256 retail calls compared on selected inputs
+00437f6f	FUN_00437f6f	recovery/late/late	format_signed	256 retail calls compared on selected inputs
+00437f8a	FUN_00437f8a	recovery/late/late	upper_ascii	256 retail calls compared on selected inputs
+00437f98	FUN_00437f98	recovery/late/late	debug_report	C state and callback model, see late README for limits
+00437fbe	FUN_00437fbe	recovery/late/late	fatal_exit	C state and callback model, see late README for limits
+00437ff5	FUN_00437ff5	recovery/late/late	report_fatal	C state and callback model, see late README for limits
+0043822c	FUN_0043822c	recovery/late/late	abort_with_hook	C state and callback model, see late README for limits
+00438232	FUN_00438232	recovery/late/late	abnormal_exit	C state and callback model, see late README for limits
+00438342	FUN_00438342	recovery/late/late	require_thread	C state and callback model, see late README for limits
+00438379	FUN_00438379	recovery/late/late	register_thread	C state and callback model, see late README for limits
+004383da	FUN_004383da	recovery/late/late	unregister_thread	C state and callback model, see late README for limits
+00438424	FUN_00438424	recovery/late/late	free_thread_list	C state and callback model, see late README for limits
+00438465	thunk_FUN_00438424	recovery/late/late	free_thread_list	C state and callback model, see late README for limits
+00438a14	FUN_00438a14	recovery/late/late	default_thread_hook	C state and callback model, see late README for limits
+00438a17	FUN_00438a17	recovery/late/late	thread_start	C state and callback model, see late README for limits
+00438a1e	FUN_00438a1e	recovery/late/late	thread_stop	C state and callback model, see late README for limits
+00438a25	FUN_00438a25	recovery/late/late	thread_init	C state and callback model, see late README for limits
+00438a2c	FUN_00438a2c	recovery/late/late	swap_thread_hooks	C state and callback model, see late README for limits
+004391ba	FUN_004391ba	recovery/late/late	log_failure	C state and callback model, see late README for limits
+004391f6	FUN_004391f6	recovery/late/late	fraction_part	256 retail calls compared on selected inputs
+00439210	FUN_00439210	recovery/late/late	digit_correction	256 retail calls compared on selected inputs
+0043924a	FUN_0043924a	recovery/late/late	round_unsigned	256 retail calls compared on selected inputs
+004392b5	FUN_004392b5	recovery/late/late	fixed_digits	256 retail calls compared on selected inputs
+004393d8	FUN_004393d8	recovery/late/late	adjusted_divide	Arithmetic or exception model, excludes x87 state and traps
+0043998b	__fdivp_sti_st	recovery/late/late	adjusted_divide	Arithmetic or exception model, excludes x87 state and traps
+0043999e	FUN_0043999e	recovery/late/late	reverse_divide	Arithmetic or exception model, excludes x87 state and traps
+004399b1	FUN_004399b1	recovery/late/late	reverse_divide	Arithmetic or exception model, excludes x87 state and traps
+004399c4	FUN_004399c4	recovery/late/late	divide_float	Arithmetic or exception model, excludes x87 state and traps
+00439a10	__adj_fdiv_m64	recovery/late/late	divide_double	Arithmetic or exception model, excludes x87 state and traps
+00439a5c	FUN_00439a5c	recovery/late/late	reverse_float	Arithmetic or exception model, excludes x87 state and traps
+00439aa8	FUN_00439aa8	recovery/late/late	reverse_double	Arithmetic or exception model, excludes x87 state and traps
+00439af4	FUN_00439af4	recovery/late/late	extract_exponent	256 retail calls compared on selected inputs
+00439b63	FUN_00439b63	recovery/late/late	unary_failure	Arithmetic or exception model, excludes x87 state and traps
+00439b6d	FUN_00439b6d	recovery/late/late	math_failure	Arithmetic or exception model, excludes x87 state and traps
+00439c48	FUN_00439c48	recovery/late/late	detect_divide_bug	Arithmetic or exception model, excludes x87 state and traps
+00439c9d	FUN_00439c9d	recovery/late/late	install_handler	C state and callback model, see late README for limits
+00439ceb	FUN_00439ceb	recovery/late/late	dispatch_failure	C state and callback model, see late README for limits
+00439d1a	thunk_FUN_00439dcb	recovery/late/late	default_handler	256 retail calls compared on selected inputs
+00439d1f	FUN_00439d1f	recovery/late/late	standard_stream	256 retail calls compared on selected inputs
+00439dcb	FUN_00439dcb	recovery/late/late	default_handler	256 retail calls compared on selected inputs

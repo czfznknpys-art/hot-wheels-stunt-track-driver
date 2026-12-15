@@ -1,0 +1,9 @@
+864 functions, totals: [53317, 2700, 354, 2546, 658, 2845]
+53317 paths from 864 entries and interior sites, 775850 executed sites matched the lift
+53301 site checks passed, 16 INT 6 trap boundaries only, 0 skipped
+stunt.s regenerated identically
+storage.s regenerated identically
+addresses.inc regenerated identically
+imports.tsv regenerated identically
+pointers.tsv regenerated identically
+translated.inc regenerated identically

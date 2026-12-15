@@ -1,0 +1,13 @@
+# Low-level media support
+
+Run `python3 check.py /path/to/STUNT.EXE`. The test builds portable C11 in temporary storage, links the existing asset palette helper and compares against individual x86 entry points in Unicorn. It uses a low stack for the Watcom segment save and restore instructions. This module is recovery evidence with inferred interfaces. No compiler byte matches or integration into the running game are claimed.
+
+The file model uses single-threaded calls and synchronous descriptor callbacks. The tests substitute locking, descriptor I/O, allocator addresses and error reporting on the x86 side. Reads require an allocated buffer. Writes also support lazy allocation. Console detection, native errno and descriptor ownership are outside this model. File loads require an output buffer at least the measured length. Filesystem comparisons use isolated temporary files.
+
+The 261 item-write comparisons exercise the real x86 buffer initialization and flush routines. They include binary writes above and below 512 bytes, writes into occupied buffers, CR/LF expansion, line and unbuffered modes, sticky status flags, short descriptor writes, zero results and failed writes. The 197 expanded cases check descriptor request sizes, transferred bytes, return value, flags and pending buffer state. The original returns zero completed items on a new write error even after some bytes have been transferred. Allocation failure fallback is implemented but has no forced failure test.
+
+The range shader takes a byte offset and a count of RGB triples for its input window. Its destination starts at a separate palette index. Callers must keep both windows inside 256 colors. Passing a null output requests allocation. Reuse the returned pointer and free it when done. Eight comparisons check all 4096 output bytes, including outside the target range, with full, empty, offset and boundary windows. The x86 allocator is stubbed to a fixed address.
+
+The graphics tests compare palette outputs and render state. Texture input uses six-bit RGB. The nearest-color computation uses portable floating point and may differ at ties from the x87 calculation. The fallback indices are 1 through 13. Palette zero remains transparent when remapping textures. The 128-byte face append treats each record as opaque because the routine only copies it. The caller must provide space for the records. The allocation comparisons assume positive dimensions and successful allocations.
+
+The additional file and heap routines model policy through callbacks. Scripted host tests cover the lists, descriptor lifecycle and arena selection. Host vsprintf replaces the Watcom formatter. The native allocator and surrounding renderer are outside this module.

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b101d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,"><title>Stunt Track Driver</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 48% 4%,#252f46,#0a0e18 77%);color:#fff;font:600 14px system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(96vw,calc((100svh - 114px)*4/3),1100px);padding:10px 0}
+header,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:10px;justify-content:flex-end}
+#status{margin-right:auto;letter-spacing:.08em;font-size:11px;color:#c5cbd6;cursor:default}
+#status:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffb520;margin-right:7px}
+#status.ok:before{background:#61e6a4}
+button{border:1px solid #4e5870;border-radius:8px;padding:8px 13px;background:linear-gradient(#273248,#182032);color:white;font:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button.held,button:active{background:#475f84;transform:translateY(2px);box-shadow:inset 0 2px 8px #0a102877}
+canvas{display:block;width:100%;aspect-ratio:4/3;background:#101626;box-shadow:0 12px 48px #0005;touch-action:none;border-radius:5px}
+canvas:fullscreen{object-fit:contain;background:#080d17;height:100%}
+footer{margin:14px 0 0;color:#c6cddd;flex-wrap:wrap;font-size:13px}
+b{color:#ffcb2a}
+.pad,.note{display:none}
+@media (pointer:coarse),(max-width:700px),(max-height:500px) and (hover:none){
+ html,body,main{touch-action:none;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ body{height:100vh;height:100dvh;min-height:0;padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ main{padding:0;display:grid;width:100%;height:100%;max-width:650px;grid-template-columns:1fr 1fr;grid-template-rows:48px minmax(0,1fr) auto auto;gap:10px 14px;align-items:center}
+ header{grid-column:1/-1;margin:0;justify-content:space-between;gap:5px}
+ .tools{gap:5px}
+ button{min-height:44px;font-size:clamp(11px,3vw,15px);padding:5px 8px;letter-spacing:.01em}
+ #status{font-size:10px;margin-right:0;order:1;letter-spacing:.03em}
+ .tools:last-child{order:2}
+ #full,footer{display:none}
+ canvas{width:100%;height:100%;object-fit:contain;grid-column:1/-1;min-height:0;box-shadow:none}
+ .note{display:block;grid-column:1/-1;text-align:center;color:#b4bfd3;font-size:clamp(11px,3vw,14px);line-height:1.5;padding:0 0 3px}
+ .pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-template-rows:clamp(46px,8dvh,68px) clamp(68px,13dvh,116px);padding-bottom:5px}
+ .pad button{border-radius:15px;padding:2px;box-shadow:0 4px #080c16,inset 0 1px #ffffff15;font-size:clamp(12px,3.3vw,17px);font-weight:800}
+ .pad button.held{box-shadow:inset 0 0 0 2px #fff;transform:translateY(3px);filter:brightness(1.25)}
+ .pad .steer{font-family:Arial,sans-serif;font-size:32px;line-height:1}
+ #gas{background:#ffcb2a;color:#1d1a14;border-color:#ffdc61}
+ #brake{background:#7a2930;border-color:#e45654}
+ .pedal span{display:block;font-size:18px;line-height:1.15}
+ .pad .roll{font-weight:700;color:#e4e9f2;font-size:12px}
+}
+@media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:700px){
+ main{max-width:1400px;grid-template-columns:clamp(116px,18vw,196px) minmax(0,1fr) clamp(116px,18vw,196px);grid-template-rows:46px 1fr auto;gap:6px 10px}
+ header{display:contents}
+ .tools{grid-row:1;grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .tools:first-child{grid-template-columns:1fr}
+ .tools:last-child{grid-column:3}
+ .tools button{font-size:clamp(11px,1.5vw,14px);padding:3px}
+ #status{grid-row:2;grid-column:1;justify-self:center}
+ .note{grid-row:2;grid-column:3;font-size:11px;padding:0}
+ .note .long{display:none}
+ canvas{grid-row:1/-1;grid-column:2}
+ .pad{grid-row:3;grid-column:1;grid-template-rows:clamp(44px,16dvh,76px) clamp(68px,29dvh,145px);gap:8px 5px}
+ .pad.right{grid-column:3}
+ .pad button{font-size:clamp(11px,1.6vw,16px);border-radius:12px}
+ .pad .roll{font-size:clamp(10px,1.4vw,14px)}
+}
+@media (orientation:landscape) and (max-height:255px){.note,#status{display:none}.pad{grid-template-rows:44px 60px}}
+@media (orientation:portrait) and (max-width:355px){header button{min-width:44px;font-size:11px;padding:4px}.tools{gap:3px}#status{font-size:9px}.pad{gap:6px}.note{font-size:10px}}
+ .rolls{grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:5px}
+ .racing .rolls{display:grid}
+ .pad.right .pedal{grid-row:2}
+ .rolls .roll{font-size:clamp(11px,1.5vw,14px)}
+ .tools button{white-space:nowrap}
+ @media (orientation:portrait) and (pointer:coarse){
+   main{align-content:center;grid-template-rows:48px minmax(0,min(75vw,480px)) auto auto}
+   .note{margin:8px 0}
+ }
+ @media (orientation:landscape) and (pointer:coarse){.tools button{font-size:clamp(10px,1.45vw,14px)}}
+
+ body{background-color:#0f1c51;background-image:linear-gradient(100deg,#010418a8,transparent 50%,#010418bf),repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px),repeating-conic-gradient(from 10deg at 50% 50%,#173171 0 25%,#0f235e 0 50%);background-size:100% 100%,100% 100%,60px 60px;background-image:linear-gradient(115deg,#000621aa,#0727aa30 45%,#030721ba),repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px),repeating-conic-gradient(#173171 0 25%,#0f235e 0 50%)}
+ button,.pad button{font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-style:italic;text-transform:uppercase;border-radius:6px;border:2px solid;border-color:#effaff #51546b #444052 #abc4eb;box-shadow:0 3px 0 #020313,0 0 0 2px #000b1f,inset 0 0 0 2px #020f3980;background:linear-gradient(#6078ac,#344678 47%,#182655 50%,#1e387c);text-shadow:1px 2px #01051b;letter-spacing:.02em}
+ header button{font-size:12px}
+ canvas{border-radius:0;outline:2px solid #7d98bd;box-shadow:0 0 0 5px #03091e,0 8px 18px #0009}
+ main{gap:12px 15px}
+ #status{color:#fff;font-weight:900;font-style:italic;text-shadow:2px 2px #000}
+ #status.ok:before{background:#adff21;box-shadow:0 0 6px #54ff31;border:1px solid #f6ffb3}
+ .note,footer{font-weight:900;font-style:italic;text-shadow:2px 2px #020216;color:white}
+ footer{background:#060824b8;padding:7px 9px}
+ #gas{background:linear-gradient(#fff176,#ffcd14 48%,#ff9d07 50%,#ffdc1c);border-color:#ffffcc #c7750d #8c3209 #fff591;color:#181331;text-shadow:1px 1px #ffdb48}
+ #brake{background:linear-gradient(#fd6858,#ec1a25 48%,#9c0b16 50%,#dc1c19);border-color:#ffd0a3 #b3260f #8a2121 #ff9e76}
+ .pad .steer{display:grid;place-items:center}
+ .steer i{width:60%;height:50%;background:#ffdf21;clip-path:polygon(0 50%,55% 0,55% 28%,100% 28%,100% 72%,55% 72%,55% 100%)}
+ .steer[aria-label="Right"] i{transform:rotate(180deg)}
+ .pad button.held,button:active{filter:brightness(1.25);transform:none;box-shadow:0 0 0 2px #fff,inset 0 5px 9px #02072a99}
+ @media (max-width:360px){header .tools button{font-size:10px;padding:3px}}
+ @media (orientation:landscape) and (pointer:coarse){main{gap:7px 12px}.note{font-size:12px}.tools button{padding:3px 0;font-size:clamp(10px,1.45vw,13px)}}
+body:not(.racing) .pad,body:not(.racing) header,
+body:not(.racing) .drive-help,body.racing .menu-help{display:none}
+body:not(.racing) main{width:min(96vw,calc((100svh - 78px)*4/3),1100px)}
+body:not(.racing) footer{justify-content:center;gap:1em 2em}
+canvas{min-width:0;object-fit:contain}
+@media (pointer:coarse),(max-width:700px),(max-height:500px) and (hover:none){
+ body:not(.racing) main{width:100%}
+}
+canvas{cursor:pointer}
+@media(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){body.racing main{grid-template-rows:48px minmax(0,min(75vw,480px)) auto}}
+@media (pointer:coarse),(max-width:700px),(max-height:500px) and (hover:none){
+ body:not(.racing) main{display:flex;align-items:center;justify-content:center;max-width:none;min-height:0}
+ body:not(.racing) canvas{height:auto;width:100%;max-height:100%;max-width:calc((100dvh - 16px)*4/3);object-fit:contain}
+ .pad.right{grid-template-rows:clamp(46px,8dvh,68px) clamp(68px,13dvh,116px)}
+ .pad.right .pedal{grid-row:2}
+ .pad{align-self:end}
+ .pad .flip{font-size:clamp(11px,1.6vw,16px);color:#ffe873;line-height:1.06}
+ .note{display:none}
+}
+@media(orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:700px){
+ .pad.right{grid-template-rows:clamp(44px,16dvh,76px) clamp(68px,29dvh,145px)}
+}
+@media(orientation:landscape) and (max-height:300px){
+ .pad.right{grid-template-rows:44px 60px}
+ .pad.left{grid-template-rows:44px 60px}
+}
+body[data-mode="intro"]:after{content:"TAP TO SKIP";position:fixed;bottom:max(6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:7px 16px;background:#101235db;border-bottom:3px solid #ffcf19;font:bold italic 14px Arial;letter-spacing:1px;color:#fff;pointer-events:none}
+/* Keep hit targets fixed as fingers move between adjacent controls. */
+.pad button.held{border-color:#ffdf21;box-shadow:inset 0 0 0 3px #061348,inset 0 6px 14px #010c33ce,0 0 8px #ffd50077}
+body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd7414 #9a4909 #fff276;color:#fff6b3}
+.pad button > *{pointer-events:none}
+@media (orientation:landscape) and (pointer:coarse) {
+ .tools:first-child{grid-template-columns:1fr}
+ .tools:last-child{grid-template-columns:1.2fr 1fr}
+ .tools button{min-width:0;font-size:clamp(10px,1.45vw,14px)}
+}
+/* Only the local folder prompt is visible until the first frame. */
+[hidden]{display:none!important}
+#loader{
+ width:min(94vw,34rem);max-height:92dvh;padding:clamp(12px,4vh,28px) clamp(14px,5vw,36px);
+ text-align:center;line-height:1.45;overflow:auto;touch-action:pan-y;
+ border:3px solid;border-color:#c7dcff #4c5b8a #343d65 #a8c5ef;
+ background:linear-gradient(160deg,#244586,#101c52 52%,#070e31);
+ box-shadow:0 0 0 4px #03091e,0 12px 28px #0008;
+}
+#loader h1{
+ margin:0;color:#ffdc37;font:1000 italic clamp(19px,5vw,31px)/1.1 Impact,"Arial Black",Arial,sans-serif;
+ text-shadow:2px 2px #ac2309,3px 4px #04071c;text-transform:uppercase;
+}
+#loader p{margin:clamp(8px,2.5vh,18px) 0}
+#loader small{display:block;color:#c5d8ff;font-weight:500}
+#choose{
+ min-height:44px;padding:10px 22px;background:linear-gradient(#fff176,#ffcd14 48%,#ff9d07 50%,#ffdc1c);
+ border-color:#ffffcc #c7750d #8c3209 #fff591;color:#181331;text-shadow:1px 1px #ffdb48;
+}
+#choose:disabled{cursor:progress}
+#loadMessage{font-size:13px;color:#ffe479;overflow-wrap:anywhere}
+#loadMessage:empty{display:none}
+</style>
+<body>
+<section id="loader" aria-labelledby="heading">
+ <h1 id="heading">Stunt Track Driver</h1>
+ <p>Choose the game folder containing <b>DATA</b>, <b>MENUDATA</b> and <b>SAVES</b>.</p>
+ <input id="folder" aria-label="Game folder" type="file" webkitdirectory multiple hidden>
+ <button id="choose" type="button">Choose game folder</button>
+ <p id="loadMessage" role="status" aria-live="polite"></p>
+ <p><small>Game files stay on this device.</small></p>
+</section>
+<main hidden>
+<header>
+ <div class="tools"><button data-k="escape">Pause</button></div>
+ <small id="status" role="status">LOCAL</small>
+ <div class="tools"><button data-k="r">Restart</button><button id="sound" aria-pressed="true">Sound</button><button id="full">Full screen</button></div>
+</header>
+<canvas width="640" height="480" tabindex="0" aria-label="Live racing game"></canvas>
+
+<div class="pad left"><div class="rolls">
+  <button class="roll" data-k="z" aria-label="Roll left">↶ Roll</button>
+  <button class="roll" data-k="x" aria-label="Roll right">Roll ↷</button>
+ </div>
+ 
+ <button class="steer" data-k="right" aria-label="Left"><i></i></button>
+ <button class="steer" data-k="left" aria-label="Right"><i></i></button>
+</div>
+<div class="pad right">
+ <button class="flip" data-k="front">Front<br>flip</button>
+ <button class="flip" data-k="back">Back<br>flip</button>
+ <button class="pedal" id="brake" data-k="down"><span>▼</span><strong>BRAKE</strong></button>
+ <button class="pedal" id="gas" data-k="up"><span>▲</span><strong>GAS</strong></button>
+</div>
+<footer class="menu-help"><span>Click an icon to choose</span><span><b>Arrows</b> Navigate</span><span><b>Enter</b> Confirm</span><span><b>Esc</b> Back</span></footer>
+<footer class="drive-help"><span><b>↑ ↓</b> Gas / brake / pitch</span><span><b>← →</b> Steer</span><span><b>Z X</b> Roll</span><span><b>Esc</b> Pause</span><span><b>R</b> Restart</span><span><b>M</b> Sound</span></footer>
+</main>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),statusEl=document.querySelector('#status')
+const sound=document.querySelector('#sound'),down=new Map()
+const game=document.querySelector('main'),loader=document.querySelector('#loader')
+const folder=document.querySelector('#folder'),choose=document.querySelector('#choose')
+const loadMessage=document.querySelector('#loadMessage')
+let worker=null,audio,when=0,muted=false
+const gasLabel=document.querySelector('#gas strong'),brakeLabel=document.querySelector('#brake strong')
+const menuHint=document.querySelector('.menu-help span')
+const hints={
+ title:'Click an icon to choose',editor:'Z to undo · Space to save and race',
+ pause:'P to resume',cars:'Select a car on the wheel',result:'Click to continue',outro:'Click to skip',intro:'Click to skip',credits:'Click to go back'
+}
+const pages=['title','prix','tracks','cars','slots','editor','drive','pause','result','victory','intro','credits','quit','outro']
+let mode='title'
+const queuedAudio=new Set()
+function stopAudio(){
+ for(const node of queuedAudio){node.stop();node.disconnect()}
+ queuedAudio.clear()
+ when=0
+}
+function setPage({page,flags,choice,course}){
+ const next=pages[page]||'title'
+ const airborne=next==='drive' && !!(flags&1)
+ if(next!==mode){
+  if(next==="pause")stopAudio()
+  clearKeys()
+  menuHint.textContent=hints[next]||'Click to select'
+ }
+ mode=next
+ document.body.dataset.mode=next
+ if(choice!==undefined)document.body.dataset.choice=choice
+ if(course!==undefined)document.body.dataset.course=course
+ document.body.classList.toggle('racing',next==='drive')
+ if(document.body.classList.contains('airborne')!==airborne){
+  document.body.classList.toggle('airborne',airborne)
+  gasLabel.textContent=airborne?'UP':'GAS'
+  brakeLabel.textContent=airborne?'DOWN':'BRAKE'
+ }
+}
+function awaken(){
+ try{
+  audio??=new (window.AudioContext||window.webkitAudioContext)()
+  if(audio.state!=='running')audio.resume().catch(()=>{})
+ }catch{}
+}
+function send(k){if(!game.hidden)worker?.postMessage(k)}
+function release(id){
+ const k=down.get(id)
+ if(!k)return
+ down.delete(id)
+ if(!Array.from(down.values()).includes(k)){
+  send('-'+k)
+  document.querySelector('[data-k="'+k+'"]')?.classList.remove('held')
+ }
+}
+function press(id,k){
+ if(down.get(id)===k)return
+ release(id)
+ if(!Array.from(down.values()).includes(k)){
+  send(k)
+  document.querySelector('[data-k="'+k+'"]')?.classList.add('held')
+ }
+ down.set(id,k)
+}
+let pausePointer=null
+function clearKeys(){pausePointer=null;for(const id of down.keys())release(id)}
+function blurGame(){clearKeys();stopAudio();send('blur')}
+// Each output packet contains one interleaved stereo block at 48 kHz.
+function playSamples(block){
+ if(!block?.byteLength || audio?.state!=='running' || muted || document.hidden || mode==='pause')return
+ const samples=new Int16Array(block)
+ const buf=audio.createBuffer(2,samples.length/2,48000)
+ const left=buf.getChannelData(0),right=buf.getChannelData(1)
+ for(let i=0;i<left.length;i++){
+  left[i]=samples[i*2]/32768
+  right[i]=samples[i*2+1]/32768
+ }
+ const out=audio.createBufferSource()
+ out.buffer=buf
+ out.connect(audio.destination)
+ if(when>audio.currentTime+.22)stopAudio()
+ if(when<audio.currentTime)when=audio.currentTime+.055
+ queuedAudio.add(out)
+ out.onended=()=>queuedAudio.delete(out)
+ out.start(when)
+ when+=buf.duration
+}
+
+function showFrame(data){
+ if(data.rgba?.byteLength){
+  const image=new ImageData(new Uint8ClampedArray(data.rgba),640,480)
+  ctx.putImageData(image,0,0)
+ }
+ setPage(data)
+ if(game.hidden){
+  loader.hidden=true
+  game.hidden=false
+  statusEl.className='ok'
+  canvas.focus({preventScroll:true})
+ }
+ playSamples(data.audio)
+}
+function fail(message){
+ worker?.terminate()
+ worker=null
+ clearKeys()
+ stopAudio()
+ game.hidden=true
+ loader.hidden=false
+ choose.disabled=false
+ choose.textContent='Choose game folder'
+ document.body.classList.remove('racing','airborne')
+ delete document.body.dataset.mode
+ gasLabel.textContent='GAS'
+ brakeLabel.textContent='BRAKE'
+ loadMessage.textContent=message || 'Could not open the game folder.'
+ choose.focus({preventScroll:true})
+}
+function launch(files){
+ choose.disabled=true
+ choose.textContent='Loading…'
+ loadMessage.textContent='Opening game files…'
+ try{
+  const current=worker=new Worker('worker.js?v=2')
+  current.onerror=e=>{
+   if(worker===current)fail(e.message || 'Could not start the game worker.')
+  }
+  current.onmessageerror=()=>{
+   if(worker===current)fail('Could not read game data from the worker.')
+  }
+  current.onmessage=({data})=>{
+   if(worker!==current)return
+   if(data.type==='error'){fail(data.message);return}
+   if(data.type==='ready'){loadMessage.textContent='Starting game…';return}
+   if(data.type!=='frame')return
+   try{
+    showFrame(data)
+    current.postMessage('ack')
+   }catch(error){
+    fail(error.message)
+   }
+  }
+  current.postMessage({files})
+ }catch(error){
+  fail(error.message)
+ }
+}
+choose.onclick=()=>{
+ awaken()
+ folder.click()
+}
+folder.onchange=()=>{
+ if(!folder.files.length || worker)return
+ // WebKit drops webkitRelativePath when a File is cloned into a worker.
+ const files=Array.from(folder.files,file=>({file,path:file.webkitRelativePath}))
+ folder.value=''
+ awaken()
+ launch(files)
+}
+if(location.protocol==='file:'){
+ choose.disabled=true
+ loadMessage.textContent='Open this page through a local web server so the game worker can load.'
+}else if(!('webkitdirectory' in folder) || !window.Worker || !window.WebAssembly){
+ choose.disabled=true
+ loadMessage.textContent='Use a browser with folder selection, Web Workers and WebAssembly support.'
+}
+function key(e){return e.key.toLowerCase().replace('arrow','').replace(' ','space')}
+onkeydown=e=>{
+ if(game.hidden||e.ctrlKey||e.altKey||e.metaKey)return
+ const k=key(e)
+ if(!['up','down','left','right','enter','escape','space','q','e','w','s','a','d','z','x','r','p','m'].includes(k))return
+ e.preventDefault()
+ if(!e.repeat){awaken();if(k==='m')sound.click();else press('key'+e.code,k)}
+}
+onkeyup=e=>release('key'+e.code)
+const slideGroups=[['left','right'],['up','down','front','back'],['z','x']]
+// Pause is a deliberate tap, never part of a driving chord or slide.
+const pauseButton=document.querySelector('[data-k="escape"]')
+addEventListener('pointerdown',()=>{pausePointer=null},true)
+pauseButton.onpointerdown=e=>{
+ e.preventDefault()
+ if(mode!=='drive'||e.button!==0||!e.isPrimary||down.size)return
+ pausePointer=e.pointerId
+ pauseButton.setPointerCapture(e.pointerId)
+}
+pauseButton.onpointerup=e=>{
+ if(e.pointerId!==pausePointer)return
+ pausePointer=null
+ if(mode==='drive'&&!down.size&&document.elementFromPoint(e.clientX,e.clientY)===pauseButton){
+  send('escape');send('-escape')
+ }
+}
+pauseButton.onlostpointercapture=()=>{pausePointer=null}
+pauseButton.onclick=e=>{
+ if(e.detail===0&&!e.pointerType&&mode==='drive'&&!down.size){send('escape');send('-escape')}
+}
+for(const b of document.querySelectorAll('[data-k]:not([data-k="escape"])')){
+ b.onpointerdown=e=>{
+  if(e.button!==0)return
+  e.preventDefault()
+  b.setPointerCapture(e.pointerId)
+  press(e.pointerId,b.dataset.k)
+  awaken()
+ }
+ b.onpointermove=e=>{
+  if(!down.has(e.pointerId))return
+  const group=slideGroups.find(g=>g.includes(b.dataset.k))
+  if(!group)return
+  const next=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k]')?.dataset.k
+  if(group.includes(next) || (mode==='drive' && ['left','right','z','x'].includes(next) && !group.includes('up')))press(e.pointerId,next)
+ }
+ b.onlostpointercapture=e=>release(e.pointerId)
+ b.onclick=e=>{if(e.detail===0){press('assist',b.dataset.k);release('assist')}}
+}
+for(const name of ['pointerup','pointercancel'])addEventListener(name,e=>release(e.pointerId),true)
+addEventListener('pointerup',awaken,{passive:true})
+// iOS can briefly drop window focus while the game is still visible.
+addEventListener('blur',clearKeys)
+addEventListener('pagehide',blurGame)
+addEventListener('orientationchange',clearKeys)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)blurGame()})
+document.addEventListener('contextmenu',e=>e.preventDefault())
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false})
+canvas.onpointerdown=e=>{
+ if(mode==='drive'){e.preventDefault();return}
+ canvas.focus({preventScroll:true})
+ awaken()
+ if(e.button!==0)return
+ e.preventDefault()
+ const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/640,r.height/480)
+ const x=Math.floor((e.clientX-r.left-r.width/2)/scale+320),y=Math.floor((e.clientY-r.top-r.height/2)/scale+240)
+ if(x>=0&&y>=0&&x<640&&y<480)send('tap '+x+' '+y)
+}
+sound.onclick=()=>{awaken();muted=!muted;if(muted)stopAudio();sound.textContent=muted?'Muted':'Sound';sound.setAttribute('aria-pressed',String(!muted))}
+const full=document.querySelector('#full')
+if(!canvas.requestFullscreen)full.hidden=true
+full.onclick=()=>canvas.requestFullscreen()
+</script></body></html>

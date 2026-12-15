@@ -1,0 +1,865 @@
+address	listing_name	module	routine	evidence
+00410010	FUN_00410010	recovery/abi/hooks	text_start_hook	Retail function is a single RET, no side effects. Name inferred.
+00410011	decode_reference_runs	jam	decode	Reference runs verified on 1523 frames
+0041009f	decode_history_runs	jam	decode	History runs verified on 16738 frames
+00410129	FUN_00410129	video	clip_copy	512 clipping tests with a 128 byte pitch
+0041028e	FUN_0041028e	recovery/early/early	early_expand	Clipping and cumulative OR in complete four-pixel groups
+004103dc	FUN_004103dc	video	clip_copy	512 tests using the second viewport
+00410544	FUN_00410544	sprites/sprite	asp_draw	ASP_NORMAL matched 3916 framebuffers including clipped draws and alpha ramps
+00410a98	FUN_00410a98	sprites/sprite	asp_draw	ASP_TINT matched 1966 framebuffers including clipped draws and alpha ramps
+00410dac	FUN_00410dac	sprites/sprite	asp_draw	ASP_REPLACE matched 1756 framebuffers on single-byte sprites
+00410f8c	FUN_00410f8c	video	copy_rows	512 contiguous source cases
+00410fc4	FUN_00410fc4	video	copy_rows	512 strided source cases
+00411000	FUN_00411000	assets/assets	asset_pcx	16 PCX and 2 MAP images. 4792320 pixels and dimensions compared
+004111d8	FUN_004111d8	winmedia/winmedia	save_pcx	21 PCX files vs x86 with zeroed stack padding plus failed open
+00411550	read_registry_setting	winmedia/winmedia	read_registry_setting	9 machine key and InstallPath results vs x86 with scripted registry
+00411608	FUN_00411608	winmedia/winmedia	read_cd_directory	9 machine key and CDDATADIR results vs x86 with scripted registry
+004116c0	FUN_004116c0	winmedia/winmedia	media_message	3 formatted title and message pairs vs x86 with runtime formatter substituted
+00411710	FUN_00411710	winmedia/winmedia	media_close	Open and absent file cases vs x86
+00411744	stop_release_current_buffer	stream/stream	stream_release	10 x86 stop and release state comparisons. Memory mode
+004117a4	stop_current_buffer	stream/stream	stream_stop	10 explicit x86 stops plus natural ends
+004117e8	FUN_004117e8	winmedia/winmedia	media_shutdown	4 active and file combinations with buffer release and cleared allocation pointers
+004118a8	init_dsound	winmedia/winmedia	init_dsound	6 initialization paths vs x86 including existing device and both failures
+0041190c	FUN_0041190c	winmedia/winmedia	media_word	8 stream lengths vs x86 including short reads
+0041193c	FUN_0041193c	winmedia/winmedia	media_read	32 size and length combinations vs x86
+00411958	FUN_00411958	stream/stream	stream_probe	23 x86 SLAG compressed lengths and sample rates
+00411ad0	FUN_00411ad0	winmedia/winmedia	media_file_buffer	48 file and device scenarios vs x86 buffer requests and stream flags
+00411d34	FUN_00411d34	winmedia/winmedia	media_default_buffer	48 default descriptor cases vs x86 with varied prior state and host failures
+00411e24	FUN_00411e24	winmedia/winmedia	media_prepare	50 enabled and disabled scenarios vs x86 including null filename
+00412188	FUN_00412188	stream/stream	stream_loop	10 guarded looping starts vs x86
+004121e4	FUN_004121e4	audio/audio	audio_decode	45,651,636 PCM samples and chunk states vs x86
+004122ec	FUN_004122ec	audio/audio	audio_read	12 chained x86 memory reads. Cursor, state and output only
+00412524	lock_unlock_audio_buffer	winmedia/winmedia	lock_unlock_audio_buffer	18 lock cases vs x86 with split span copies and lock failure
+004125c0	FUN_004125c0	stream/stream	stream_once	10 guarded nonlooping starts vs x86
+0041261c	service_audio_buffers	stream/stream	stream_service	50 worker calls vs x86. Cursor, state, PCM ring and playback with simulated DirectSound
+00412b5c	FUN_00412b5c	stream/stream	stream_load	23 complete packed payloads vs x86 memory loader. Caller owns source bytes
+00412d48	FUN_00412d48	winmedia/winmedia	media_size	8 file lengths and failed open vs x86
+00412d8c	FUN_00412d8c	audio/setup	audio_open_buffer	23 in-memory streams vs x86, initial 128 KiB upload, state, split locks and synthetic short track
+00413298	FUN_00413298	recovery/early/early	early_open	Sequential JAM header and two-frame slab, bounds checked
+0041338c	FUN_0041338c	jam	jam_open	Header and two buffers only. Host owns file and allocation
+00413468	FUN_00413468	jam	jam_read	Rewind behavior on WIN.JAM only
+00413480	read_chunk_alternating	jam	jam_read	2066 alternating frame reads
+0041361c	read_chunk_indexed	jam	jam_read	16195 indexed frame reads
+00413860	FUN_00413860	recovery/early/early	early_close	File and payload only, frame slab belongs to caller
+00413874	read_chunk_variant	jam	jam_read	16195 frame offset seeks. Metadata-first seek paths untested
+00413ac0	service_active_sound	recovery/early/early	early_service	Active channel test and service result offset
+00413aec	FUN_00413aec	video	movie_due	Frame counter arithmetic only
+00413b60	FUN_00413b60	video	movie_due	Clock logic only
+00413d24	FUN_00413d24	recovery/early/early	early_exists	Text file existence check
+00413d44	FUN_00413d44	video	movie_due	20 Hz clock only
+00413f88	FUN_00413f88	jam	jam_set_reservation	Caller setup modeled with the mask routine
+00413f90	FUN_00413f90	stream/stream	stream_restart	20 restarts with short and long tracks vs x86
+00414270	FUN_00414270	platform/platform	game_instance	State getter checked in 32 host configurations
+00414278	FUN_00414278	platform/platform	game_window	State getter checked in 32 host configurations
+00414280	FUN_00414280	recovery/early/early	early_release	DirectDraw release order, callback for COM
+004142ec	FUN_004142ec	recovery/early/early	early_release	Duplicate DirectDraw release path
+00414358	FUN_00414358	platform/platform	destroy_window	32 window and timer shutdown traces
+0041438c	release_display_objects	recovery/early/early	early_shutdown	Cursor, object and window cleanup via callbacks
+00414434	FUN_00414434	recovery/early/early	early_error	Log, message box and shutdown via callbacks
+0041450c	init_ddraw	recovery/early/early	early_mode	63 DirectDraw x86 comparisons including all 240-line retries, descriptor, cooperative, failure and cleanup paths via mock COM and OS calls
+00414e84	FUN_00414e84	recovery/abi/hooks	transition_hook	Retail function is a single RET, no side effects. Name inferred.
+00414e88	present_surfaces	display/display	display_present	216 presentation traces and full indexed buffers compared against x86 with a simulated display
+00414fe4	FUN_00414fe4	display/display	display_clear	36 clears including 240 to 200 mode and adjacent guard bytes
+00415004	FUN_00415004	platform/platform	window_proc	224 window messages with original timer and activation handlers
+004150c4	FUN_004150c4	recovery/early/early	early_duplicate	SLE mutex last error test
+004150f0	create_main_window	platform/platform	create_main_window	Two window creation modes and 32 timer traces. Host handles fatal errors
+004152e8	FUN_004152e8	recovery/early/early	early_acquire	Driver choice and cooperative flags, COM work external
+00415434	pump_messages	platform/platform	pump_messages	32 scripted queues via platform_pump
+00415480	wait_and_pump_messages	platform/platform	wait_and_pump_messages	32 scripted queues including exit at entry
+004154c4	FUN_004154c4	assets/assets	asset_alf	GARAGE.ALF full 1048576 bytes compared
+00415514	FUN_00415514	palette/palette	palette_from_file	58 ASP tails and simulated open and seek failures. Host supplies file bytes
+00415598	FUN_00415598	assets/assets	asset_palette	152 full or partial palette reads
+00415604	update_palette	palette/palette	palette_update	DirectDraw request traces including create, attach and SetEntries failures
+00415694	FUN_00415694	palette/palette	palette_black	5 blackout tests against x86 with mock display
+004156c8	FUN_004156c8	palette/palette	palette_load	58 ASP files with new and retained palettes. Host owns cache and out-of-memory handling
+004157e8	FUN_004157e8	assets/assets	asp_open	58 archives. 1594 relocated slots and payloads compared with asp_frame
+00415914	FUN_00415914	recovery/early/early	early_load	Sprite manifest and default font lookup, sheet loader external
+00415ae4	FUN_00415ae4	recovery/early/early	early_find	Sixteen-byte name match with zero fallback
+00415b30	FUN_00415b30	recovery/early/early	early_pixel	Origin-relative indexed pixel write
+00415b78	FUN_00415b78	recovery/early/early	early_invalid	Sprite and frame bounds
+00415bc4	FUN_00415bc4	recovery/early/early	early_draw	SCREEN mode, sprite fallback and destination
+00415c58	FUN_00415c58	recovery/early/early	early_draw	TARGET mode, supplied destination
+00415ce8	FUN_00415ce8	recovery/early/early	early_draw	WORLD mode with origin subtraction
+00415d98	FUN_00415d98	recovery/early/early	early_draw	ALT_SCREEN mode, alternate blit arguments
+00415e34	FUN_00415e34	recovery/early/early	early_draw	ALT_WORLD mode, alternate origin-relative blit
+00415ef4	FUN_00415ef4	recovery/early/early	early_draw	ALT_ZERO mode, alternate blit with zero final flag
+00415fb4	FUN_00415fb4	recovery/early/early	early_clip	Clip rectangle assignment
+00415fcc	tick_ms	recovery/early/early	early_ticks	Host tick service, register preservation outside portable ABI
+00415fd8	FUN_00415fd8	platform/platform	pump_status	32 scripted queues and status returns
+00416020	wait_vblank_begin	display/display	display_vblank	Vblank begin call arguments and result on success and error
+00416034	FUN_00416034	video	palette_entries	Conversion only. Vertical blank and palette upload excluded
+00416088	FUN_00416088	video	palette_entries	512 palette conversions before DirectDraw
+004160cc	FUN_004160cc	video	expand_rows	512 row expansions before presentation
+00416140	FUN_00416140	carmath/bank	bank_allocate_voices	48 variable-size and repeated allocation pairs. Native trailing null guard
+00416184	FUN_00416184	carmath/bank	bank_release_samples	96 slot sweeps with ordered Release calls
+004161cc	FUN_004161cc	carmath/bank	bank_allocate_samples	48 variable-size and repeated allocation pairs. Native trailing null guard
+00416218	FUN_00416218	carmath/bank	bank_enable	96 enable writes
+00416220	FUN_00416220	carmath/bank	bank_init	96 empty and initialized states, counts and zeroed slots
+004162a4	FUN_004162a4	carmath/bank	bank_stop	480 calls including sparse slots, inclusive bound and error results
+004162d8	FUN_004162d8	carmath/bank	bank_master	96 master writes
+004162e0	FUN_004162e0	stream/live	live_event	32-slot stop loop. Tested during offline playback
+00416324	FUN_00416324	carmath/bank	bank_header_count	96 count fields from synthetic TID files
+00416358	FUN_00416358	carmath/bank	bank_offsets	96 offset tables and final file positions
+00416398	FUN_00416398	stream/live	live_bank	544 group and variant registrations vs x86 with formatted decimal conversion substituted
+00416430	FUN_00416430	carmath/bank	bank_register	96 synthetic banks, groups, variants and base indices with decimal services
+004165bc	FUN_004165bc	carmath/bank	bank_base	96 valid file base counts
+00416624	FUN_00416624	carmath/bank	bank_open	96 successful binary opens with host files
+00416634	FUN_00416634	carmath/bank	bank_read_word	192 word and short reads
+00416664	FUN_00416664	carmath/bank	bank_count	96 seek and count reads
+004166b0	FUN_004166b0	carmath/bank	bank_close	96 close operations and return values
+004166bc	FUN_004166bc	carmath/bank	bank_seek_clip	96 indexed clip searches with position and value
+00416754	FUN_00416754	carmath/bank	bank_release_sample	480 sparse, invalid, inclusive and occupied slot operations
+00416790	FUN_00416790	carmath/bank	bank_read_block	96 variable block and partial reads
+004167ac	FUN_004167ac	carmath/bank	bank_read_wave	96 WAVE headers with truncated and incorrect tags
+004168f0	create_sound_buffer	carmath/bank	create_sound_buffer	96 simulated DirectSound creates, flag, size, status and output
+00416930	FUN_00416930	carmath/bank	bank_stream_buffer	96 stream fills with mock locks, partial reads and unlock failures
+004169f8	FUN_004169f8	audio/audio	audio_decode	45,651,636 PCM samples and chunk states vs second x86 decoder
+00416b00	FUN_00416b00	carmath/bank	bank_copy_buffer	96 copies with mock split and unsplit locks including failed calls
+00416bc0	FUN_00416bc0	audio/setup	audio_bank_buffers	544 effects in 43 banks vs x86 simulated DirectSound, format, release, create, lock, PCM, unlock and synthetic packed entry
+00417250	shutdown_dsound	recovery/early/early	early_audio_close	Audio buffer release order, host stop and release
+004172c4	init_audio	recovery/early/early	early_audio_init	Capacity and buffer allocation, host device
+00417364	FUN_00417364	recovery/early/early	early_bank	Effect group and variant index, sample loading external
+00417528	FUN_00417528	stream/live	live_event	1532 selected sample indices vs x86 with isolated random state
+0041757c	FUN_0041757c	audio/audio	audio_playing	1024 status queries vs x86 with simulated DirectSound
+004175cc	FUN_004175cc	audio/audio	audio_release	1024 channel releases vs x86
+00417618	FUN_00417618	audio/audio	audio_available	1024 free channel scans vs x86
+004176f4	FUN_004176f4	audio/audio	audio_duplicate	1024 duplicate attempts vs x86 with sample IDs for handles
+00417740	FUN_00417740	audio/audio	audio_prepare	1024 allocations and duplicate calls vs x86
+004178a0	FUN_004178a0	audio/audio	audio_start	1024 play requests and last channel writes vs x86
+0041790c	FUN_0041790c	audio/audio	audio_play_sample	1024 raw sample starts vs x86
+00417ad8	set_buffer_volume	audio/audio	audio_volume	1024 volume dispatches vs x86
+00417b08	set_buffer_pan	audio/audio	audio_pan	1024 pan dispatches vs x86
+00417b38	set_buffer_frequency	audio/audio	audio_frequency	1024 frequency dispatches vs x86
+00417b68	FUN_00417b68	audio/audio	audio_play	1024 effect starts vs x86. Calls, channel, slots and valid timers. Diagnostic globals excluded
+00417e24	FUN_00417e24	audio/audio	audio_stop	1024 stop dispatches vs x86
+00417e60	FUN_00417e60	recovery/early/early	early_play	Deadline loop, track markers and sound dispatch via event callbacks
+00417f88	FUN_00417f88	recovery/early/early	early_launch	Shared course ending setup
+00417fb8	FUN_00417fb8	recovery/early/early	early_launch	Shared course ending setup
+00417fe8	FUN_00417fe8	recovery/early/early	early_launch	Shared course ending setup
+00418018	FUN_00418018	recovery/early/early	early_finish	Course selection and completion flags
+004180b0	FUN_004180b0	recovery/early/early	early_stamp	Full resolution draw arguments
+004180d4	FUN_004180d4	recovery/early/early	early_render	66 frame dispatches against x86, model records, camera state, events and pixels. See early README for service boundaries
+00418e28	FUN_00418e28	recovery/early/early	early_stamp	Full or half resolution draw arguments
+00418e8c	FUN_00418e8c	driver/camera	camera_height	512 x86 comparisons including launch lock, shadow offset, wobble, speed smoothing and low-resolution depth
+0041902c	FUN_0041902c	recovery/early/early	early_sign	Stage one sign positions
+0041929c	FUN_0041929c	driver/camera	camera_frame	512 complete x86 frame calls and 5418 service events including crashes, shading, HUD, timing and cursor with renderer callbacks
+004199c4	FUN_004199c4	recovery/early/early	early_digits	Timer conversion and 9m59s clamp
+00419a30	FUN_00419a30	recovery/early/early	early_camera	Initial angle, fixed point coordinates and bounds, model selection external
+00419ae0	FUN_00419ae0	recovery/early/early	early_bounds	Polygon extrema and inset scaled limits
+00419cbc	FUN_00419cbc	recovery/early/early	early_clamp	Position clamp for integral bounds
+00419d48	FUN_00419d48	recovery/early/early	early_animate	Cue advance, overlay and rollover
+00419f68	FUN_00419f68	recovery/early/early	early_overlay	Transparent RGB zero and doubled scanlines, inclusive low-res bound
+0041a0cc	FUN_0041a0cc	driver/camera	camera_viewport	30 full buffer comparisons against x86 for half-width, normal and doubled viewports, 60 additional bounds checks
+0041a2f0	FUN_0041a2f0	recovery/screens/screens	abort_run	Listing translation with explicit state and host services, no byte-match claim
+0041a318	FUN_0041a318	recovery/abi/hooks	window_event_hook	Retail function is a single RET, no side effects. Name inferred.
+0041a31c	FUN_0041a31c	platform/platform	timer_sample	32 WM_TIMER cases
+0041a334	FUN_0041a334	platform/platform	request_quit	Active close system command during dispatch
+0041a340	FUN_0041a340	platform/platform	activate	32 activation cases with acquisition stub
+0041a368	FUN_0041a368	platform/platform	deactivate	32 deactivation cases
+0041a374	FUN_0041a374	recovery/screens/screens	run_keys	512 x86 input traces including pause, wall transitions and toggle consumption, model calls supplied by host
+0041a55c	FUN_0041a55c	recovery/screens/screens	run_clock	Listing translation with explicit state and host services, no byte-match claim
+0041a578	FUN_0041a578	recovery/screens/screens	run_present	Listing translation with explicit state and host services, no byte-match claim
+0041a590	FUN_0041a590	recovery/screens/screens	run_catchup	Listing translation with explicit state and host services, no byte-match claim
+0041a644	FUN_0041a644	tracks/tracks	track_config	Configuration and names. Host supplies registry path and loads models separately
+0041a920	FUN_0041a920	menu	select_sound	36 track and resource mode cases
+0041ab78	FUN_0041ab78	recovery/screens/screens	run_session	Race session timing and display modes, focal lengths, model and input service order, host calls unverified
+0041adb0	FUN_0041adb0	recovery/screens/screens	enter_loop	Listing translation with explicit state and host services, no byte-match claim
+0041adcc	FUN_0041adcc	recovery/screens/screens	end_session	Listing translation with explicit state and host services, no byte-match claim
+0041addc	FUN_0041addc	recovery/screens/screens	load_effect	Listing translation with explicit state and host services, no byte-match claim
+0041ae68	FUN_0041ae68	recovery/screens/screens	clear_effects	Listing translation with explicit state and host services, no byte-match claim
+0041aea0	FUN_0041aea0	recovery/screens/screens	load_effects	Resolution-specific menu or menu320 selection also observed at startup
+0041b274	FUN_0041b274	recovery/screens/screens	free_effects	Listing translation with explicit state and host services, no byte-match claim
+0041b2fc	initialize_game	recovery/screens/screens	start_screens	16 x86 startup cases including display failure, sound fallback, path order, memory flags and asset handles
+0041b7ac	update_audio_state	recovery/screens/screens	music_service	Listing translation with explicit state and host services, no byte-match claim
+0041b8d0	FUN_0041b8d0	tuning/tuning	tune_car	0041b8e7-0041bdca only. Matched 12 fields and model paths for 13 cars and two fallback IDs. Excludes model loading
+0041bea8	FUN_0041bea8	recovery/screens/screens	screen_palette	Listing translation with explicit state and host services, no byte-match claim
+0041bfb4	FUN_0041bfb4	recovery/screens/screens	garage_setup	Explicit wall basis, sharing, light angles and mode settings with host model services, unverified
+0041c1e4	FUN_0041c1e4	recovery/abi/hooks	display_status_hook	Retail function is a single RET, no side effects. Name inferred.
+0041c1e8	game_startup	trackio/trackio	game_startup	Successful and failed initialization. Ordered service calls and startup flags
+0041c298	FUN_0041c298	trackio/trackio	toggle_lights	128 mixed toggles. Compared visibility, indices and all ten scene objects
+0041c390	FUN_0041c390	trackio/trackio	toggle_wall	128 mixed toggles. Empty shared vertex slot, model preparation hooked
+0041c450	FUN_0041c450	garage/garage	garage_scan	Cached and full GARG scans. All events, rebuilt SCN bytes, offsets and last image compared. See also assets/asset_scn for cached lookup.
+0041c590	FUN_0041c590	race/race	race_clear_effects	Reset 16 spark and 16 trail lifetimes
+0041c5c0	FUN_0041c5c0	race/race	race_spark	Side, fixed-point coordinates, slot and countdown
+0041c650	FUN_0041c650	race/race	race_trail	Side, coordinates, slot, timers and combo sounds
+0041c724	FUN_0041c724	trackio/trackio	draw_trails	256 trail arrays with original displacement tables. Draw order and sound requests
+0041c850	FUN_0041c850	trackio/trackio	draw_sparks	256 spark arrays. Side, drift, age, animation and sprite calls
+0041c938	FUN_0041c938	trackio/trackio	advance_animation	256 animation states including expiry. Frame and drawing arguments
+0041c9a0	FUN_0041c9a0	trackio/trackio	take_key_press	1024 key level and latch checks
+0041c9cc	FUN_0041c9cc	tracks/tracks	track_records	Fixed-length payload only. Host supplies file and rejects short records
+0041ca70	FUN_0041ca70	trackio/trackio	clear_actions	Mapping and action state reset
+0041ca98	FUN_0041ca98	platform/platform	clear_scratch	Compared 5120-byte reset on reactivation
+0041cab0	FUN_0041cab0	trackio/trackio	update_action	Key callback in 1024 step differential trace
+0041cb38	FUN_0041cb38	trackio/trackio	assign_action	1024 individual assignments. Compared mappings, event counters and callback registration
+0041cc08	FUN_0041cc08	trackio/trackio	remove_action	Individual removals during input trace
+0041cc78	FUN_0041cc78	trackio/trackio	assign_actions	61 batches of eight bindings
+0041cd6c	FUN_0041cd6c	trackio/trackio	remove_actions	61 batches of four removals
+0041cdf0	FUN_0041cdf0	trackio/trackio	unbind_actions	Nine passes across 295 device keys
+0041ce64	FUN_0041ce64	trackio/trackio	apply_action	1024 explicit updates with hold and release durations
+0041cec0	FUN_0041cec0	trackio/trackio	record_action	Recorded transition IDs, levels and delays in mixed input trace
+0041cfbc	FUN_0041cfbc	trackio/trackio	start_action_log	32 recording sessions with controlled clock
+0041cffc	FUN_0041cffc	trackio/trackio	stop_action_log	32 count and callback restoration checks
+0041d04c	FUN_0041d04c	recovery/screens/screens	begin_changes	Listing translation with explicit state and host services, no byte-match claim
+0041d088	FUN_0041d088	recovery/screens/screens	stop_changes	Listing translation with explicit state and host services, no byte-match claim
+0041d0d0	FUN_0041d0d0	recovery/screens/screens	play_changes	Listing translation with explicit state and host services, no byte-match claim
+0041d140	FUN_0041d140	recovery/screens/screens	reset_origin	Listing translation with explicit state and host services, no byte-match claim
+0041d158	FUN_0041d158	recovery/screens/screens	restart_idle	Listing translation with explicit state and host services, no byte-match claim
+0041d170	FUN_0041d170	recovery/screens/screens	music_suspend	Listing translation with explicit state and host services, no byte-match claim
+0041d1d8	FUN_0041d1d8	recovery/screens/screens	music_resume	Listing translation with explicit state and host services, no byte-match claim
+0041d21c	game_loop	loop	game_loop	256 scripted runs with callbacks
+0041d464	FUN_0041d464	recovery/screens/screens	tune_force	Listing translation with explicit state and host services, no byte-match claim
+0041d590	FUN_0041d590	recovery/screens/screens	tune_times	156 x86 cases including successive 480-byte writes and formatted text with host I/O
+0041d828	FUN_0041d828	recovery/screens/screens	object_line	Listing translation with explicit state and host services, no byte-match claim
+0041d8c4	FUN_0041d8c4	recovery/screens/screens	version_screen	Palette and framebuffer switching, version input loop, caller supplies draw and palette services, unverified
+0041da8c	FUN_0041da8c	recovery/screens/screens	timed_wheel	32 timed wheel x86 service traces with scripted clock and page state
+0041dcfc	FUN_0041dcfc	recovery/screens/screens	show_wheel	32 wheel x86 traces including wheel bytes and open failures
+0041ded0	FUN_0041ded0	recovery/screens/screens	stats_line	Listing translation with explicit state and host services, no byte-match claim
+0041df80	FUN_0041df80	recovery/screens/screens	memory_line	Listing translation with explicit state and host services, no byte-match claim
+0041e070	FUN_0041e070	recovery/screens/screens	cursor_line	Listing translation with explicit state and host services, no byte-match claim
+0041e100	FUN_0041e100	times	times_default	128 seeds plus reset_times in persistence/persistence.c
+0041e180	FUN_0041e180	times	times_unpack	480 byte format plus load_times in persistence/persistence.c
+0041e1bc	FUN_0041e1bc	times	times_pack	480 byte format plus save_times in persistence/persistence.c
+0041e1f8	FUN_0041e1f8	persistence/persistence	save_switches	12 writes matching x86 including the disc ONOFF.DAT
+0041e234	FUN_0041e234	persistence/persistence	load_switches	48 x86 reads including short and missing files
+0041e270	FUN_0041e270	times	times_insert	Ranking and placement flags
+0041e3b0	FUN_0041e3b0	times	times_shift	Shift positions 0 to 4
+0041e428	FUN_0041e428	recovery/screens/screens	times_list	Listing translation with explicit state and host services, no byte-match claim
+0041e544	FUN_0041e544	recovery/screens/screens	speed_line	Listing translation with explicit state and host services, no byte-match claim
+0041e5cc	update_input_state	input	update_menu_input	4096 state checks with external calls replaced
+0041e930	FUN_0041e930	recovery/screens/screens	size_notice	Listing translation with explicit state and host services, no byte-match claim
+0041e9d8	FUN_0041e9d8	recovery/screens/screens	measure_display	Listing translation with explicit state and host services, no byte-match claim
+0041eb04	FUN_0041eb04	recovery/screens/screens	screen_step	Listing translation with explicit state and host services, no byte-match claim
+0041eb44	FUN_0041eb44	recovery/screens/screens	first_car	Listing translation with explicit state and host services, no byte-match claim
+0041eb8c	FUN_0041eb8c	persistence/persistence	save_tracks	12 selected scene block writes using synthetic track data
+0041ebdc	FUN_0041ebdc	persistence/persistence	load_tracks	48 x86 reads from simulated track blocks
+0041ec2c	FUN_0041ec2c	recovery/screens/screens	unlock_course	140 x86 unlock cases and 28-byte persistence with host I/O
+0041ecc0	FUN_0041ecc0	championship/championship	request_wheel	336 wheel request cases with x86 return and persistent flags
+0041ecf4	FUN_0041ecf4	championship/championship	toggle_wheel	336 wheel changes and file service traces
+0041ed68	FUN_0041ed68	recovery/screens/screens	cursor_sprite	Listing translation with explicit state and host services, no byte-match claim
+0041ede4	FUN_0041ede4	scenes/scenes	enter_scene	288 x86 comparisons of loader states and resource calls across eight scene kinds and one unknown
+0041f584	FUN_0041f584	recovery/screens/screens	clear_special	140 x86 special track reset comparisons
+0041f60c	FUN_0041f60c	recovery/screens/screens	load_border	Listing translation with explicit state and host services, no byte-match claim
+0041f66c	FUN_0041f66c	recovery/screens/screens	load_glow	Listing translation with explicit state and host services, no byte-match claim
+0041f6cc	FUN_0041f6cc	recovery/screens/screens	setup_previews	Listing translation with explicit state and host services, no byte-match claim
+0041f6d8	FUN_0041f6d8	recovery/screens/screens	render_previews	Explicit slot reset and text record parsing, host append and draw calls, sampling separately verified
+0041f6fc	FUN_0041f6fc	recovery/screens/screens	allocate_thumbnails	Listing translation with explicit state and host services, no byte-match claim
+0041fae0	FUN_0041fae0	recovery/screens/screens	thumbnail	28800 indexed thumbnail pixels verified against x86
+0041fba4	FUN_0041fba4	recovery/screens/screens	menu_path	caller-owned buffer replaces expired stack pointer
+0041fbd0	FUN_0041fbd0	persistence/persistence	save_wheel	12 writes matching x86 including the disc WHEEL.DAT
+0041fc0c	FUN_0041fc0c	persistence/persistence	load_wheel	48 x86 reads including short and missing files
+0041fc68	dispatch_frame	dispatch/dispatch	dispatch_frame	640 x86 comparisons of menu dispatch, call arguments and state with direct callees replaced
+004205ec	FUN_004205ec	recovery/results/results	vehicle_meters	x86 three x87-scaled meter sprite traces
+004206f8	FUN_004206f8	controls/controls	reset_results	Result state and frame resets
+00420758	FUN_00420758	recovery/results/results	result_backdrop	x86 PCX selection, release, copy and failure traces with path, decode and alert services
+00420acc	FUN_00420acc	recovery/results/results	vehicle_preview	x86 mask selection, model choice and angle progression, 3D setup grouped into renderer callbacks
+00420da4	FUN_00420da4	recovery/results/results	selection_badges	x86 selected frame and image calls with dimensions supplied by image service
+00420e7c	FUN_00420e7c	controls/controls	finish_controls	Delay, drag and action callbacks with native hit-testing path
+00420fa4	FUN_00420fa4	controls/controls	mask_sample	Offset tests with inclusive endpoint padding
+00421020	FUN_00421020	controls/controls	wheel_hit	Native x87 coordinate truncation and mask lookup
+00421098	FUN_00421098	recovery/results/results	result_wheels	x86 visible and hidden wheel blit traces with selected bank
+004210f8	FUN_004210f8	garage/garage	garage_load	All four original TRACK files loaded with Watcom I/O replaced
+00421218	FUN_00421218	garage/garage	garage_save	Compared serialized text on two layouts
+004212e8	FUN_004212e8	controls/controls	draw_results	Time digits and frame changes
+00421488	FUN_00421488	controls/controls	clear_clicks	Transient and button state
+004214a0	FUN_004214a0	menu	draw_menu_objects	512 draw lists. Sprite rendering excluded
+004215d8	FUN_004215d8	recovery/results/results	piece_load	x86 cached and uncached pieces.asp service calls
+0042162c	FUN_0042162c	recovery/results/results	piece_editor	x86 editor placement and draw sequence with pick and place callbacks
+00421740	FUN_00421740	controls/controls	draw_pieces	Editor palette draw sequence
+004217d0	FUN_004217d0	recovery/results/results	result_panels	x86 three-panel blit trace with caller-selected destination
+00421844	FUN_00421844	recovery/results/results	result_controls	x86 control blit trace with decoded page objects
+0042189c	FUN_0042189c	garage/garage	garage_add	Tested among 1024 edit operations with and without GARAGE.MAP
+00421ae4	FUN_00421ae4	controls/controls	scroll_editor	Editor viewport offsets
+00421b40	FUN_00421b40	recovery/results/results	piece_draw	x86 forward and reverse valid piece placements
+00421c9c	FUN_00421c9c	controls/controls	set_variants	Piece variant writes
+00421cc8	FUN_00421cc8	controls/controls	piece_hit	Editor palette selection index
+00421dd0	FUN_00421dd0	recovery/results/results	piece_rect	x86 framebuffer comparison for valid fill and outline coordinates
+00421f30	FUN_00421f30	recovery/results/results	result_records	x86 twelve glyph calls for three selected course records
+00422278	FUN_00422278	recovery/results/results	result_page	x86 mode and timing transitions with trick and crash subphase callbacks
+004224c8	FUN_004224c8	recovery/results/results	result_awards	x86 award cap, present, cue and service traces with synthetic timer
+00422570	FUN_00422570	recovery/results/results	trick_row	x86 score scaling, timer flags and sprite calls
+00422648	FUN_00422648	recovery/results/results	trick_count	x86 explicit count, timer flags and sprite calls, excludes incidental register return
+0042271c	FUN_0042271c	recovery/results/results	trick_phase	x86 reveal timing, layered sprites and audio events with label service
+00422ee4	FUN_00422ee4	recovery/results/results	result_fireworks	x86 input, timeout and effect control with spawn and update callbacks
+00423048	FUN_00423048	recovery/results/results	rocket_spawn	x86 deterministic clock and RNG, byte compared particle records
+0042327c	FUN_0042327c	recovery/results/results	rocket_update	x86 all four particle states, framebuffer and list bytes at 30 fps
+00423660	FUN_00423660	recovery/results/results	rocket_burst	x86 deterministic burst list with caller-provided storage
+00423814	FUN_00423814	recovery/results/results	particle_plot	x86 640x480 framebuffer and 40-byte particle array comparison
+004238b8	FUN_004238b8	recovery/results/results	trick_icon	x86 animation column and frame blit calls
+004238fc	FUN_004238fc	recovery/results/results	crash_icons	x86 stacked rows and alternating frame calls
+004239cc	FUN_004239cc	recovery/results/results	crash_phase	x86 icon and audio reveal with score phase callback
+00423e4c	FUN_00423e4c	recovery/results/results	result_minutes	x86 minute and offset separator sprite calls
+00423ea4	FUN_00423ea4	recovery/results/results	result_seconds	x86 two-digit offset bank sprite calls
+00423f20	FUN_00423f20	recovery/results/results	result_count	x86 two and three digit layout calls
+00424024	FUN_00424024	recovery/results/results	small_minutes	x86 small minute and separator calls
+00424074	FUN_00424074	recovery/results/results	small_seconds	x86 small seconds sprite calls
+004240e0	FUN_004240e0	recovery/results/results	result_sprite	x86 caller-selected sprite bank and index
+004240fc	FUN_004240fc	scenes/scenes	activate_scene	576 x86 comparisons across action commands with service callbacks, state, save bytes and scene redraw order
+00424e68	FUN_00424e68	garage/garage	garage_undo	Compared record positions and orientations after undo and endpoint rejection
+00424f84	FUN_00424f84	garage/garage	garage_save_clear	Compared serialized text and cleared editor state on two layouts
+004250e4	FUN_004250e4	recovery/mid/mid	clear_layout	release live track pieces and restore pan, variants and origin
+00425180	FUN_00425180	tracks/compile	compile_course	256 x86 course sequences, record tables and audio call counts. Caller supplies storage.
+00425494	FUN_00425494	recovery/mid/mid	release_pieces	release handles and clear placement storage
+004254d4	FUN_004254d4	recovery/mid/mid	menu_to_race	96 x86 race transitions comparing saved wheel bytes, path and service order, flags, 50-trick threshold and result clamps
+00425854	FUN_00425854	recovery/results/results	cycle_display	x86 all four low and crop flag combinations
+004258cc	FUN_004258cc	recovery/mid/mid	redraw_screen	clear input, reset selection twice and present with host palette
+00425930	FUN_00425930	recovery/mid/mid	blank_screen	optional 640x480 clear with black and present callbacks
+00425964	FUN_00425964	controls/controls	hover_control	Hit index and control frame changes
+00425b54	FUN_00425b54	controls/controls	reset_controls	Initial frames and sticky controls
+00425bbc	FUN_00425bbc	recovery/results/results	clear_page	x86 null and non-null clear calls with fill service and sentinel
+00425bd4	FUN_00425bd4	recovery/mid/mid	start_front_end	Startup service sequence, memory thresholds, intro paths and save order with host input and video. Not verified end-to-end.
+00426098	FUN_00426098	menusfx/menusfx	start_victory_audio	72 cue and clock traces
+004260b0	FUN_004260b0	menusfx/menusfx	restore_menu_audio	72 selection, reset and audio service traces
+004260dc	FUN_004260dc	recovery/mid/mid	config_scores	40 x86 file contents and state comparisons including missing file and negative score repair. Avoids duplicate close.
+004262a8	FUN_004262a8	menusfx/menusfx	draw_preview	72 ordered service traces with phase and angle comparisons
+00426394	FUN_00426394	championship/championship	update_reward	336 timer cases including deadline, wrap, effects and save payload
+004264b0	FUN_004264b0	championship/championship	finish_reward	336 reward commits, table bytes and file service calls
+00426534	FUN_00426534	menusfx/menusfx	spawn_particle	216 allocations with scripted random values and full record checks
+00426620	FUN_00426620	menusfx/menusfx	move_particles	72 arrays across all motion phases
+004266b0	FUN_004266b0	menusfx/menusfx	draw_particles	72 sprite, sound and frame reset cases
+0042676c	FUN_0042676c	menusfx/menusfx	release_menu_devices	72 ordered release callback pairs
+00426778	FUN_00426778	menusfx/menusfx	menu_message	72 message box traces with signed decimal formatting
+004267d4	FUN_004267d4	menusfx/menusfx	menu_fatal	72 message box and termination traces
+00426838	FUN_00426838	menusfx/menusfx	cursor_forward	72 forward index and cursor traces
+004268d0	FUN_004268d0	menusfx/menusfx	cursor_back	72 backward index and cursor traces
+00426958	FUN_00426958	menusfx/menusfx	bind_preview	144 initial and repeated palette and viewport binding traces
+004269c4	FUN_004269c4	menusfx/menusfx	copy_preview_colors	72 page palette comparisons
+00426a90	FUN_00426a90	menusfx/menusfx	load_preview	72 vehicle load, position and rotation traces
+00426b00	FUN_00426b00	menusfx/menusfx	load_menu_font	72 installed font comparisons across all glyphs
+00426b64	FUN_00426b64	menusfx/menusfx	create_menu_font	72 returned font comparisons across all glyphs
+00426bc4	FUN_00426bc4	menusfx/menusfx	draw_menu_text	72 complete framebuffer comparisons
+00426c24	FUN_00426c24	menusfx/menusfx	draw_menu_glyph	72 clipped framebuffer comparisons with padded stride
+00426cc8	FUN_00426cc8	recovery/mid/mid	load_menu_set	Nine retail pages under two prefixes compared to x86, checking image and sprite loads, button frame counts, palettes, audio service order and dimensions with host codecs
+00427418	FUN_00427418	recovery/mid/mid	release_menu_set	ordered menu object, shared and page disposal
+0042769c	FUN_0042769c	recovery/mid/mid	memory_units	both physical byte counts converted in units of 1024000
+004276dc	FUN_004276dc	recovery/mid/mid	scaled_rand	x87 arithmetic with host random integer
+00427700	FUN_00427700	recovery/mid/mid	disc_speed	timed 614400-byte House read, caller supplies file and clock
+004277f0	FUN_004277f0	recovery/mid/mid	wait_for_disc	Icon and palette switching, disc poll, cancellation and cleanup with host media services. Unverified against x86.
+004279dc	FUN_004279dc	recovery/mid/mid	disc_present	strict 1000 ms poll gate and House file test
+00427a80	FUN_00427a80	recovery/mid/mid	copy_indexed_rows	128 indexed row copy cases matched x86
+00427aec	FUN_00427aec	recovery/mid/mid	mirror_rows	128 indexed mirror cases matched x86
+00427b70	FUN_00427b70	platform/platform	remember_pad	580-byte instance and enumeration stop checked
+00427b94	FUN_00427b94	devices/devices	calibrate_pad	256 axis property and threshold traces with x87 control word 037f
+00427df4	FUN_00427df4	platform/platform	query_device	Inlined equivalent exercised by initialization
+00427e1c	init_dinput	platform/platform	init_dinput	49 matching host traces and one deliberate duplicate-release correction
+0042835c	acquire_input_devices	devices/devices	acquire_devices	8 acquisition and teardown paths with COM stubs
+004283d8	FUN_004283d8	devices/devices	release_devices	Compared handle clearing and call order
+004284bc	poll_input_devices	devices/devices	poll_devices	1024 scripted x86 polls with simulated device reads and clock
+00428c7c	FUN_00428c7c	devices/devices	buffer_keys	32 buffering resets across the poll trace
+00428c98	FUN_00428c98	devices/devices	repeat_timing	700 ms delay and 100 ms repeats in poll trace
+00428ca4	FUN_00428ca4	devices/devices	pop_key	Dequeues interleaved with poll trace
+00428ccc	FUN_00428ccc	devices/devices	bind_key	All 295 slots bound and callback traces compared
+00428cd4	FUN_00428cd4	input	take_motion	Both axes in input checks
+00428d00	FUN_00428d00	devices/devices	cursor_visible	17 initial cursor counts for visible target
+00428d34	FUN_00428d34	devices/devices	cursor_visible	17 initial cursor counts for hidden target
+00428d68	FUN_00428d68	devices/devices	pad_position	One position read after poll trace
+00428d7c	FUN_00428d7c	devices/devices	pad_buttons	32 button configuration in poll trace
+00428d84	FUN_00428d84	devices/devices	pad_enable	On and off with pad present
+00428da0	FUN_00428da0	devices/devices	start_recording	32 capture sessions with 48 entry buffers
+00428dec	FUN_00428dec	devices/devices	stop_recording	Compared captured counts and data
+00428e2c	FUN_00428e2c	devices/devices	start_playback	32 replays of captured records
+00428e5c	FUN_00428e5c	devices/devices	stop_playback	Compared playback counts at different deadlines
+00428eb4	FUN_00428eb4	devices/devices	first_device_guid	Checked GUID copy and null output
+00428ed0	setup_input_effects	recovery/mid/mid	make_feedback	Three joystick effect configurations and object lifetime, host enumeration and creation. Physical device behavior unverified.
+0042921c	start_input_effects	recovery/mid/mid	play_feedback	Effect parameter flags and start branches through host callbacks. Physical device behavior unverified.
+004293ac	FUN_004293ac	devices/devices	poll_playback	128 replay polls with scripted time increments
+00429460	FUN_00429460	recovery/results/results	result_approach	x86 step-limited coordinate return in normal game range
+00429498	FUN_00429498	recovery/mid/mid	reset_air	clear air flag and backdate by ten seconds
+004294b8	FUN_004294b8	race/race	race_results	Elapsed time, target, tricks and crashes
+00429540	FUN_00429540	recovery/mid/mid	spin_delay	signed timer comparison with host clock
+00429558	FUN_00429558	race/race	race_sound	Sound ID forwarding and zero return
+00429560	FUN_00429560	race/race	race_spawn	Spawn reset with integrated pool clear
+004296b8	FUN_004296b8	garage/garage	garage_frame	1252 shuffled GARG.SCN seeks and 8 sequential frames compared including palette and stream position
+004296dc	FUN_004296dc	recovery/mid/mid	advance_sequence	five-bit track lookup, end flag and rewind
+0042974c	FUN_0042974c	driver/driver	driver_run	96 complete scripted runs against x86 including custom pieces, timing, service traces and results
+00429ee0	FUN_00429ee0	race/race	race_start	Track message and spawn, counters and mode-dependent initial height
+00429fa4	FUN_00429fa4	race/race	race_motion	Ramp launch, gravity and landing with integrated control and engine updates
+0042a190	FUN_0042a190	race/race	race_land	Landing state, scoring thresholds, crash ordering and debug messages vs x86
+0042a3f4	FUN_0042a3f4	race/race	race_center	Yaw and reverse wobble
+0042a49c	FUN_0042a49c	race/race	race_damp	Decay pitch drift
+0042a4b8	FUN_0042a4b8	race/race	race_set_flag	Flag at 005f7458
+0042a4c4	FUN_0042a4c4	race/race	race_reset	Stunt state and previous samples
+0042a538	FUN_0042a538	race/race	race_add	Points from EAX
+0042a540	FUN_0042a540	race/race	race_sample	Three-axis rotations and bonuses, 4096 yaw positions and 42 linked sequences vs x86
+0042a7f4	FUN_0042a7f4	race/race	race_score	Landing credit for incomplete spins, combo and award priority, all 4096 quadrant masks vs x86
+0042aa3c	FUN_0042aa3c	race/race	race_pitch	Pitch rate and input
+0042aad8	FUN_0042aad8	race/race	race_roll	Roll buttons
+0042ab08	FUN_0042ab08	race/race	race_orient	Airborne rotation, stunt sampling and two-wheel balance
+0042afdc	FUN_0042afdc	race/race	race_control	Drive and brake, contact bounds, timing, boost, integrated orientation, contact and trails
+0042b4c0	FUN_0042b4c0	race/race	race_track_event	Track code dispatch including next-frame jump check
+0042b6ec	FUN_0042b6ec	race/race	race_steer	Direction reversal and steering dispatch
+0042b808	FUN_0042b808	race/race	race_axis	Analog steering and lateral motion
+0042b970	FUN_0042b970	race/race	race_keys	Digital steering, skid and speed penalties
+0042bcb0	FUN_0042bcb0	race/race	race_adjust_speed	Throttle, drag and signed x86 boost product truncation
+0042bd64	FUN_0042bd64	race/race	race_speed_band	Speed classification
+0042bdc0	FUN_0042bdc0	race/race	race_contact	Four-frame turn estimate, wall response, drag and crash markers
+0042c384	FUN_0042c384	race/race	race_crash	Crash initialization with injected timer
+0042c50c	FUN_0042c50c	race/race	race_impact	Crash rotation and translation
+0042c584	FUN_0042c584	recovery/mid/mid	recover_crash	host test of 61 crash ticks, missed jump, recovery and demo exit using synthetic frame services
+0042c824	FUN_0042c824	race/race	race_impact_frame	Crash timer and audio events
+0042c8dc	FUN_0042c8dc	recovery/mid/mid	run_countdown	host test of countdown, sound order and early throttle with scripted clock and input
+0042cb20	FUN_0042cb20	race/race	race_skid_sound	Grounded sound and skid timer
+0042cb54	FUN_0042cb54	race/race	race_steer_sound	Grounded sound and steering timer
+0042cb88	FUN_0042cb88	race/race	race_engine	Engine start, pitch bounds, frequency, channel selection and input edge
+0042ccb4	FUN_0042ccb4	race/race	race_swap_axes	Swap pitch and roll keys while preserving other bits
+0042ccd8	FUN_0042ccd8	race/race	race_buttons	Pad and keyboard direction precedence and action bits
+0042ce2c	FUN_0042ce2c	race/race	race_input	Mouse deltas, dead zone, axis remap and demo exit
+0042cf8c	FUN_0042cf8c	championship/championship	stunt_marker	336 stunt requests with marker placement and eligibility
+0042cff2	FUN_0042cff2	recovery/mid/mid	parse_stream_mode	108 stream mode and default combinations matched x86
+0042d0c3	FUN_0042d0c3	recovery/sound/runtime	open_descriptor	Scripted host access flags and permissions
+0042d187	FUN_0042d187	recovery/sound/runtime	open_shared	Scripted mode parsing and allocation
+0042d1c0	FUN_0042d1c0	recovery/sound/runtime	open_binary_file	Scripted default sharing
+0042d1ca	FUN_0042d1ca	recovery/sound/runtime	reuse_stream	Scripted active and free lists
+0042d244	FUN_0042d244	recovery/sound/runtime	reopen_file	Scripted close and reopen policy
+0042d2ac	stream_read_items	recovery/sound/support	stream_read_items	288 text, binary and unbuffered read cases vs x86. Host supplies buffer and descriptor services
+0042d4ab	FUN_0042d4ab	recovery/sound/runtime	close_registered	Scripted registered and missing streams
+0042d4ea	FUN_0042d4ea	recovery/sound/runtime	discard_stream	Scripted cleanup
+0042d4ff	FUN_0042d4ff	recovery/sound/support	digit_hex	All 16 hex digit conversions vs x86
+0042d50b	FUN_0042d50b	recovery/sound/support	temp_name	64 temporary names vs x86 with injected process identifier
+0042d570	FUN_0042d570	recovery/sound/runtime	finish_stream	Scripted descriptor position and release
+0042d61b	FUN_0042d61b	recovery/sound/runtime	heap_take	Scripted arena selection, alignment and failure
+0042d70a	FUN_0042d70a	recovery/sound/support	seek_buffer	408 in-buffer and rejected seek offsets vs x86
+0042d74c	stream_seek	recovery/sound/support	stream_seek	21 read buffer cases vs x86 with descriptor stub
+0042d840	FUN_0042d840	recovery/sound/support	stream_get_char	288 character reads including CR and Ctrl-Z handling vs x86
+0042d8de	FUN_0042d8de	recovery/sound/support	stream_fetch	288 fetch and advance operations vs x86
+0042d90d	FUN_0042d90d	recovery/sound/support	stream_refill	288 non-console refills vs x86. Buffer supplied
+0042d9b9	FUN_0042d9b9	recovery/sound/support	stream_write_items	261 x86 comparisons including direct sector writes, text translation, lazy buffers, short writes and errors
+0042db9f	FUN_0042db9f	recovery/sound/support	stream_put_char	1024 output bytes with 4 buffering modes vs x86. Host flush succeeds
+0042dc62	FUN_0042dc62	recovery/sound/runtime	copy_text	128 examples vs x86
+0042dc81	FUN_0042dc81	recovery/sound/runtime	text_length	128 examples vs x86
+0042dc9a	FUN_0042dc9a	recovery/sound/support	format_char	256 character appends and counts vs x86
+0042dcad	FUN_0042dcad	recovery/sound/runtime	format_string	Host vsprintf substitution with sample output test
+0042dcc2	FUN_0042dcc2	recovery/sound/runtime	pure_virtual	Scripted once-only error callback
+0042dce7	FUN_0042dce7	recovery/sound/runtime	heap_return	Scripted arena selection and cache
+0042dd80	FUN_0042dd80	recovery/sound/runtime	fill_bytes	128 examples vs x86
+0042dd98	FUN_0042dd98	recovery/sound/support	buffered_position	816 read and write buffer position adjustments vs x86. Host supplies descriptor offset
+0042ddf0	FUN_0042ddf0	recovery/render/render	renderer_init	Host state initialization and focal length fixture
+0042dea8	FUN_0042dea8	recovery/render/render	renderer_shutdown	Host ownership, teardown and shared atlas fixture
+0042df1c	FUN_0042df1c	recovery/sound/support	render_mode	16 render state stores vs x86
+0042df24	FUN_0042df24	recovery/sound/support	render_attach	16 external buffer bindings vs x86
+0042df44	FUN_0042df44	recovery/sound/support	render_allocate	16 successful owned allocations vs x86. Tested size and ownership
+0042dfa8	FUN_0042dfa8	recovery/sound/support	render_release	16 owned release transitions vs x86
+0042dfd8	FUN_0042dfd8	models/raster	triangle	Textured scene and clipped synthetic triangles
+0042eb98	FUN_0042eb98	models/raster	triangle	Solid triangles with and without palette remapping
+0042f344	FUN_0042f344	models/models	textured_draw	Callback adapter inferred. Same triangle and quad dispatch as scene_draw
+0042f364	FUN_0042f364	models/models	solid_draw	Solid triangle dispatch compared. Quad split inferred
+0042f404	FUN_0042f404	models/models	polygon_push	Queue bytes compared for 19675 entries. Animation branch inferred
+0042f644	FUN_0042f644	models/models	scene_sort	Depth buckets tested via draw order
+0042f6bc	FUN_0042f6bc	models/models	scene_draw	19675 raster callbacks compared. Pixel output excluded
+0042f7d0	FUN_0042f7d0	models/models	instances_clear	All ten records compared
+0042f894	FUN_0042f894	models/models	instance_add	32 initial records via scene comparisons
+0042f998	FUN_0042f998	models/models	instance_reset	Record compared
+0042fa58	FUN_0042fa58	models/models	instance_model	Record compared
+0042fa64	FUN_0042fa64	models/models	instance_rate	Record compared
+0042fac4	FUN_0042fac4	models/models	instance_angles	Record compared
+0042fb00	FUN_0042fb00	models/models	instance_set_angles	96 passes
+0042fb18	FUN_0042fb18	models/models	instance_pitch	Record compared
+0042fb24	FUN_0042fb24	models/models	instance_group	Record compared
+0042fb30	FUN_0042fb30	models/models	instance_yaw	Record compared
+0042fb3c	FUN_0042fb3c	models/models	instance_roll	Record compared
+0042fb48	FUN_0042fb48	models/models	instance_position	Record compared
+0042fbac	FUN_0042fbac	models/models	instance_offset	Record compared
+0042fc10	FUN_0042fc10	models/models	instance_scale	Record compared
+0042fc1c	FUN_0042fc1c	models/models	instance_shade	96 passes
+0042fc3c	FUN_0042fc3c	models/models	instance_light	96 passes
+0042fc5c	FUN_0042fc5c	models/models	instance_mode	96 passes
+0042fc70	FUN_0042fc70	models/models	scene_clear	96 passes
+0042fc7c	FUN_0042fc7c	models/models	scene_render	96 projected scenes across 32 models. Optional shared vertices inferred
+004303e0	FUN_004303e0	models/models	axis_rotation	Three rotations per scene
+00430578	FUN_00430578	models/models	vector_scale	Equivalent inline scene scaling compared
+004305c0	FUN_004305c0	models/models	matrix_product	Two products per scene
+00430638	FUN_00430638	models/models	matrix_append	In-place multiplication via scene path
+00430644	FUN_00430644	models/models	matrix_copy	Compared via projected vertices
+00430684	FUN_00430684	models/models	scene_focal	Projection tested at 300
+0043068c	FUN_0043068c	models/models	project	Projected geometry compared for all 32 models
+004307fc	FUN_004307fc	models/models	model_load	All 32 disc models and texture bindings compared. Optional SHR inferred
+00430b34	FUN_00430b34	models/models	model_release	Via bank reset. Host owns allocations
+00430be0	FUN_00430be0	models/models	models_clear	32 bank resets
+00430bf8	FUN_00430bf8	models/models	model_geometry	All 32 geometry buffers compared
+00430c00	FUN_00430c00	models/models	model_shared	Null on all 32 models
+00430c08	FUN_00430c08	models/models	model_palette	All 32 palettes compared
+00430c10	FUN_00430c10	models/models	model_pixels	All 32 textures compared
+00430c18	FUN_00430c18	models/models	model_bytes	All 32 lengths compared
+00430c20	FUN_00430c20	assets/assets	texture_bmp	36 bottom-up textures of width 256
+00430cf4	FUN_00430cf4	assets/assets	texture_palette	39 palettes compared in six-bit RGB
+00430d58	FUN_00430d58	recovery/sound/support	binary_size	4 file sizes vs x86 scripted runtime
+00430d9c	FUN_00430d9c	recovery/sound/support	binary_load	4 successful file loads vs x86 scripted runtime
+00430e04	FUN_00430e04	recovery/sound/support	binary_save	4 file writes including zero length vs x86 scripted runtime
+00430e40	FUN_00430e40	recovery/sound/runtime	marker_triangle	128 records vs x86 excluding renderer
+00430eb4	FUN_00430eb4	assets/assets	texture_nearest	624 color queries across 39 palettes
+00430f4c	FUN_00430f4c	recovery/sound/support	remap_texture	8 texture lengths including table threshold vs x86
+00431080	FUN_00431080	recovery/sound/support	remap_texture_fast	8 texture lengths using existing texture_nearest vs x86
+004310ec	FUN_004310ec	recovery/render/render	render_tile	Four populated atlas tiles and scene preservation, host renderer and bounds checks. Pixel equivalence unverified
+00431674	FUN_00431674	recovery/sound/support	texture_back	16 texture counter decreases vs x86
+0043168c	FUN_0043168c	recovery/sound/support	texture_reset	16 counter resets vs x86
+00431698	FUN_00431698	recovery/sound/support	texture_allocate	16 paired texture allocation lengths and counter resets vs x86
+004316d8	FUN_004316d8	display/display	reduce_240	17 converted frames with exact row selection and pitch padding
+0043177c	FUN_0043177c	recovery/sound/runtime	make_face	64 triangle records vs x86
+004318d8	FUN_004318d8	recovery/sound/runtime	make_face	64 quad records vs x86
+00431a94	FUN_00431a94	recovery/sound/support	append_face	64 appends of 128-byte face records and counts vs x86
+00431ac8	FUN_00431ac8	recovery/render/render	build_panels	18 x86 comparisons on active face geometry and textured UVs. Host supplies texture data
+00432020	FUN_00432020	jam	jam_set_reservation	Mask setup inferred from x86
+00432070	FUN_00432070	jam	jam_clear_mask	Mask reset only
+0043208c	FUN_0043208c	jam	jam_mask_range	Exclusive end. Setup inferred from x86
+004320ac	FUN_004320ac	jam	load_lookup	16 row table state compared after indexed frames
+004321cc	FUN_004321cc	recovery/sound/support	color_group	512 RGB classifications and 512 fallback lookups vs x86
+004322ac	FUN_004322ac	recovery/sound/support	color_nearest	512 nearest color calls vs x86 with randomized and transparent palettes
+00432480	FUN_00432480	recovery/sound/support	shade_nearest	512 light and dark searches vs x86
+00432618	FUN_00432618	recovery/sound/runtime	shade_table	Full 4096-byte shade table vs x86
+004328b0	FUN_004328b0	recovery/sound/runtime	shade_range	8 complete 4096-byte outputs vs x86 covering allocation, reuse, full and masked palettes, empty windows and boundary indices
+00432bd4	FUN_00432bd4	recovery/sound/support	brighten	512 three-channel brightness adjustments vs x86
+00432c04	FUN_00432c04	recovery/sound/runtime	contrast_rgb	201 adjustments vs x86
+00432ccc	FUN_00432ccc	models/raster	quad	192 synthetic axis aligned and slanted quad comparisons
+00433660	FUN_00433660	mathlib/mathlib	quarter_offset	4096 signed angles with random distances compared against x87
+004336f8	FUN_004336f8	mathlib/mathlib	half_offset	4096 signed angles with random distances compared against x87
+00433790	FUN_00433790	mathlib/mathlib	instance_rotated	256 relative pointers across ten instances
+0043379c	FUN_0043379c	mathlib/mathlib	instance_basis	256 full instance comparisons after basis and order changes
+004337fc	FUN_004337fc	mathlib/mathlib	instance_shared	256 full instance comparisons after shared field changes
+00433808	FUN_00433808	mathlib/mathlib	count_indices	256 lists including null pointers and unused indices
+00433858	FUN_00433858	recovery/crt/services	crt_save_page	4096-byte temp file round trip with bounded load and explicit buffer
+00433870	FUN_00433870	recovery/crt/services	crt_load_page	4096-byte temp file round trip with bounded load and explicit buffer
+00433894	FUN_00433894	mathlib/mathlib	alpha_path	256 ALP paths and return lengths using original formatter
+004338a6	FUN_004338a6	recovery/abi/hooks	runtime_event_hook	Retail function is a single RET, no side effects. Name inferred.
+004338a7	FUN_004338a7	recovery/crt/descriptors	crt_normal_exit	Callback order and exit code fixture, no OS termination
+004338bf	FUN_004338bf	recovery/crt/descriptors	crt_quick_exit	Callback order and exit code fixture, no OS termination
+004338e4	FUN_004338e4	recovery/crt/streams	crt_file_get	Scanner fixtures plus 512 game string scans against x86, native pointers
+00433900	FUN_00433900	recovery/crt/streams	crt_file_unget	Scanner fixtures plus 512 game string scans against x86, native pointers
+00433908	FUN_00433908	recovery/crt/format	crt_vscan	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00433945	FUN_00433945	recovery/crt/format	crt_scan	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00433966	FUN_00433966	mathlib/mathlib	bounded_copy	256 sizes including zero padding and return pointer
+0043398b	FUN_0043398b	mathlib/mathlib	bounded_compare	256 unsigned character comparisons including embedded zeroes
+004339b4	FUN_004339b4	recovery/crt/descriptors	crt_resize	Simulated heap expansion failure, rollback, copy and release
+00433a2e	FUN_00433a2e	recovery/crt/descriptors	crt_store_char	Byte count fixture plus 1056 formatted output comparisons against x86
+00433a41	FUN_00433a41	recovery/crt/format	crt_format	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00433a71	FUN_00433a71	mathlib/mathlib	decimal_value	256 initial bytes before whitespace and signed overflowing decimal
+00433ade	FUN_00433ade	mathlib/mathlib	seed_pointer	256 relative seed offsets with simulated thread storage
+00433ae8	FUN_00433ae8	times	random15	Watcom arithmetic with explicit seed. Also 3064 RNG steps in stream/live.c
+00433b0c	FUN_00433b0c	mathlib/mathlib	seed_random	256 random seed assignments
+00433b1c	FUN_00433b1c	recovery/crt/primitives	crt_truncate	Truncation semantics only, signed fixture, no control word side effects
+00433b3a	FUN_00433b3a	recovery/crt/services	crt_change_dir	Descriptor service fixtures, caller provides OS hooks
+00433b54	entry	recovery/crt/services	crt_entry	Simulated runtime hooks and thread storage, no Windows startup
+00433bd2	FUN_00433bd2	recovery/crt/primitives	crt_move	256 comparisons against original x86 on valid inputs
+00433c1f	FUN_00433c1f	recovery/crt/streams	crt_read_line	Single-threaded stream fixture, simulated descriptor services
+00433c9a	FUN_00433c9a	recovery/crt/services	crt_setbuf	Buffer mode fixtures with and without a supplied buffer
+00433cb7	FUN_00433cb7	mathlib/mathlib	ascii_lower	All 256 byte inputs
+00433cc5	FUN_00433cc5	mathlib/mathlib	access_denied	256 simulated thread states
+00433cca	FUN_00433cca	mathlib/mathlib	runtime_error	256 simulated thread states
+00433cd8	FUN_00433cd8	mathlib/mathlib	bad_address	256 simulated thread states
+00433cdf	FUN_00433cdf	mathlib/mathlib	bad_descriptor	256 simulated thread states and failure returns
+00433cef	FUN_00433cef	mathlib/mathlib	system_error	256 simulated thread states
+00433cfd	FUN_00433cfd	recovery/crt/services	crt_open_default	Descriptor service fixtures, caller provides OS hooks
+00433d21	FUN_00433d21	recovery/crt/descriptors	crt_open_shared	2048 x86 comparisons of access, sharing, dispositions, retry, console and mode flags using simulated services
+00433ed8	FUN_00433ed8	recovery/crt/streams	crt_acquire	Single-threaded stream fixture, simulated descriptor services
+00433f90	FUN_00433f90	recovery/crt/streams	crt_recycle	Single-threaded stream fixture, simulated descriptor services
+00433fc9	FUN_00433fc9	recovery/crt/streams	crt_dispose	Single-threaded stream fixture, simulated descriptor services
+00433fe7	FUN_00433fe7	recovery/crt/streams	crt_terminal	Single-threaded stream fixture, simulated descriptor services
+00434018	FUN_00434018	recovery/crt/services	crt_thread_field	Simulated runtime hooks and thread storage, no Windows startup
+00434024	FUN_00434024	recovery/crt/services	crt_thread	Simulated runtime hooks and thread storage, no Windows startup
+00434029	FUN_00434029	recovery/abi/hooks	single_thread_lock_hook	Retail function is a single RET, no side effects. Name inferred.
+0043402a	thunk_FUN_00436ba0	recovery/abi/runtime	open_handle	Direct tail call to runtime service. See recovery/late for callee.
+0043402f	thunk_FUN_00436cb5	recovery/abi/runtime	close_handle	Direct tail call to runtime service. See recovery/late for callee.
+00434034	FUN_00434034	recovery/crt/descriptors	crt_startup	512 x86 startup comparisons of executable, arguments, version and thread failure using simulated services
+0043415b	FUN_0043415b	recovery/crt/services	crt_init_process	Simulated runtime hooks and thread storage, no Windows startup
+004341a1	FUN_004341a1	recovery/crt/descriptors	crt_exit_process	Callback order and exit code fixture, no OS termination
+004341c0	FUN_004341c0	recovery/crt/streams	crt_buffer	Single-threaded stream fixture, simulated descriptor services
+00434237	FUN_00434237	recovery/crt/descriptors	crt_fd_read	Descriptor callback fixtures, single threaded, console branch untested
+004342ab	FUN_004342ab	recovery/crt/services	crt_process_id	Host getpid substitution checked against process ID
+004342b5	FUN_004342b5	recovery/crt/streams	crt_flush	Single-threaded stream fixture, simulated descriptor services
+0043439f	FUN_0043439f	recovery/crt/descriptors	crt_fd_seek	Descriptor callback fixtures, single threaded, console branch untested
+004343d9	FUN_004343d9	recovery/crt/descriptors	crt_fd_close	Descriptor callback fixtures, single threaded, console branch untested
+00434448	thunk_FUN_00437b82	recovery/abi/runtime	unlink_file	Direct tail call to runtime service. See recovery/late for callee.
+0043444e	FUN_0043444e	recovery/crt/arena	crt_arena_take	3000 x86 comparisons of arena bytes and returned offsets on mixed requests
+004344f6	FUN_004344f6	recovery/crt/arena	crt_arena_release	3000 x86 comparisons of arena bytes and returned offsets on mixed requests
+00434601	FUN_00434601	recovery/crt/arena	crt_arena_link	Three x86 comparisons of address-ordered arena insertion
+00434675	FUN_00434675	recovery/crt/arena	crt_grow	Arena growth fixtures with simulated reservation and preparation callbacks
+00434705	FUN_00434705	recovery/crt/arena	crt_prepare_grow	Arena growth fixtures with simulated reservation and preparation callbacks
+00434716	FUN_00434716	recovery/crt/primitives	crt_heap_extent	256 comparisons against original x86 on valid inputs
+00434760	FUN_00434760	recovery/crt/services	crt_retry_allocation	Retail heap failure callback returns zero, fixture checked
+00434763	FUN_00434763	recovery/crt/descriptors	crt_fd_tell	Descriptor callback fixtures, single threaded, console branch untested
+004347a0	FUN_004347a0	recovery/crt/streams	crt_flush_all	Single-threaded stream fixture, simulated descriptor services
+004347a5	FUN_004347a5	recovery/crt/streams	crt_flush_mask	Single-threaded stream fixture, simulated descriptor services
+004347e0	FUN_004347e0	recovery/crt/services	crt_get_echo	Descriptor service fixtures, caller provides OS hooks
+00434802	FUN_00434802	recovery/crt/descriptors	crt_fd_write	Descriptor callback fixtures, single threaded, console branch untested
+004348a8	FUN_004348a8	recovery/crt/format	crt_vformat	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00434c47	FUN_00434c47	recovery/crt/format	crt_output_spec	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00434d85	FUN_00434d85	recovery/crt/primitives	crt_format_flags	256 comparisons against original x86 on valid inputs
+00434de4	FUN_00434de4	recovery/crt/primitives	crt_narrow_length	256 comparisons against original x86 on valid inputs
+00434e08	FUN_00434e08	recovery/crt/primitives	crt_wide_length	256 comparisons against original x86 on valid inputs
+00434e2b	FUN_00434e2b	recovery/crt/primitives	crt_hex	256 comparisons against original x86 on valid inputs
+00434e89	FUN_00434e89	recovery/crt/primitives	crt_fixed	256 comparisons against original x86 on valid inputs
+00434f7e	FUN_00434f7e	recovery/crt/format	crt_float_text	Host decimal formatting compared against x86 for 32 field-pair outputs using the game float format
+00434f85	FUN_00434f85	recovery/crt/format	crt_render	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+0043546e	FUN_0043546e	recovery/crt/primitives	crt_upper	256 comparisons against original x86 on valid inputs
+00435488	FUN_00435488	recovery/crt/services	crt_report	Descriptor service fixtures, caller provides OS hooks
+004354b0	FUN_004354b0	recovery/crt/primitives	crt_fill_bytes	256 comparisons against original x86 on valid inputs
+004354e7	FUN_004354e7	recovery/crt/primitives	crt_fill_words	256 comparisons against original x86 on valid inputs
+00435553	FUN_00435553	recovery/crt/streams	crt_fflush	Single-threaded stream fixture, simulated descriptor services
+00435564	FUN_00435564	recovery/crt/primitives	crt_stamp	256 comparisons against original x86 on valid inputs
+00435572	FUN_00435572	recovery/crt/primitives	crt_elapsed	256 comparisons against original x86 on valid inputs
+00435589	FUN_00435589	recovery/crt/services	crt_single_precision	256 x86 comparisons of initialized control, status and tags, preserved upper word and returned EAX
+004355af	FUN_004355af	recovery/crt/primitives	crt_rotate_int	256 comparisons against original x86 on valid inputs
+0043560c	FUN_0043560c	models/models	matrix_transform	Projected vertices and basis vectors compared
+00435669	FUN_00435669	recovery/crt/primitives	crt_rotate_float	256 comparisons against original x86 on valid inputs
+004356be	FUN_004356be	models/raster	textured_span	16.16 UV stepping including shading and destination mapping
+00435a03	FUN_00435a03	display/display	copy_words	3400 row copies exercised through the 240 to 200 mode in 17 successful presentations
+00435a19	FUN_00435a19	recovery/crt/primitives	crt_copy_forward	256 comparisons against original x86 on valid inputs
+00435a2f	FUN_00435a2f	recovery/crt/streams	crt_pushback	Single-threaded stream fixture, simulated descriptor services
+00435aca	FUN_00435aca	recovery/crt/streams	crt_next	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ad1	FUN_00435ad1	recovery/crt/streams	crt_return	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ad9	FUN_00435ad9	recovery/crt/format	crt_scan_dispatch	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00435d20	FUN_00435d20	recovery/crt/format	crt_input_spec	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00435e15	FUN_00435e15	recovery/crt/streams	crt_spaces	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435e54	FUN_00435e54	recovery/crt/streams	crt_chars	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ee9	FUN_00435ee9	recovery/crt/streams	crt_token	Scanner fixtures plus 512 game string scans against x86, native pointers
+0043600c	FUN_0043600c	recovery/late/late	assign_scanned	C state and callback model, see late README for limits
+0043606a	FUN_0043606a	recovery/late/late	scan_class	256 retail calls compared on selected inputs
+004360ad	FUN_004360ad	recovery/late/late	scan_members	C state and callback model, see late README for limits
+004361a7	FUN_004361a7	recovery/late/late	scan_real	C state and callback model, see late README for limits
+004364be	FUN_004364be	recovery/late/late	scan_integer	C state and callback model, see late README for limits
+004366ae	FUN_004366ae	recovery/late/late	hex_digit	256 retail calls compared on selected inputs
+004366d5	FUN_004366d5	recovery/late/late	scan_limited	C state and callback model, see late README for limits
+004366fb	FUN_004366fb	recovery/late/late	allocation_payload	256 retail calls compared on selected inputs
+00436704	FUN_00436704	recovery/late/late	expand_in_place	C state and callback model, see late README for limits
+0043673e	FUN_0043673e	recovery/late/late	resize_chunk	C state and callback model, see late README for limits
+004368dc	FUN_004368dc	recovery/late/late	load_float_io	C state and callback model, see late README for limits
+004368f7	FUN_004368f7	recovery/late/late	save_environment	C state and callback model, see late README for limits
+004368fc	FUN_004368fc	recovery/late/late	restore_environment	C state and callback model, see late README for limits
+00436900	FUN_00436900	recovery/late/late	install_fp	C state and callback model, see late README for limits
+00436931	FUN_00436931	recovery/late/late	reset_fp	C state and callback model, see late README for limits
+0043693b	FUN_0043693b	recovery/late/late	probe_fp	C state and callback model, see late README for limits
+00436985	FUN_00436985	recovery/abi/hooks	float_context_hook	Retail function is a single RET, no side effects. Name inferred.
+00436986	FUN_00436986	recovery/late/late	check_os_status	C state and callback model, see late README for limits
+00436991	FUN_00436991	recovery/late/late	record_os_error	C state and callback model, see late README for limits
+004369e2	FUN_004369e2	recovery/late/late	record_last_error	C state and callback model, see late README for limits
+004369f1	runtime_startup	recovery/late/late	launch_runtime	C state and callback model, see late README for limits
+00436ae2	FUN_00436ae2	recovery/late/late	configure_buffer	C state and callback model, see late README for limits
+00436b5b	FUN_00436b5b	recovery/late/late	descriptors_full	256 retail calls compared on selected inputs
+00436ba0	FUN_00436ba0	recovery/late/late	add_handle	C state and callback model, see late README for limits
+00436c19	FUN_00436c19	recovery/late/late	replace_handle	C state and callback model, see late README for limits
+00436cb5	FUN_00436cb5	recovery/late/late	forget_handle	C state and callback model, see late README for limits
+00436ce1	FUN_00436ce1	recovery/late/late	standard_handles	C state and callback model, see late README for limits
+00436d18	FUN_00436d18	recovery/late/late	increment_serial	256 retail calls compared on selected inputs
+00436d2a	FUN_00436d2a	recovery/late/late	create_access	256 retail calls compared on selected inputs
+00436d57	FUN_00436d57	recovery/late/late	open_access	256 retail calls compared on selected inputs
+00436d83	FUN_00436d83	recovery/late/late	share_access	256 retail calls compared on selected inputs
+00436db2	FUN_00436db2	recovery/late/late	compare_folded	256 retail calls compared on selected inputs
+00436df9	FUN_00436df9	recovery/late/late	character_device	C state and callback model, see late README for limits
+00436e3a	FUN_00436e3a	recovery/late/late	file_mode	256 retail calls compared on selected inputs
+00436e8f	FUN_00436e8f	recovery/late/late	set_file_mode	256 retail calls compared on selected inputs
+00436ea4	FUN_00436ea4	recovery/late/late	control_event	C state and callback model, see late README for limits
+00436ec8	FUN_00436ec8	recovery/late/late	console_signal	C state and callback model, see late README for limits
+00436efd	FUN_00436efd	recovery/late/late	needs_console_handler	C state and callback model, see late README for limits
+00436f3c	FUN_00436f3c	recovery/late/late	register_console_handler	C state and callback model, see late README for limits
+00436f68	FUN_00436f68	recovery/late/late	remove_console_handler	C state and callback model, see late README for limits
+00436f9f	FUN_00436f9f	recovery/late/late	raise_abort	C state and callback model, see late README for limits
+00436fa4	FUN_00436fa4	recovery/late/late	raise_runtime_signal	C state and callback model, see late README for limits
+00436fdd	FUN_00436fdd	recovery/late/late	raise_floating	C state and callback model, see late README for limits
+00437024	FUN_00437024	recovery/late/late	set_signal	C state and callback model, see late README for limits
+00437109	FUN_00437109	recovery/late/late	reset_signals	C state and callback model, see late README for limits
+00437136	FUN_00437136	recovery/abi/hooks	thread_exit_hook	Retail function is a single RET, no side effects. Name inferred.
+00437154	FUN_00437154	recovery/late/late	dispatch_exception	C state and callback model, see late README for limits
+00437507	FUN_00437507	recovery/late/late	link_exception_frame	C state and callback model, see late README for limits
+00437545	FUN_00437545	recovery/late/late	unlink_exception_frame	C state and callback model, see late README for limits
+00437594	FUN_00437594	recovery/abi/hooks	runtime_cleanup_hook	Retail function is a single RET, no side effects. Name inferred.
+00437595	FUN_00437595	recovery/late/late	destroy_gate	C state and callback model, see late README for limits
+004375c1	FUN_004375c1	recovery/late/late	lock_table	C state and callback model, see late README for limits
+004375cb	FUN_004375cb	recovery/late/late	unlock_table	C state and callback model, see late README for limits
+004375d5	FUN_004375d5	recovery/late/late	lock_file	C state and callback model, see late README for limits
+004375e2	FUN_004375e2	recovery/late/late	unlock_file	C state and callback model, see late README for limits
+004375f2	thunk_FUN_00436ba0	recovery/late/late	add_handle	C state and callback model, see late README for limits
+004375f7	FUN_004375f7	recovery/late/late	discard_file	C state and callback model, see late README for limits
+00437613	FUN_00437613	recovery/late/late	lock_heap	C state and callback model, see late README for limits
+0043761a	FUN_0043761a	recovery/late/late	unlock_heap	C state and callback model, see late README for limits
+00437624	FUN_00437624	recovery/late/late	lock_other	C state and callback model, see late README for limits
+0043762b	FUN_0043762b	recovery/late/late	unlock_other	C state and callback model, see late README for limits
+00437635	FUN_00437635	recovery/late/late	lock_output	C state and callback model, see late README for limits
+0043763c	FUN_0043763c	recovery/late/late	unlock_output	C state and callback model, see late README for limits
+00437643	FUN_00437643	recovery/late/late	lock_signal	C state and callback model, see late README for limits
+00437648	FUN_00437648	recovery/late/late	enter_gate	C state and callback model, see late README for limits
+004376a5	FUN_004376a5	recovery/late/late	unlock_signal	C state and callback model, see late README for limits
+004376aa	FUN_004376aa	recovery/late/late	leave_gate	C state and callback model, see late README for limits
+004376cf	FUN_004376cf	recovery/late/late	get_thread	C state and callback model, see late README for limits
+004376ef	FUN_004376ef	recovery/late/late	initialize_thread	C state and callback model, see late README for limits
+0043772e	FUN_0043772e	recovery/late/late	allocate_tls	C state and callback model, see late README for limits
+0043777a	FUN_0043777a	recovery/late/late	attach_thread	C state and callback model, see late README for limits
+004377c7	FUN_004377c7	recovery/late/late	detach_thread	C state and callback model, see late README for limits
+00437814	FUN_00437814	recovery/late/late	shutdown_tls	C state and callback model, see late README for limits
+0043781e	FUN_0043781e	recovery/late/late	free_tls	C state and callback model, see late README for limits
+0043783e	FUN_0043783e	recovery/late/late	enable_threading	C state and callback model, see late README for limits
+00437957	FUN_00437957	recovery/late/late	disable_threading	C state and callback model, see late README for limits
+004379c2	FUN_004379c2	recovery/late/late	duplicate_command	C state and callback model, see late README for limits
+00437a08	FUN_00437a08	recovery/late/late	run_initializers	C state and callback model, see late README for limits
+00437a53	FUN_00437a53	recovery/late/late	run_finalizers	C state and callback model, see late README for limits
+00437aa2	FUN_00437aa2	recovery/late/late	list_streams	C state and callback model, see late README for limits
+00437b19	FUN_00437b19	recovery/late/late	cleanup_streams	C state and callback model, see late README for limits
+00437b25	FUN_00437b25	recovery/late/late	close_extra_streams	C state and callback model, see late README for limits
+00437b2a	FUN_00437b2a	recovery/late/late	close_streams	C state and callback model, see late README for limits
+00437b82	FUN_00437b82	recovery/late/late	remove_path	C state and callback model, see late README for limits
+00437b9b	FUN_00437b9b	recovery/late/late	exchange_threshold	C state and callback model, see late README for limits
+00437bbc	FUN_00437bbc	recovery/late/late	trim_arenas	C state and callback model, see late README for limits
+00437bd0	FUN_00437bd0	recovery/late/late	release_arena	C state and callback model, see late README for limits
+00437c2e	FUN_00437c2e	recovery/late/late	unlink_arena	C state and callback model, see late README for limits
+00437c81	FUN_00437c81	recovery/sysio/services	read_key	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437d8c	FUN_00437d8c	recovery/sysio/services	read_console	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437e02	FUN_00437e02	recovery/sysio/services	write_console	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437e89	FUN_00437e89	recovery/late/late	format_unsigned	256 retail calls compared on selected inputs
+00437ed3	FUN_00437ed3	recovery/late/late	format_signed	256 retail calls compared on selected inputs
+00437eee	FUN_00437eee	recovery/late/late	missing_float	C state and callback model, see late README for limits
+00437f25	FUN_00437f25	recovery/late/late	format_unsigned	256 retail calls compared on selected inputs
+00437f6f	FUN_00437f6f	recovery/late/late	format_signed	256 retail calls compared on selected inputs
+00437f8a	FUN_00437f8a	recovery/late/late	upper_ascii	256 retail calls compared on selected inputs
+00437f98	FUN_00437f98	recovery/late/late	debug_report	C state and callback model, see late README for limits
+00437faa	thunk_FUN_00437fb2	recovery/sysio/services	resume_report	Post-INT3 return, stack adjustment and result verified
+00437fb2	FUN_00437fb2	recovery/sysio/services	resume_report	Post-INT3 return, stack adjustment and result verified
+00437fbe	FUN_00437fbe	recovery/late/late	fatal_exit	C state and callback model, see late README for limits
+00437ff5	FUN_00437ff5	recovery/late/late	report_fatal	C state and callback model, see late README for limits
+00438012	FUN_00438012	runtime/runtime	narrow_double	512 binary64 inputs compared as float bits
+0043805e	FUN_0043805e	recovery/tail/tail	tail_format	678 real printf conversion comparisons across eEfFgG
+00438148	FUN_00438148	runtime/runtime	trim_decimal	512 formatting cases with trailing zeros and exponent suffix
+004381a7	FUN_004381a7	recovery/tail/tail	tail_scan_double	267 parsed binary64 outputs
+004381b5	FUN_004381b5	recovery/abi/hooks	thread_data_hook	Retail function is a single RET, no side effects. Name inferred.
+004381b6	FUN_004381b6	recovery/tail/tail	tail_probe_fpu	FPU model with infinity comparison and control word callbacks, AL only
+004381dd	FUN_004381dd	runtime/runtime	reserve_thread_data	512 offset and size comparisons
+004381f2	FUN_004381f2	runtime/runtime	stack_available	Three simulated stack limits with thread lookup stubbed
+00438221	FUN_00438221	runtime/runtime	reset_heap_block_size	512 reset comparisons
+0043822c	FUN_0043822c	recovery/late/late	abort_with_hook	C state and callback model, see late README for limits
+00438232	FUN_00438232	recovery/late/late	abnormal_exit	C state and callback model, see late README for limits
+00438244	FUN_00438244	runtime/runtime	control_fp	Eight masked x87 control word updates
+00438297	FUN_00438297	runtime/runtime	console_key	512 console event filters
+004382c3	FUN_004382c3	runtime/runtime	open_console	Four handle combinations with simulated Win32 calls
+0043832c	FUN_0043832c	runtime/runtime	console_input	Four handle combinations and trace
+00438337	FUN_00438337	runtime/runtime	console_output	Four handle combinations and trace
+00438342	FUN_00438342	recovery/late/late	require_thread	C state and callback model, see late README for limits
+00438379	FUN_00438379	recovery/late/late	register_thread	C state and callback model, see late README for limits
+004383da	FUN_004383da	recovery/late/late	unregister_thread	C state and callback model, see late README for limits
+00438424	FUN_00438424	recovery/late/late	free_thread_list	C state and callback model, see late README for limits
+0043844d	FUN_0043844d	runtime/runtime	allocate_zeroed	Eight successful and failed allocations with simulated heap
+00438465	thunk_FUN_00438424	recovery/late/late	free_thread_list	C state and callback model, see late README for limits
+0043846a	FUN_0043846a	recovery/tail/tail	tail_set_hook	256 global pointer assignments
+00438470	FUN_00438470	runtime/runtime	write_exponent	512 exponent and width combinations
+00438513	FUN_00438513	runtime/runtime	write_decimal	512 decimal point and precision combinations
+00438576	FUN_00438576	runtime/runtime	right_align	512 alignment cases
+004385e7	FUN_004385e7	recovery/tail/tail	tail_field	Field layout through 678 printf calls, width limited to 255
+00438821	FUN_00438821	recovery/tail/tail	tail_strtod	267 return values and end positions, Watcom range error via out parameter
+00438a14	FUN_00438a14	recovery/late/late	default_thread_hook	C state and callback model, see late README for limits
+00438a17	FUN_00438a17	recovery/late/late	thread_start	C state and callback model, see late README for limits
+00438a1e	FUN_00438a1e	recovery/late/late	thread_stop	C state and callback model, see late README for limits
+00438a25	FUN_00438a25	recovery/late/late	thread_init	C state and callback model, see late README for limits
+00438a2c	FUN_00438a2c	recovery/late/late	swap_thread_hooks	C state and callback model, see late README for limits
+00438a6b	FUN_00438a6b	runtime/runtime	special_number	512 finite and nonfinite formatting cases
+00438afe	FUN_00438afe	runtime/runtime	runtime_ln	Natural log selector via 00438b49 on 256 positive inputs
+00438b00	FUN_00438b00	runtime/runtime	runtime_log	Three bases via stack wrappers on 256 positive inputs within two ULP
+00438b41	thunk_FUN_00438b00	runtime/runtime	runtime_log2	Binary log selector via 00438b61 on 256 positive inputs
+00438b45	thunk_FUN_00438b00	runtime/runtime	runtime_log10	Decimal log selector via 00438b55 on 256 positive inputs
+00438b49	FUN_00438b49	runtime/runtime	runtime_ln	256 positive arguments within two ULP
+00438b55	FUN_00438b55	runtime/runtime	runtime_log10	256 positive arguments within two ULP
+00438b61	FUN_00438b61	runtime/runtime	runtime_log2	256 positive arguments within two ULP
+00438b6d	FUN_00438b6d	runtime/runtime	runtime_floor	256 positive and negative arguments within two ULP
+00438ba9	FUN_00438ba9	recovery/tail/tail	tail_scale_round	256 rounded integers and digit corrections
+00438bea	FUN_00438bea	runtime/runtime	scale_decimal	256 power-of-ten scaling cases within one ULP
+00438d07	FUN_00438d07	recovery/tail/tail	tail_digits	Sign and decimal point through 678 printf calls
+00438ee4	FUN_00438ee4	runtime/runtime	split_double	512 bitwise integer and fraction pairs
+00438f74	FUN_00438f74	runtime/runtime	parse_digits	512 unsigned decimal strings
+00438fbf	FUN_00438fbf	runtime/runtime	normalize_significand	512 significands with initial exponent 1075
+00439010	FUN_00439010	recovery/tail/tail	tail_thread_entry	Host model of TLS setup, stack bound, ready event and entry
+004390bc	FUN_004390bc	recovery/tail/tail	tail_thread_create	Host callbacks for TLS startup, stack sizing and named event handshake
+00439190	FUN_00439190	recovery/tail/tail	tail_thread_exit	Exit hooks and TLS teardown through host callbacks
+004391ba	FUN_004391ba	recovery/late/late	log_failure	C state and callback model, see late README for limits
+004391f6	FUN_004391f6	recovery/late/late	fraction_part	256 retail calls compared on selected inputs
+00439210	FUN_00439210	recovery/late/late	digit_correction	256 retail calls compared on selected inputs
+0043924a	FUN_0043924a	recovery/late/late	round_unsigned	256 retail calls compared on selected inputs
+004392b5	FUN_004392b5	recovery/late/late	fixed_digits	256 retail calls compared on selected inputs
+0043931f	load_table_address_in_edi	recovery/tail/tail	tail_thresholds	Embedded decimal threshold table, all 22 values verified
+004393d4	FUN_004393d4	recovery/tail/tail	tail_table_address	POP EDI model returning the inline table pointer, exercised through 0043931f
+004393d8	FUN_004393d8	recovery/late/late	adjusted_divide	Arithmetic or exception model, excludes x87 state and traps
+004394ef	dispatch_x87_division	division/division	divide_registers	64 selectors, finite nonzero normals, eight stack rotations. Invalid selectors report INT 6.
+0043998b	__fdivp_sti_st	recovery/late/late	adjusted_divide	Arithmetic or exception model, excludes x87 state and traps
+0043999e	FUN_0043999e	recovery/late/late	reverse_divide	Arithmetic or exception model, excludes x87 state and traps
+004399b1	FUN_004399b1	recovery/late/late	reverse_divide	Arithmetic or exception model, excludes x87 state and traps
+004399c4	FUN_004399c4	recovery/late/late	divide_float	Arithmetic or exception model, excludes x87 state and traps
+00439a10	__adj_fdiv_m64	recovery/late/late	divide_double	Arithmetic or exception model, excludes x87 state and traps
+00439a5c	FUN_00439a5c	recovery/late/late	reverse_float	Arithmetic or exception model, excludes x87 state and traps
+00439aa8	FUN_00439aa8	recovery/late/late	reverse_double	Arithmetic or exception model, excludes x87 state and traps
+00439af4	FUN_00439af4	recovery/late/late	extract_exponent	256 retail calls compared on selected inputs
+00439b63	FUN_00439b63	recovery/late/late	unary_failure	Arithmetic or exception model, excludes x87 state and traps
+00439b6d	FUN_00439b6d	recovery/late/late	math_failure	Arithmetic or exception model, excludes x87 state and traps
+00439c48	FUN_00439c48	recovery/late/late	detect_divide_bug	Arithmetic or exception model, excludes x87 state and traps
+00439c9d	FUN_00439c9d	recovery/late/late	install_handler	C state and callback model, see late README for limits
+00439ca3	FUN_00439ca3	recovery/tail/tail	tail_math_message	Error text labels and output ordering
+00439ceb	FUN_00439ceb	recovery/late/late	dispatch_failure	C state and callback model, see late README for limits
+00439d1a	thunk_FUN_00439dcb	recovery/late/late	default_handler	256 retail calls compared on selected inputs
+00439d1f	FUN_00439d1f	recovery/late/late	standard_stream	256 retail calls compared on selected inputs
+00439d3e	FUN_00439d3e	recovery/tail/tail	tail_write	Stream lock, buffer transition, character writes and flush via callbacks
+00439dcb	FUN_00439dcb	recovery/late/late	default_handler	256 retail calls compared on selected inputs
+0043b158	WaitForSingleObject			
+0043b15e	CloseHandle			
+0043b164	CreateEventA			
+0043b16a	SetCursorPos			
+0043b170	GlobalMemoryStatus			
+0043b176	GetTickCount			
+0043b17c	WaitMessage			
+0043b182	DispatchMessageA			
+0043b188	TranslateMessage			
+0043b18e	PeekMessageA			
+0043b194	SetFocus			
+0043b19a	UpdateWindow			
+0043b1a0	SetTimer			
+0043b1a6	CreateWindowExA			
+0043b1ac	GetSystemMetrics			
+0043b1b2	RegisterClassA			
+0043b1b8	GetStockObject			
+0043b1be	LoadCursorA			
+0043b1c4	LoadIconA			
+0043b1ca	GetLastError			
+0043b1d0	CreateMutexA			
+0043b1d6	DefWindowProcA			
+0043b1dc	ShowCursor			
+0043b1e2	DestroyWindow			
+0043b1e8	KillTimer			
+0043b1ee	MessageBoxA			
+0043b1f4	RegQueryValueExA			
+0043b1fa	RegOpenKeyExA			
+0043b200	ExitThread			
+0043b206	CreateThread			
+0043b20c	CreateEventA			
+0043b212	GetCurrentThread			
+0043b218	SetEvent			
+0043b21e	WriteConsoleA			
+0043b224	SetConsoleMode			
+0043b22a	GetConsoleMode			
+0043b230	ReadConsoleInputA			
+0043b236	VirtualFree			
+0043b23c	DeleteFileA			
+0043b242	TlsFree			
+0043b248	TlsSetValue			
+0043b24e	TlsAlloc			
+0043b254	TlsGetValue			
+0043b25a	ReleaseMutex			
+0043b260	WaitForSingleObject			
+0043b266	CreateMutexA			
+0043b26c	GetCurrentThreadId			
+0043b272	GetProcAddress			
+0043b278	LoadLibraryA			
+0043b27e	GetActiveWindow			
+0043b284	wsprintfA			
+0043b28a	SetConsoleCtrlHandler			
+0043b290	GetFileType			
+0043b296	GetStdHandle			
+0043b29c	SetStdHandle			
+0043b2a2	GetLastError			
+0043b2a8	WriteFile			
+0043b2ae	VirtualAlloc			
+0043b2b4	CloseHandle			
+0043b2ba	SetFilePointer			
+0043b2c0	GetCurrentProcessId			
+0043b2c6	ReadFile			
+0043b2cc	GetModuleHandleA			
+0043b2d2	GetVersion			
+0043b2d8	GetCommandLineA			
+0043b2de	GetModuleFileNameA			
+0043b2e4	GetEnvironmentStrings			
+0043b2ea	ExitProcess			
+0043b2f0	CreateFileA			
+0043b2f6	SetCurrentDirectoryA			
+0043b2fc	DirectInputCreateA			
+0043b302	DirectDrawCreate			
+0043b308	DirectSoundCreate			

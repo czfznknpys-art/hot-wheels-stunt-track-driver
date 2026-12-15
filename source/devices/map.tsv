@@ -1,0 +1,20 @@
+address	module	routine	evidence
+00427b94	devices	calibrate_pad	256 axis property and threshold traces with x87 control word 037f
+0042835c	devices	acquire_devices	8 acquisition and teardown paths with COM stubs
+004283d8	devices	release_devices	Compared handle clearing and call order
+004284bc	devices	poll_devices	1024 scripted x86 polls with simulated device reads and clock
+00428c7c	devices	buffer_keys	32 buffering resets across the poll trace
+00428c98	devices	repeat_timing	700 ms delay and 100 ms repeats in poll trace
+00428ca4	devices	pop_key	Dequeues interleaved with poll trace
+00428ccc	devices	bind_key	All 295 slots bound and callback traces compared
+00428d00	devices	cursor_visible	17 initial cursor counts for visible target
+00428d34	devices	cursor_visible	17 initial cursor counts for hidden target
+00428d68	devices	pad_position	One position read after poll trace
+00428d7c	devices	pad_buttons	32 button configuration in poll trace
+00428d84	devices	pad_enable	On and off with pad present
+00428da0	devices	start_recording	32 capture sessions with 48 entry buffers
+00428dec	devices	stop_recording	Compared captured counts and data
+00428e2c	devices	start_playback	32 replays of captured records
+00428e5c	devices	stop_playback	Compared playback counts at different deadlines
+00428eb4	devices	first_device_guid	Checked GUID copy and null output
+004293ac	devices	poll_playback	128 replay polls with scripted time increments

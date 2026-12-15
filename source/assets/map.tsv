@@ -1,0 +1,8 @@
+address	module	routine	evidence
+00411000	assets	asset_pcx	16 PCX and 2 MAP images. 4792320 pixels and dimensions compared
+004154c4	assets	asset_alf	GARAGE.ALF full 1048576 bytes compared
+00415598	assets	asset_palette	152 full or partial palette reads
+004157e8	assets	asp_open	58 archives. 1594 relocated slots and payloads compared with asp_frame
+00430c20	assets	texture_bmp	36 bottom-up textures of width 256
+00430cf4	assets	texture_palette	39 palettes compared in six-bit RGB
+00430eb4	assets	texture_nearest	624 color queries across 39 palettes

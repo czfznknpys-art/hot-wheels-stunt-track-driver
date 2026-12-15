@@ -1,0 +1,14 @@
+address	listing_name	module	routine	evidence
+0043402a	thunk_FUN_00436ba0	recovery/abi/runtime	open_handle	Direct tail call to runtime service. See recovery/late for callee.
+0043402f	thunk_FUN_00436cb5	recovery/abi/runtime	close_handle	Direct tail call to runtime service. See recovery/late for callee.
+00434448	thunk_FUN_00437b82	recovery/abi/runtime	unlink_file	Direct tail call to runtime service. See recovery/late for callee.
+00410010	FUN_00410010	recovery/abi/hooks	text_start_hook	Retail function is a single RET, no side effects. Name inferred.
+00414e84	FUN_00414e84	recovery/abi/hooks	transition_hook	Retail function is a single RET, no side effects. Name inferred.
+0041a318	FUN_0041a318	recovery/abi/hooks	window_event_hook	Retail function is a single RET, no side effects. Name inferred.
+0041c1e4	FUN_0041c1e4	recovery/abi/hooks	display_status_hook	Retail function is a single RET, no side effects. Name inferred.
+004338a6	FUN_004338a6	recovery/abi/hooks	runtime_event_hook	Retail function is a single RET, no side effects. Name inferred.
+00434029	FUN_00434029	recovery/abi/hooks	single_thread_lock_hook	Retail function is a single RET, no side effects. Name inferred.
+00436985	FUN_00436985	recovery/abi/hooks	float_context_hook	Retail function is a single RET, no side effects. Name inferred.
+00437136	FUN_00437136	recovery/abi/hooks	thread_exit_hook	Retail function is a single RET, no side effects. Name inferred.
+00437594	FUN_00437594	recovery/abi/hooks	runtime_cleanup_hook	Retail function is a single RET, no side effects. Name inferred.
+004381b5	FUN_004381b5	recovery/abi/hooks	thread_data_hook	Retail function is a single RET, no side effects. Name inferred.

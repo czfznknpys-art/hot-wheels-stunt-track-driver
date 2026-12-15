@@ -1,0 +1,15 @@
+address	module	routine	evidence
+004111d8	winmedia	save_pcx	21 PCX files vs x86 with zeroed stack padding plus failed open
+00411550	winmedia	read_registry_setting	9 machine key and InstallPath results vs x86 with scripted registry
+00411608	winmedia	read_cd_directory	9 machine key and CDDATADIR results vs x86 with scripted registry
+004116c0	winmedia	media_message	3 formatted title and message pairs vs x86 with runtime formatter substituted
+00411710	winmedia	media_close	Open and absent file cases vs x86
+004117e8	winmedia	media_shutdown	4 active and file combinations with buffer release and cleared allocation pointers
+004118a8	winmedia	init_dsound	6 initialization paths vs x86 including existing device and both failures
+0041190c	winmedia	media_word	8 stream lengths vs x86 including short reads
+0041193c	winmedia	media_read	32 size and length combinations vs x86
+00411ad0	winmedia	media_file_buffer	48 file and device scenarios vs x86 buffer requests and stream flags
+00411d34	winmedia	media_default_buffer	48 default descriptor cases vs x86 with varied prior state and host failures
+00411e24	winmedia	media_prepare	50 enabled and disabled scenarios vs x86 including null filename
+00412524	winmedia	lock_unlock_audio_buffer	18 lock cases vs x86 with split span copies and lock failure
+00412d48	winmedia	media_size	8 file lengths and failed open vs x86

@@ -1,0 +1,9 @@
+# Menu controls and editor selection
+
+Run `python check.py /path/to/STUNT.EXE` with Unicorn and a C11 compiler. The test runs 512 deterministic scenarios against each of the twelve x86 entry points in map.tsv. The original hover, reset and x87 conversion functions execute in Unicorn. External drawing, the tick source and action execution at 004240fc are replaced with call recorders. This verifies activation requests, not the destination screens or resulting gameplay.
+
+The structs in controls.h are projections. The host should bind the following state to the corresponding scene and object records used by the dispatcher.
+
+* For MENU_FINISH_MENU, call finish_controls with the active control list and cursor. Each original 88-byte record has a sprite table at offset 32, coordinates at 40 and 44, fallback dimensions at 48 and 52, initial and current frames at 56 and 60, kind at 80 and action at 84. ControlSize holds the low bytes at sprite offsets 12 and 16. Changes to frame must be reflected in the shared records. A delayed activation writes event, deadline and pending for the main loop. Immediate activations pass the index to the host.
+* For MENU_CAR_SELECT, draw_results uses the first four fields of each 24-byte time row. The host supplies digit frames including the separator at index 10. For MENU_CHOICES and MENU_HIT_TEST, draw_pieces and piece_hit use the first frame and variant from the 48-byte piece records. Each 44-byte position record stores offsets at 32 and 36 used only during hit testing. ControlDraw binds the current destination and sprite flags 15.
+* Mask reads use a 640-byte pitch. Supply in-range cursor coordinates to wheel_hit. Preserve padding through byte 307840 for mask_sample because the x86 bounds are inclusive. These functions assume valid frame indices, dimensions, counts, coordinates and loaded arrays. They do not validate external files.

@@ -1,0 +1,6 @@
+address	module	routine	evidence
+00414e88	display/display	display_present	216 presentation traces and full indexed buffers compared against x86 with a simulated display
+00414fe4	display/display	display_clear	36 clears including 240 to 200 mode and adjacent guard bytes
+00416020	display/display	display_vblank	Vblank begin call arguments and result on success and error
+004316d8	display/display	reduce_240	17 converted frames with exact row selection and pitch padding
+00435a03	display/display	copy_words	3400 row copies exercised through the 240 to 200 mode in 17 successful presentations

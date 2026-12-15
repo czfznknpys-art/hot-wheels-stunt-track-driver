@@ -1,0 +1,4 @@
+address	module	routine	evidence
+00410544	sprites/sprite	asp_draw	ASP_NORMAL matched 3916 framebuffers including clipped draws and alpha ramps
+00410a98	sprites/sprite	asp_draw	ASP_TINT matched 1966 framebuffers including clipped draws and alpha ramps
+00410dac	sprites/sprite	asp_draw	ASP_REPLACE matched 1756 framebuffers on single-byte sprites

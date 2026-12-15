@@ -1,0 +1,19 @@
+car 01 course 1 frame 2102 finish 2103 elapsed 86366
+car 02 course 2 frame 1786 finish 1787 elapsed 67194
+car 03 course 3 frame 1792 finish 1793 elapsed 71759
+car 04 course 4 frame 1662 finish 1663 elapsed 67957
+car 05 course 5 frame 2785 finish 2786 elapsed 102388
+car 06 course 6 frame 1597 finish 1598 elapsed 61263
+car 07 course 7 frame 2560 finish 2561 elapsed 100621
+car 08 course 1 frame 2102 finish 2103 elapsed 89762
+car 09 course 2 frame 1786 finish 1787 elapsed 65812
+car 10 course 3 frame 1792 finish 1793 elapsed 59058
+car 11 course 4 frame 1662 finish 1663 elapsed 66432
+car 12 course 5 frame 2785 finish 2786 elapsed 85574
+HOUS 2895 steps 13 RGB and state captures matched
+TOYS 1969 steps 9 RGB and state captures matched
+ATRI 2158 steps 10 RGB and state captures matched
+ATIC 2333 steps 11 RGB and state captures matched
+SAND 3090 steps 14 RGB and state captures matched
+BASE 2024 steps 10 RGB and state captures matched
+WIRE 3109 steps 14 RGB and state captures matched

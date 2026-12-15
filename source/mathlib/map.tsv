@@ -1,0 +1,19 @@
+address	module	routine	evidence
+00433660	mathlib/mathlib	quarter_offset	16384 offset comparisons including overflow and near-integer products
+004336f8	mathlib/mathlib	half_offset	16384 offset comparisons including overflow and near-integer products
+00433790	mathlib/mathlib	instance_rotated	256 relative pointers across ten instances
+0043379c	mathlib/mathlib	instance_basis	256 full instance comparisons after basis and order changes
+004337fc	mathlib/mathlib	instance_shared	256 full instance comparisons after shared field changes
+00433808	mathlib/mathlib	count_indices	256 lists including null pointers and unused indices
+00433894	mathlib/mathlib	alpha_path	256 ALP paths and return lengths using original formatter
+00433966	mathlib/mathlib	bounded_copy	256 sizes including zero padding and return pointer
+0043398b	mathlib/mathlib	bounded_compare	256 unsigned character comparisons including embedded zeroes
+00433a71	mathlib/mathlib	decimal_value	256 initial bytes before whitespace and signed overflowing decimal
+00433ade	mathlib/mathlib	seed_pointer	256 relative seed offsets with simulated thread storage
+00433b0c	mathlib/mathlib	seed_random	256 random seed assignments
+00433cb7	mathlib/mathlib	ascii_lower	All 256 byte inputs
+00433cc5	mathlib/mathlib	access_denied	256 simulated thread states
+00433cca	mathlib/mathlib	runtime_error	256 simulated thread states
+00433cd8	mathlib/mathlib	bad_address	256 simulated thread states
+00433cdf	mathlib/mathlib	bad_descriptor	256 simulated thread states and failure returns
+00433cef	mathlib/mathlib	system_error	256 simulated thread states

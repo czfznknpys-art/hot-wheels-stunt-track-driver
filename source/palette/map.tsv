@@ -1,0 +1,5 @@
+address	module	routine	evidence
+00415514	palette/palette	palette_from_file	58 ASP tails and simulated open and seek failures. Host supplies file bytes
+00415604	palette/palette	palette_update	DirectDraw request traces including create, attach and SetEntries failures
+00415694	palette/palette	palette_black	5 blackout tests against x86 with mock display
+004156c8	palette/palette	palette_load	58 ASP files with new and retained palettes. Host owns cache and out-of-memory handling

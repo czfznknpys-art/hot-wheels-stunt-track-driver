@@ -1,0 +1,51 @@
+address	listing_name	module	routine	evidence
+0042d2ac	stream_read_items	recovery/sound/support	stream_read_items	288 text, binary and unbuffered read cases vs x86. Host supplies buffer and descriptor services
+0042d4ff	FUN_0042d4ff	recovery/sound/support	digit_hex	All 16 hex digit conversions vs x86
+0042d50b	FUN_0042d50b	recovery/sound/support	temp_name	64 temporary names vs x86 with injected process identifier
+0042d70a	FUN_0042d70a	recovery/sound/support	seek_buffer	408 in-buffer and rejected seek offsets vs x86
+0042d840	FUN_0042d840	recovery/sound/support	stream_get_char	288 character reads including CR and Ctrl-Z handling vs x86
+0042d8de	FUN_0042d8de	recovery/sound/support	stream_fetch	288 fetch and advance operations vs x86
+0042d90d	FUN_0042d90d	recovery/sound/support	stream_refill	288 non-console refills vs x86. Buffer supplied
+0042d9b9	FUN_0042d9b9	recovery/sound/support	stream_write_items	261 x86 comparisons including direct sector writes, text translation, lazy buffers, short writes and errors
+0042db9f	FUN_0042db9f	recovery/sound/support	stream_put_char	1024 output bytes with 4 buffering modes vs x86. Host flush succeeds
+0042dc9a	FUN_0042dc9a	recovery/sound/support	format_char	256 character appends and counts vs x86
+0042dd98	FUN_0042dd98	recovery/sound/support	buffered_position	816 read and write buffer position adjustments vs x86. Host supplies descriptor offset
+0042df1c	FUN_0042df1c	recovery/sound/support	render_mode	16 render state stores vs x86
+0042df24	FUN_0042df24	recovery/sound/support	render_attach	16 external buffer bindings vs x86
+0042df44	FUN_0042df44	recovery/sound/support	render_allocate	16 successful owned allocations vs x86. Tested size and ownership
+0042dfa8	FUN_0042dfa8	recovery/sound/support	render_release	16 owned release transitions vs x86
+00430d58	FUN_00430d58	recovery/sound/support	binary_size	4 file sizes vs x86 scripted runtime
+00430d9c	FUN_00430d9c	recovery/sound/support	binary_load	4 successful file loads vs x86 scripted runtime
+00430e04	FUN_00430e04	recovery/sound/support	binary_save	4 file writes including zero length vs x86 scripted runtime
+00430f4c	FUN_00430f4c	recovery/sound/support	remap_texture	8 texture lengths including table threshold vs x86
+00431080	FUN_00431080	recovery/sound/support	remap_texture_fast	8 texture lengths using existing texture_nearest vs x86
+00431674	FUN_00431674	recovery/sound/support	texture_back	16 texture counter decreases vs x86
+0043168c	FUN_0043168c	recovery/sound/support	texture_reset	16 counter resets vs x86
+00431698	FUN_00431698	recovery/sound/support	texture_allocate	16 paired texture allocation lengths and counter resets vs x86
+00431a94	FUN_00431a94	recovery/sound/support	append_face	64 appends of 128-byte face records and counts vs x86
+004321cc	FUN_004321cc	recovery/sound/support	color_group	512 RGB classifications and 512 fallback lookups vs x86
+004322ac	FUN_004322ac	recovery/sound/support	color_nearest	512 nearest color calls vs x86 with randomized and transparent palettes
+00432480	FUN_00432480	recovery/sound/support	shade_nearest	512 light and dark searches vs x86
+00432bd4	FUN_00432bd4	recovery/sound/support	brighten	512 three-channel brightness adjustments vs x86
+0042d0c3	FUN_0042d0c3	recovery/sound/runtime	open_descriptor	Scripted host access flags and permissions
+0042d187	FUN_0042d187	recovery/sound/runtime	open_shared	Scripted mode parsing and allocation
+0042d1c0	FUN_0042d1c0	recovery/sound/runtime	open_binary_file	Scripted default sharing
+0042d1ca	FUN_0042d1ca	recovery/sound/runtime	reuse_stream	Scripted active and free lists
+0042d244	FUN_0042d244	recovery/sound/runtime	reopen_file	Scripted close and reopen policy
+0042d4ab	FUN_0042d4ab	recovery/sound/runtime	close_registered	Scripted registered and missing streams
+0042d4ea	FUN_0042d4ea	recovery/sound/runtime	discard_stream	Scripted cleanup
+0042d570	FUN_0042d570	recovery/sound/runtime	finish_stream	Scripted descriptor position and release
+0042d61b	FUN_0042d61b	recovery/sound/runtime	heap_take	Scripted arena selection, alignment and failure
+0042d74c	stream_seek	recovery/sound/support	stream_seek	21 read buffer cases vs x86 with descriptor stub
+0042dc62	FUN_0042dc62	recovery/sound/runtime	copy_text	128 examples vs x86
+0042dc81	FUN_0042dc81	recovery/sound/runtime	text_length	128 examples vs x86
+0042dcad	FUN_0042dcad	recovery/sound/runtime	format_string	Host vsprintf substitution with sample output test
+0042dcc2	FUN_0042dcc2	recovery/sound/runtime	pure_virtual	Scripted once-only error callback
+0042dce7	FUN_0042dce7	recovery/sound/runtime	heap_return	Scripted arena selection and cache
+0042dd80	FUN_0042dd80	recovery/sound/runtime	fill_bytes	128 examples vs x86
+00430e40	FUN_00430e40	recovery/sound/runtime	marker_triangle	128 records vs x86 excluding renderer
+0043177c	FUN_0043177c	recovery/sound/runtime	make_face	64 triangle records vs x86
+004318d8	FUN_004318d8	recovery/sound/runtime	make_face	64 quad records vs x86
+00432618	FUN_00432618	recovery/sound/runtime	shade_table	Full 4096-byte shade table vs x86
+004328b0	FUN_004328b0	recovery/sound/runtime	shade_range	8 complete 4096-byte outputs vs x86 covering allocation, reuse, full and masked palettes, empty windows and boundary indices
+00432c04	FUN_00432c04	recovery/sound/runtime	contrast_rgb	201 adjustments vs x86

@@ -1,0 +1,2 @@
+address	module	routine	evidence
+0041fc68	dispatch	dispatch_frame	640 x86 comparisons of menu dispatch, call arguments and state with direct callees replaced

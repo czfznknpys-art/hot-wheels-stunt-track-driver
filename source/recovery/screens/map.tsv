@@ -1,0 +1,49 @@
+address	listing_name	module	routine	evidence
+0041a2f0	FUN_0041a2f0	recovery/screens/screens	abort_run	Listing translation with explicit state and host services, no byte-match claim
+0041a374	FUN_0041a374	recovery/screens/screens	run_keys	512 x86 input traces including pause, wall transitions and toggle consumption, model calls supplied by host
+0041a55c	FUN_0041a55c	recovery/screens/screens	run_clock	Listing translation with explicit state and host services, no byte-match claim
+0041a578	FUN_0041a578	recovery/screens/screens	run_present	Listing translation with explicit state and host services, no byte-match claim
+0041a590	FUN_0041a590	recovery/screens/screens	run_catchup	Listing translation with explicit state and host services, no byte-match claim
+0041ab78	FUN_0041ab78	recovery/screens/screens	run_session	Race session timing and display modes, focal lengths, model and input service order, host calls unverified
+0041adb0	FUN_0041adb0	recovery/screens/screens	enter_loop	Listing translation with explicit state and host services, no byte-match claim
+0041adcc	FUN_0041adcc	recovery/screens/screens	end_session	Listing translation with explicit state and host services, no byte-match claim
+0041addc	FUN_0041addc	recovery/screens/screens	load_effect	Listing translation with explicit state and host services, no byte-match claim
+0041ae68	FUN_0041ae68	recovery/screens/screens	clear_effects	Listing translation with explicit state and host services, no byte-match claim
+0041aea0	FUN_0041aea0	recovery/screens/screens	load_effects	Resolution-specific menu or menu320 selection also observed at startup
+0041b274	FUN_0041b274	recovery/screens/screens	free_effects	Listing translation with explicit state and host services, no byte-match claim
+0041b2fc	initialize_game	recovery/screens/screens	start_screens	16 x86 startup cases including display failure, sound fallback, path order, memory flags and asset handles
+0041b7ac	update_audio_state	recovery/screens/screens	music_service	Listing translation with explicit state and host services, no byte-match claim
+0041bea8	FUN_0041bea8	recovery/screens/screens	screen_palette	Listing translation with explicit state and host services, no byte-match claim
+0041bfb4	FUN_0041bfb4	recovery/screens/screens	garage_setup	Explicit wall basis, sharing, light angles and mode settings with host model services, unverified
+0041d04c	FUN_0041d04c	recovery/screens/screens	begin_changes	Listing translation with explicit state and host services, no byte-match claim
+0041d088	FUN_0041d088	recovery/screens/screens	stop_changes	Listing translation with explicit state and host services, no byte-match claim
+0041d0d0	FUN_0041d0d0	recovery/screens/screens	play_changes	Listing translation with explicit state and host services, no byte-match claim
+0041d140	FUN_0041d140	recovery/screens/screens	reset_origin	Listing translation with explicit state and host services, no byte-match claim
+0041d158	FUN_0041d158	recovery/screens/screens	restart_idle	Listing translation with explicit state and host services, no byte-match claim
+0041d170	FUN_0041d170	recovery/screens/screens	music_suspend	Listing translation with explicit state and host services, no byte-match claim
+0041d1d8	FUN_0041d1d8	recovery/screens/screens	music_resume	Listing translation with explicit state and host services, no byte-match claim
+0041d464	FUN_0041d464	recovery/screens/screens	tune_force	Listing translation with explicit state and host services, no byte-match claim
+0041d590	FUN_0041d590	recovery/screens/screens	tune_times	156 x86 cases including successive 480-byte writes and formatted text with host I/O
+0041d828	FUN_0041d828	recovery/screens/screens	object_line	Listing translation with explicit state and host services, no byte-match claim
+0041d8c4	FUN_0041d8c4	recovery/screens/screens	version_screen	Palette and framebuffer switching, version input loop, caller supplies draw and palette services, unverified
+0041da8c	FUN_0041da8c	recovery/screens/screens	timed_wheel	32 timed wheel x86 service traces with scripted clock and page state
+0041dcfc	FUN_0041dcfc	recovery/screens/screens	show_wheel	32 wheel x86 traces including wheel bytes and open failures
+0041ded0	FUN_0041ded0	recovery/screens/screens	stats_line	Listing translation with explicit state and host services, no byte-match claim
+0041df80	FUN_0041df80	recovery/screens/screens	memory_line	Listing translation with explicit state and host services, no byte-match claim
+0041e070	FUN_0041e070	recovery/screens/screens	cursor_line	Listing translation with explicit state and host services, no byte-match claim
+0041e428	FUN_0041e428	recovery/screens/screens	times_list	Listing translation with explicit state and host services, no byte-match claim
+0041e544	FUN_0041e544	recovery/screens/screens	speed_line	Listing translation with explicit state and host services, no byte-match claim
+0041e930	FUN_0041e930	recovery/screens/screens	size_notice	Listing translation with explicit state and host services, no byte-match claim
+0041e9d8	FUN_0041e9d8	recovery/screens/screens	measure_display	Listing translation with explicit state and host services, no byte-match claim
+0041eb04	FUN_0041eb04	recovery/screens/screens	screen_step	Listing translation with explicit state and host services, no byte-match claim
+0041eb44	FUN_0041eb44	recovery/screens/screens	first_car	Listing translation with explicit state and host services, no byte-match claim
+0041ec2c	FUN_0041ec2c	recovery/screens/screens	unlock_course	140 x86 unlock cases and 28-byte persistence with host I/O
+0041ed68	FUN_0041ed68	recovery/screens/screens	cursor_sprite	Listing translation with explicit state and host services, no byte-match claim
+0041f584	FUN_0041f584	recovery/screens/screens	clear_special	140 x86 special track reset comparisons
+0041f60c	FUN_0041f60c	recovery/screens/screens	load_border	Listing translation with explicit state and host services, no byte-match claim
+0041f66c	FUN_0041f66c	recovery/screens/screens	load_glow	Listing translation with explicit state and host services, no byte-match claim
+0041f6cc	FUN_0041f6cc	recovery/screens/screens	setup_previews	Listing translation with explicit state and host services, no byte-match claim
+0041f6d8	FUN_0041f6d8	recovery/screens/screens	render_previews	Explicit slot reset and text record parsing, host append and draw calls, sampling separately verified
+0041f6fc	FUN_0041f6fc	recovery/screens/screens	allocate_thumbnails	Listing translation with explicit state and host services, no byte-match claim
+0041fae0	FUN_0041fae0	recovery/screens/screens	thumbnail	28800 indexed thumbnail pixels verified against x86
+0041fba4	FUN_0041fba4	recovery/screens/screens	menu_path	caller-owned buffer replaces expired stack pointer

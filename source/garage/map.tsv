@@ -1,0 +1,8 @@
+address	module	routine	evidence
+0041c450	garage	garage_scan	Cached and full GARG scans. All events, rebuilt SCN bytes, offsets and last image compared. See also assets/asset_scn for cached lookup.
+004210f8	garage	garage_load	All four original TRACK files loaded with Watcom I/O replaced
+00421218	garage	garage_save	Compared serialized text on two layouts
+0042189c	garage	garage_add	Tested among 1024 edit operations with and without GARAGE.MAP
+00424e68	garage	garage_undo	Compared record positions and orientations after undo and endpoint rejection
+00424f84	garage	garage_save_clear	Compared serialized text and cleared editor state on two layouts
+004296b8	garage	garage_frame	1252 shuffled GARG.SCN seeks and 8 sequential frames compared including palette and stream position

@@ -1,0 +1,3 @@
+address	module	routine	evidence
+0041ede4	scenes	enter_scene	288 x86 comparisons of loader states and resource calls across eight scene kinds and one unknown
+004240fc	scenes	activate_scene	576 x86 comparisons across action commands with service callbacks, state, save bytes and scene redraw order

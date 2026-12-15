@@ -1,0 +1,37 @@
+address	module	routine	evidence
+004294b8	race	race_results	Elapsed time, target, tricks and crashes
+0042a190	race	race_land	Landing state, scoring thresholds, crash ordering and debug messages vs x86
+0042a3f4	race	race_center	Yaw and reverse wobble
+0042a49c	race	race_damp	Decay pitch drift
+0042a4b8	race	race_set_flag	Flag at 005f7458
+0042a4c4	race	race_reset	Stunt state and previous samples
+0042a538	race	race_add	Points from EAX
+0042a540	race	race_sample	Three-axis rotations and bonuses, 4096 yaw positions and 42 linked sequences vs x86
+0042a7f4	race	race_score	Landing credit for incomplete spins, combo and award priority, all 4096 quadrant masks vs x86
+0042aa3c	race	race_pitch	Pitch rate and input
+0042aad8	race	race_roll	Roll buttons
+0042b6ec	race	race_steer	Direction reversal and steering dispatch
+0042b808	race	race_axis	Analog steering and lateral motion
+0042b970	race	race_keys	Digital steering, skid and speed penalties
+0042bcb0	race	race_adjust_speed	Throttle, drag and signed x86 boost product truncation
+0042bd64	race	race_speed_band	Speed classification
+0042c384	race	race_crash	Crash initialization with injected timer
+00429560	race	race_spawn	Spawn reset with integrated pool clear
+00429fa4	race	race_motion	Ramp launch, gravity and landing with integrated control and engine updates
+0042b4c0	race	race_track_event	Track code dispatch including next-frame jump check
+0042c50c	race	race_impact	Crash rotation and translation
+0042c824	race	race_impact_frame	Crash timer and audio events
+0042cb88	race	race_engine	Engine start, pitch bounds, frequency, channel selection and input edge
+0042afdc	race	race_control	Drive and brake, contact bounds, timing, boost, integrated orientation, contact and trails
+0042ab08	race	race_orient	Airborne rotation, stunt sampling and two-wheel balance
+0042bdc0	race	race_contact	Four-frame turn estimate, wall response, drag and crash markers
+0041c590	race	race_clear_effects	Reset 16 spark and 16 trail lifetimes
+0041c5c0	race	race_spark	Side, fixed-point coordinates, slot and countdown
+0041c650	race	race_trail	Side, coordinates, slot, timers and combo sounds
+00429558	race	race_sound	Sound ID forwarding and zero return
+00429ee0	race	race_start	Track message and spawn, counters and mode-dependent initial height
+0042cb20	race	race_skid_sound	Grounded sound and skid timer
+0042cb54	race	race_steer_sound	Grounded sound and steering timer
+0042ccb4	race	race_swap_axes	Swap pitch and roll keys while preserving other bits
+0042ccd8	race	race_buttons	Pad and keyboard direction precedence and action bits
+0042ce2c	race	race_input	Mouse deltas, dead zone, axis remap and demo exit

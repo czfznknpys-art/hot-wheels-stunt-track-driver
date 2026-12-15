@@ -1,0 +1,19 @@
+address	module	routine	evidence
+0041c1e8	trackio/trackio	game_startup	Successful and failed initialization. Ordered service calls and startup flags
+0041c298	trackio/trackio	toggle_lights	128 mixed toggles. Compared visibility, indices and all ten scene objects
+0041c390	trackio/trackio	toggle_wall	128 mixed toggles. Empty shared vertex slot, model preparation hooked
+0041c724	trackio/trackio	draw_trails	256 trail arrays with original displacement tables. Draw order and sound requests
+0041c850	trackio/trackio	draw_sparks	256 spark arrays. Side, drift, age, animation and sprite calls
+0041c938	trackio/trackio	advance_animation	256 animation states including expiry. Frame and drawing arguments
+0041c9a0	trackio/trackio	take_key_press	1024 key level and latch checks
+0041ca70	trackio/trackio	clear_actions	Mapping and action state reset
+0041cab0	trackio/trackio	update_action	Key callback in 1024 step differential trace
+0041cb38	trackio/trackio	assign_action	1024 individual assignments. Compared mappings, event counters and callback registration
+0041cc08	trackio/trackio	remove_action	Individual removals during input trace
+0041cc78	trackio/trackio	assign_actions	61 batches of eight bindings
+0041cd6c	trackio/trackio	remove_actions	61 batches of four removals
+0041cdf0	trackio/trackio	unbind_actions	Nine passes across 295 device keys
+0041ce64	trackio/trackio	apply_action	1024 explicit updates with hold and release durations
+0041cec0	trackio/trackio	record_action	Recorded transition IDs, levels and delays in mixed input trace
+0041cfbc	trackio/trackio	start_action_log	32 recording sessions with controlled clock
+0041cffc	trackio/trackio	stop_action_log	32 count and callback restoration checks

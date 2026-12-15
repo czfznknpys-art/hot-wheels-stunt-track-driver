@@ -1,0 +1,15 @@
+Linux x86-64, Python 3.12.14, pygame-ce 2.5.8
+Chromium 1120x840 test with Playwright on port 3000
+Track selection, launch, throttle, steering, pause and menu checked.
+83 frames observed before pause. AudioContext running. Sound not auditioned.
+Native packaged SDL test using dummy video/audio with supplied ZIP
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+SDL test passed dummy 29 1601
+Automated live simulation, 40 ms ticks with steering inputs. Columns after the tick count are the final game_view array in desktop/game.c. All seven tracks reached the finish.
+HOUS 2573 [320, 308, 100, 0, 0, 47, 2102, 2103, 88420, 14, 1, 0, 0, 75000, 0]
+TOYS 1902 [320, 330, 220, 0, 0, 23, 1786, 1787, 70887, 5, 4, 0, 1, 65000, 0]
+ATRI 2069 [313, 293, 120, 0, 0, 63, 1792, 1793, 75503, 7, 4, 0, 0, 65000, 0]
+ATIC 1992 [371, 227, 63, 0, -32, 90, 1662, 1663, 69297, 10, 2, 0, 191, 55000, 0]
+SAND 2747 [237, 294, 240, 0, 0, 56, 2785, 2786, 104702, 5, 4, 0, 1, 85000, 0]
+BASE 1804 [300, 289, 280, 0, -64, 60, 1597, 1598, 63874, 8, 5, 0, 1, 52000, 0]
+WIRE 2798 [343, 305, 100, 0, 0, 51, 2560, 2561, 103631, 8, 6, 0, 0, 80000, 0]

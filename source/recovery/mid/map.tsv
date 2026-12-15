@@ -1,0 +1,25 @@
+address	listing_name	module	routine	evidence
+004250e4	FUN_004250e4	recovery/mid/mid	clear_layout	release live track pieces and restore pan, variants and origin
+00425494	FUN_00425494	recovery/mid/mid	release_pieces	release handles and clear placement storage
+004254d4	FUN_004254d4	recovery/mid/mid	menu_to_race	96 x86 race transitions comparing saved wheel bytes, path and service order, flags, 50-trick threshold and result clamps
+004258cc	FUN_004258cc	recovery/mid/mid	redraw_screen	clear input, reset selection twice and present with host palette
+00425930	FUN_00425930	recovery/mid/mid	blank_screen	optional 640x480 clear with black and present callbacks
+00425bd4	FUN_00425bd4	recovery/mid/mid	start_front_end	Startup service sequence, memory thresholds, intro paths and save order with host input and video. Not verified end-to-end.
+004260dc	FUN_004260dc	recovery/mid/mid	config_scores	40 x86 file contents and state comparisons including missing file and negative score repair. Avoids duplicate close.
+00426cc8	FUN_00426cc8	recovery/mid/mid	load_menu_set	Nine retail pages under two prefixes compared to x86, checking image and sprite loads, button frame counts, palettes, audio service order and dimensions with host codecs
+00427418	FUN_00427418	recovery/mid/mid	release_menu_set	ordered menu object, shared and page disposal
+0042769c	FUN_0042769c	recovery/mid/mid	memory_units	both physical byte counts converted in units of 1024000
+004276dc	FUN_004276dc	recovery/mid/mid	scaled_rand	x87 arithmetic with host random integer
+00427700	FUN_00427700	recovery/mid/mid	disc_speed	timed 614400-byte House read, caller supplies file and clock
+004277f0	FUN_004277f0	recovery/mid/mid	wait_for_disc	Icon and palette switching, disc poll, cancellation and cleanup with host media services. Unverified against x86.
+004279dc	FUN_004279dc	recovery/mid/mid	disc_present	strict 1000 ms poll gate and House file test
+00427a80	FUN_00427a80	recovery/mid/mid	copy_indexed_rows	128 indexed row copy cases matched x86
+00427aec	FUN_00427aec	recovery/mid/mid	mirror_rows	128 indexed mirror cases matched x86
+00428ed0	setup_input_effects	recovery/mid/mid	make_feedback	Three joystick effect configurations and object lifetime, host enumeration and creation. Physical device behavior unverified.
+0042921c	start_input_effects	recovery/mid/mid	play_feedback	Effect parameter flags and start branches through host callbacks. Physical device behavior unverified.
+00429498	FUN_00429498	recovery/mid/mid	reset_air	clear air flag and backdate by ten seconds
+00429540	FUN_00429540	recovery/mid/mid	spin_delay	signed timer comparison with host clock
+004296dc	FUN_004296dc	recovery/mid/mid	advance_sequence	five-bit track lookup, end flag and rewind
+0042c584	FUN_0042c584	recovery/mid/mid	recover_crash	host test of 61 crash ticks, missed jump, recovery and demo exit using synthetic frame services
+0042c8dc	FUN_0042c8dc	recovery/mid/mid	run_countdown	host test of countdown, sound order and early throttle with scripted clock and input
+0042cff2	FUN_0042cff2	recovery/mid/mid	parse_stream_mode	108 stream mode and default combinations matched x86

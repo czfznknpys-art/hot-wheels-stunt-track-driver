@@ -1,0 +1,2 @@
+https://github.com/vitasdk/autobuilds/releases/download/sdk-snapshot-20261207.996.1/vitasdk-x86_64-linux-gnu-2026-12-07_12-54-11.tar.bz2 e560c4ef996fd5bb2cee2e388c3434dc03e22133c51c61d59936a3956c93c1ff 102928972 https://api.github.com/repos/vitasdk/autobuilds/releases/assets/845963083
+https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage 076ae939bfd37143e52c8e87270efb3734f70ba90f7821d66aa1bcd3fd16b99e

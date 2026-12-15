@@ -1,0 +1,5 @@
+Sky 50035a85 ac5dfe27
+time 63 medal 1 tricks 50 crashes 2 PASS
+time 66 medal 2 tricks 13 crashes 2 PASS
+time 69 medal 3 tricks 13 crashes 2 PASS
+time 99 medal 0 tricks 13 crashes 6 PASS

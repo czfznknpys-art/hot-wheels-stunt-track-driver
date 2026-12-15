@@ -1,0 +1,4 @@
+address	module	routine	evidence
+0041a644	tracks	track_config	Configuration and names. Host supplies registry path and loads models separately
+0041c9cc	tracks	track_records	Fixed-length payload only. Host supplies file and rejects short records
+00425180	tracks/compile	compile_course	256 x86 course sequences, record tables and audio call counts. Caller supplies storage.

@@ -1,0 +1,219 @@
+stunt 177152 bytes match 5b75892a3bd7806ef909732444ff836a27676a3af8c96f59495a356621dd701d
+864 entry offsets match, 53317 listed instructions within matched section
+storage 302080 bytes match 5a484342148d0cf847a43eb2b8b0ff8c8a9dc6758b291f5062cff8d56528e882
+BSS reservation matches 2123264 bytes
+stunt.s: Assembler messages:
+stunt.s:50102: Warning: stand-alone `data16' prefix
+stunt.s:50107: Warning: stand-alone `data16' prefix
+stunt.s:51650: Warning: stand-alone `data16' prefix
+stunt.s:52081: Warning: stand-alone `data16' prefix
+stunt.s:52540: Warning: stand-alone `data16' prefix
+stunt.s:53829: Warning: stand-alone `data16' prefix
+stunt.s:53933: Warning: stand-alone `data16' prefix
+stunt.s:53968: Warning: stand-alone `data16' prefix
+stunt.s:54013: Warning: stand-alone `data16' prefix
+stunt.s:54655: Warning: stand-alone `data16' prefix
+501248 bytes a938949d705e2e06af80c22bdd76b10b52df811342e5a5b28bc23ba716903850
+All Windows executable bytes match the disc
+Portable library linked from 56 C files
+53301 site checks passed, 16 INT 6 trap boundaries only, 0 skipped
+512 dispatcher paths passed, including 128 INT 6 paths through all 16 reserved selectors
+Generated C versus race module
+race_results 1024 matched
+race_land 1024 matched
+race_center 1024 matched
+race_damp 1024 matched
+race_set_flag 1024 matched
+race_reset 1024 matched
+race_add 1024 matched
+race_sample 1024 matched
+race_score 1024 matched
+race_pitch 1024 matched
+race_roll 1024 matched
+race_steer 1024 matched
+race_axis 1024 matched
+race_keys 1024 matched
+race_adjust_speed 1024 matched
+race_speed_band 1024 matched
+race_crash 1024 matched
+race_spawn 1024 matched
+race_motion 1024 matched
+race_track_event 1024 matched
+race_impact 1024 matched
+race_impact_frame 1024 matched
+race_engine 1024 matched
+race_control 1024 matched
+race_orient 1024 matched
+race_contact 1024 matched
+race_clear_effects 1024 matched
+race_spark 1024 matched
+race_trail 1024 matched
+race_sound 1024 matched
+race_start 1024 matched
+race_skid_sound 1024 matched
+race_steer_sound 1024 matched
+race_swap_axes 1024 matched
+race_buttons 1024 matched
+race_input 1024 matched
+{'score': 5305, 'results': 68, 'land': 1202, 'reset': 47, 'sample': 4583, 'control': 2466, 'adjust_speed': 154, 'speed_band': 154, 'add': 5} 13984 scoring comparisons passed
+{'score': 5305, 'results': 68, 'land': 1202, 'reset': 47, 'sample': 4583, 'control': 2466, 'adjust_speed': 154, 'speed_band': 154, 'add': 5} 13984 scoring comparisons passed
+x86 versus hand-written modules
+race/check.py race_results 1024 matched
+race_land 1024 matched
+race_center 1024 matched
+race_damp 1024 matched
+race_set_flag 1024 matched
+race_reset 1024 matched
+race_add 1024 matched
+race_sample 1024 matched
+race_score 1024 matched
+race_pitch 1024 matched
+race_roll 1024 matched
+race_steer 1024 matched
+race_axis 1024 matched
+race_keys 1024 matched
+race_adjust_speed 1024 matched
+race_speed_band 1024 matched
+race_crash 1024 matched
+race_spawn 1024 matched
+race_motion 1024 matched
+race_track_event 1024 matched
+race_impact 1024 matched
+race_impact_frame 1024 matched
+race_engine 1024 matched
+race_control 1024 matched
+race_orient 1024 matched
+race_contact 1024 matched
+race_clear_effects 1024 matched
+race_spark 1024 matched
+race_trail 1024 matched
+race_sound 1024 matched
+race_start 1024 matched
+race_skid_sound 1024 matched
+race_steer_sound 1024 matched
+race_swap_axes 1024 matched
+race_buttons 1024 matched
+race_input 1024 matched
+
+tracks/check_compile.py 00425180: 256 course sequences, record tables and audio call counts matched x86
+16 editor load/compile/save checks passed
+
+tracks/check.py 40 track configuration and path comparisons passed
+
+stream/check_live.py Live adapter passed music, track, car, menu, stop, engine loop and pitch, failed loads, close
+14 precise background loops, continuous engine and 32 voices passed. 7292 direct full-scale samples, 0 with headroom
+43 banks, 544 sample registrations and 1532 variant selections vs x86
+
+devices/check.py Matched 1024 scripted device polls and 32 recording/playback sessions.
+Matched 8 acquisition/release paths, 34 cursor cases, position and GUID helpers.
+Matched 256 joystick calibration traces.
+
+dispatch/check.py 640 dispatcher comparisons passed
+
+controls/check.py 512 menu control scenarios passed across 12 functions
+
+platform/check.py Matched 224 window messages and 160 pump, timer and shutdown cases.
+Matched 49 DirectInput traces and checked one deliberate duplicate-release correction.
+Matched both window creation modes.
+
+display/check.py 216 x86 presentations, 36 clears, 2 vblank calls, 36 RGB conversions passed
+
+scenes/check.py 576 scene transition and 288 loader comparisons passed
+
+driver/check.py driver 96 matched, 21737 events, 665 motion calls
+camera 512 gameplay projections matched
+
+tuning/check.py Matched 12 tuning fields and model path for car00 through car12 and two fallback IDs.
+
+championship/check.py 3128 comparisons of wheel routines and campaign branches plus 7 victory conditions passed
+
+mathlib/check.py 8192 angle and distance comparisons plus 256 trials per object, string and thread helper passed
+256 ALP paths matched
+
+winmedia/check.py Registry and dialog comparisons passed
+21 PCX writes and missing file checks passed
+40 reads and 8 stream size checks passed
+Device initialization and buffer selection passed
+Split lock, close and shutdown comparisons passed
+
+carmath/check.py carmath: 96 sound bank and buffer scenarios passed
+
+runtime/check.py 512 samples per conversion, formatting, key event and storage helper.
+256 samples per logarithm, floor and power scaling function.
+12 console traces, 3 stack limits, 8 allocations and 8 FP control cases.
+
+menusfx/check.py 1512 comparisons across 18 menu routines passed
+
+trackio/check.py 1024 key transitions, remaps, batches and recording checks passed
+256 effects passes matched, including ordered sprite and sound calls
+128 light and wall toggles matched all ten instance records
+Startup success and failure paths matched with external services replaced
+
+assets/verify.py {'faces': 9856, 'MMD': 32, 'textures': 36, 'nearest': 624, 'BMP': 39, 'slots': 1594, 'palette reads': 152, 'ASP': 58, 'empty': 625, 'cached offsets': 1252, 'SCN': 1, 'pixels': 4792320, 'PCX': 16, 'MAP': 2, 'ALF': 1}
+
+sprites/verify.py 58 archives, 969 frames, 94 with alpha, 625 empty slots
+Original frames by mode [3876, 1938, 1750]
+Passed 7638 full framebuffer comparisons [3916, 1966, 1756]
+Passed truncation and invalid input checks
+
+palette/verify.py Passed GARAGE.ALF, 58 ASP palettes and 11 lifecycle and failure checks
+
+audio/check.py 12 chained memory stream reads verified
+1024 channel allocation and DirectSound dispatch cases verified
+43 banks, 544 effects, 23 streams, 45651636 samples vs both x86 decoders
+
+models/check.py 13 cars rendered in both desktop resolutions
+32 models 9856 faces 19675 queued polygons 19675 raster calls, 96 scene buffers and 576 synthetic buffers
+
+persistence/check.py 192 reads, 48 write/read round trips and 32 default score writes matched x86
+
+stream/check.py 10 lengths, 20 restarts, 50 worker calls and 40 controls vs x86
+683718 WIN.SIG stereo frames vs 21 x86 decoder blocks
+Loop, pitch, pan, volume, overlap, clipping and stop passed
+544 effects, 8687151 stereo frames vs disc PCM
+23 SLAG headers, full packed payloads and initial ring states vs x86
+
+garage/check.py 1024 edit operations, four saves loaded and both serialization paths matched
+Cached scan and 1252 random seeks plus 8 sequential reads matched
+Full rebuild and serialized 2048 offsets matched
+
+Replay versus x86
+replay/check.py GARG 1252 -1 4 42477 18 4eeaf18027c582c54a443dcdb280c0267e92163c494173922d65d01deb7c63e8 -
+HOUS 2318 2103 12 80139 6 8872e6a9129181c4046e48c4c95a7b966828664d2ec9ef3ba115e7ba4064fc69 30869eb1d07f535f132b7795345be76dfd14533e9d9bb644154437cf5bf4e3c5
+TOYS 1870 1787 9 65810 11 26795ab1ce21af26991164a50edc825d372ad60a75a92bbf45ae5275e7cc2670 0c627527eeafc85cdc72a76d96b888a26ba06c7652fafb2168eea077dd5e5fe2
+ATRI 1845 1793 6 68453 10 f281db1e9d2d6ceae185e63f82fb33165f84e339c0f522c0450df365973f0b29 18009cde34ecbd2098879ec27211838b77ac74d3afd82f2fca3f2eff17b2cea2
+ATIC 1739 1663 11 64870 11 93238e572256e870cffa6cacdd64deb6905c25c5a320a2a682c196e835b60595 382305a74a10a198a9e3da9c9dbba6a9adc4cdb3d443ca283179921e0569dc95
+SAND 2910 2786 5 97589 2 70b419129b292351c216741b8a61493db7ccb41c60f689c13f9e8fefc40489c4 e710fa379f5f6bf475fa3bde7ff5e82eebcc94afb402d49b77a3e731bcd75b12
+BASE 1675 1598 7 64702 11 f6007f9e6583cadeeaec411ca9b9e4c10e547facfedcbe4b0a088c659e7aaaa7 961f9f28a8c800e4707dfe797e0e41d69df7cc09c21af319312dd81016386bca
+WIRE 2586 2561 10 95477 2 ae8bde256d9b46ec61ca2fd030ac4ad5b6ae07cd74521eb7444882e03e58137b c18d2e03d85bf49d78c9a6be19fa4ae7949e4eb8e4f17b3f92cf79e543115b18
+seven scripted menu/race/result/save cycles passed 39ac34d2a2abfd200b489d5c8a0f59ca1ff8522cf3d24149e0a46ef03da64855
+
+Replay versus generated C
+replay/check.py GARG 1252 -1 4 42477 18 4eeaf18027c582c54a443dcdb280c0267e92163c494173922d65d01deb7c63e8 -
+HOUS 2318 2103 12 80139 6 8872e6a9129181c4046e48c4c95a7b966828664d2ec9ef3ba115e7ba4064fc69 30869eb1d07f535f132b7795345be76dfd14533e9d9bb644154437cf5bf4e3c5
+TOYS 1870 1787 9 65810 11 26795ab1ce21af26991164a50edc825d372ad60a75a92bbf45ae5275e7cc2670 0c627527eeafc85cdc72a76d96b888a26ba06c7652fafb2168eea077dd5e5fe2
+ATRI 1845 1793 6 68453 10 f281db1e9d2d6ceae185e63f82fb33165f84e339c0f522c0450df365973f0b29 18009cde34ecbd2098879ec27211838b77ac74d3afd82f2fca3f2eff17b2cea2
+ATIC 1739 1663 11 64870 11 93238e572256e870cffa6cacdd64deb6905c25c5a320a2a682c196e835b60595 382305a74a10a198a9e3da9c9dbba6a9adc4cdb3d443ca283179921e0569dc95
+SAND 2910 2786 5 97589 2 70b419129b292351c216741b8a61493db7ccb41c60f689c13f9e8fefc40489c4 e710fa379f5f6bf475fa3bde7ff5e82eebcc94afb402d49b77a3e731bcd75b12
+BASE 1675 1598 7 64702 11 f6007f9e6583cadeeaec411ca9b9e4c10e547facfedcbe4b0a088c659e7aaaa7 961f9f28a8c800e4707dfe797e0e41d69df7cc09c21af319312dd81016386bca
+WIRE 2586 2561 10 95477 2 ae8bde256d9b46ec61ca2fd030ac4ad5b6ae07cd74521eb7444882e03e58137b c18d2e03d85bf49d78c9a6be19fa4ae7949e4eb8e4f17b3f92cf79e543115b18
+seven scripted menu/race/result/save cycles passed 39ac34d2a2abfd200b489d5c8a0f59ca1ff8522cf3d24149e0a46ef03da64855
+
+3072 video comparisons passed
+3000 clock checks passed
+256 game loop comparisons passed
+4096 input comparisons passed
+128 initializations and 4096 ranking and serialization checks passed
+36 sound selection comparisons passed
+512 menu draw-list comparisons passed
+GARG 1252 sequential, 1252 reverse
+BASE 1675 sequential, 1675 reverse
+ATIC 1739 sequential, 1739 reverse
+ATRI 1845 sequential, 1845 reverse
+INTRO 1050 sequential, 0 reverse
+WIN 1016 sequential, 0 reverse
+HOUS 2318 sequential, 2318 reverse
+TOYS 1870 sequential, 1870 reverse
+SAND 2910 sequential, 2910 reverse
+WIRE 2586 sequential, 2586 reverse
+All component comparisons passed

@@ -1,0 +1,83 @@
+crt
+PASS arena growth, format, scanner, startup and service fixtures
+PASS stream, shutdown, descriptor, allocation and formatting fixtures
+256 trials each of 15 runtime and matrix routines passed
+Three ordered arena links and 3000 allocation/release comparisons passed
+256 x87 initialization, tag, status, precision and saved slot checks passed
+512 x86 runtime startup comparisons passed including EXE and DLL thread failures
+2048 x86 file-open comparisons passed including five dispositions, retry, console and exhaustion
+1056 x86 formatted output comparisons passed across 33 game literals
+512 x86 scanner comparisons passed across both game input formats
+128 x86 wide and counted string comparisons passed
+early
+256 each: timer, clip assignment, clipped expansion, pixel write PASS
+Palette-keyed overlays PASS
+64 polygon bounds, 64 camera clamps PASS
+21 TID banks, 261 sample entries PASS
+10 JAM frame slabs PASS
+66 complete frame dispatcher comparisons PASS
+63 DirectDraw negotiation and cleanup comparisons PASS
+imports
+73 PE import jumps independently linked and byte-compared, 438 bytes
+late
+24 entries, 6144 retail calls agree
+Scanner, startup, signal, heap, gates, files, thread, log and division checks passed
+mid
+Crash recovery, demo exit, countdown, early throttle and stream modes passed
+256 direct and mirrored row cases matched x86
+108 file mode cases matched x86
+Menu loading matched x86 for all nine retail pages with two directory prefixes
+40 configuration read, creation and repair states and files matched x86
+96 race transitions matched x86 including wheel saves, banks, menu reload and result clamps
+render
+Four populated texture tiles, bounds, scene preservation and teardown passed
+18 panel meshes against x86, active vertices, coordinates and textured UVs passed
+results
+34 functions, 381 x86 comparisons passed
+screens
+Replay, catch-up, resource paths, times and unlock checks passed
+Garage thumbnail matched x86 across 28,800 pixels
+512 menu and race input traces matched, including pause edges and wall transitions
+140 course unlock writes and special track resets matched x86
+156 times editor cases matched x86, including text and successive 480-byte writes
+16 startup traces matched x86 including asset paths, display failure and audio fallback
+64 wheel and timed wheel traces matched x86 including unlock persistence
+sound
+hexadecimal and temporary names passed
+format cursor passed
+Palette and texture comparisons passed
+Buffer, page and face operations passed
+Seek and tell passed
+Reads passed
+Writes passed 197 additional cases
+Binary helpers passed
+Face constructors passed
+RGB contrast passed
+Shade tables passed 8 range cases
+Text and memory primitives passed
+Open, reopen and close policy tests plus x86 seeks passed
+Heap policy, virtual error guard and formatted text tests passed
+sysio
+Console fixtures and both post-INT3 return paths passed
+tail
+Host callback, range and field limits PASS
+22 thresholds PASS
+267 parses and scanned doubles PASS
+256 hooks and scaled digit corrections PASS
+678 printf fields PASS
+Portable library linked from 57 C files
+3108 binary80 dispatcher paths passed at full precision
+128 x86 pose comparisons passed
+12 original cars projected at two depths
+1 215 1 212 3142
+2 83 0 0 610
+3 52 0 0 443
+4 74 1 45 2181
+5 124 0 0 408
+6 77 1 29 1541
+7 25 0 0 408
+x86 match 50 tricks, 210 frames, 371 peak particles
+x86 match 500 tricks, 130 frames, 1300 peak particles
+x86 match 50 tricks, 1139 frames, 496 peak particles
+Full drain, skip, threshold, duplicate draw and restart passed
+STP1, four GAR1 editor slots, generation wrap and four damaged slot recoveries passed

@@ -1,0 +1,33 @@
+Stage 1 car 1 launched
+Decoded 215 due 5606 ms
+Outro frames 215 medal 2 crashes 1 tricks 0
+ticks 3945 time 66707 limit 75000 award 12 audio frames 4643
+Full-scale samples 0
+Stage 2 car 12 launched
+Decoded 83 due 2980 ms
+Outro frames 83 medal 2 crashes 2 tricks 0
+ticks 3324 time 57361 limit 65000 award 8 audio frames 3864
+Full-scale samples 0
+Stage 3 car 12 launched
+Decoded 52 due 1863 ms
+Outro frames 52 medal 1 crashes 0 tricks 0
+ticks 3027 time 50407 limit 65000 award 6 audio frames 3500
+Full-scale samples 0
+Stage 4 car 12 launched
+Decoded 74 due 2200 ms
+Outro frames 74 medal 1 crashes 0 tricks 0
+ticks 2773 time 46178 limit 55000 award 4 audio frames 3266
+Full-scale samples 0
+Stage 5 car 12 launched
+Decoded 124 due 4456 ms
+Outro frames 124 medal 1 crashes 0 tricks 0
+ticks 4528 time 75432 limit 85000 award 10 audio frames 5157
+Full-scale samples 0
+Stage 6 car 12 launched
+Decoded 77 due 2468 ms
+Outro frames 77 medal 1 crashes 0 tricks 0
+ticks 2741 time 45635 limit 52000 award 0 audio frames 3251
+Full-scale samples 0
+Victory audio frames 1530
+Profile reloaded
+Wire, pause, restart, credits, four slots and custom finish 5646 ms PASS

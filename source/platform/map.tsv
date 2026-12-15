@@ -1,0 +1,17 @@
+address	module	routine	evidence
+00414270	platform	game_instance	State getter checked in 32 host configurations
+00414278	platform	game_window	State getter checked in 32 host configurations
+00414358	platform	destroy_window	32 window and timer shutdown traces
+00415004	platform	window_proc	224 window messages with original timer and activation handlers
+004150f0	platform	create_main_window	Two window creation modes and 32 timer traces. Host handles fatal errors
+00415434	platform	pump_messages	32 scripted queues via platform_pump
+00415480	platform	wait_and_pump_messages	32 scripted queues including exit at entry
+00415fd8	platform	pump_status	32 scripted queues and status returns
+0041a31c	platform	timer_sample	32 WM_TIMER cases
+0041a334	platform	request_quit	Active close system command during dispatch
+0041a340	platform	activate	32 activation cases with acquisition stub
+0041a368	platform	deactivate	32 deactivation cases
+0041ca98	platform	clear_scratch	Compared 5120-byte reset on reactivation
+00427b70	platform	remember_pad	580-byte instance and enumeration stop checked
+00427df4	platform	query_device	Inlined equivalent exercised by initialization
+00427e1c	platform	init_dinput	49 matching host traces and one deliberate duplicate-release correction

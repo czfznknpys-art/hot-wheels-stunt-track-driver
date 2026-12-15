@@ -1,0 +1,12 @@
+address	module	routine	evidence
+00411744	stream	stream_release	10 x86 stop and release state comparisons. Memory mode
+004117a4	stream	stream_stop	10 explicit x86 stops plus natural ends
+00411958	stream	stream_probe	23 x86 SLAG compressed lengths and sample rates
+00412188	stream	stream_loop	10 guarded looping starts vs x86
+004125c0	stream	stream_once	10 guarded nonlooping starts vs x86
+0041261c	stream	stream_service	50 worker calls vs x86. Cursor, state, PCM ring and playback with simulated DirectSound
+00412b5c	stream	stream_load	23 complete packed payloads vs x86 memory loader. Caller owns source bytes
+00413f90	stream	stream_restart	20 restarts with short and long tracks vs x86
+004162e0	stream/live	live_event	32-slot stop loop. Tested during offline playback
+00416398	stream/live	live_bank	544 group and variant registrations vs x86 with formatted decimal conversion substituted
+00417528	stream/live	live_event	1532 selected sample indices vs x86 with isolated random state

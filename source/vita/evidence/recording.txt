@@ -1,0 +1,5 @@
+Vita3K SDL disk output, interleaved signed 16-bit, sink rate 44100 Hz.
+The Vita app submits 48000 Hz. The SDL recording has identical channels.
+Installed VPK session length 469.182 s. No full-scale samples in that session.
+Menu repeat correlation at 5238968 frames over seconds 61 through 80 was 0.999807.
+The separate extended test includes the complete intro and reports 194 full-scale samples there.

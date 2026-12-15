@@ -1,0 +1,18 @@
+address	module	routine	evidence
+004121e4	audio	audio_decode	45,651,636 PCM samples and chunk states vs x86
+004122ec	audio	audio_read	12 chained x86 memory reads. Cursor, state and output only
+00412d8c	setup	audio_open_buffer	23 in-memory streams vs x86, initial 128 KiB upload, state, split locks and synthetic short track
+004169f8	audio	audio_decode	45,651,636 PCM samples and chunk states vs second x86 decoder
+00416bc0	setup	audio_bank_buffers	544 effects in 43 banks vs x86 simulated DirectSound, format, release, create, lock, PCM, unlock and synthetic packed entry
+0041757c	audio	audio_playing	1024 status queries vs x86 with simulated DirectSound
+004175cc	audio	audio_release	1024 channel releases vs x86
+00417618	audio	audio_available	1024 free channel scans vs x86
+004176f4	audio	audio_duplicate	1024 duplicate attempts vs x86 with sample IDs for handles
+00417740	audio	audio_prepare	1024 allocations and duplicate calls vs x86
+004178a0	audio	audio_start	1024 play requests and last channel writes vs x86
+0041790c	audio	audio_play_sample	1024 raw sample starts vs x86
+00417ad8	audio	audio_volume	1024 volume dispatches vs x86
+00417b08	audio	audio_pan	1024 pan dispatches vs x86
+00417b38	audio	audio_frequency	1024 frequency dispatches vs x86
+00417b68	audio	audio_play	1024 effect starts vs x86. Calls, channel, slots and valid timers. Diagnostic globals excluded
+00417e24	audio	audio_stop	1024 stop dispatches vs x86

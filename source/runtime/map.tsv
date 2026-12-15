@@ -1,0 +1,28 @@
+address	module	routine	evidence
+00438012	runtime	narrow_double	512 binary64 inputs compared as float bits
+00438148	runtime	trim_decimal	512 formatting cases with trailing zeros and exponent suffix
+004381dd	runtime	reserve_thread_data	512 offset and size comparisons
+004381f2	runtime	stack_available	Three simulated stack limits with thread lookup stubbed
+00438221	runtime	reset_heap_block_size	512 reset comparisons
+00438244	runtime	control_fp	Eight masked x87 control word updates
+00438297	runtime	console_key	512 console event filters
+004382c3	runtime	open_console	Four handle combinations with simulated Win32 calls
+0043832c	runtime	console_input	Four handle combinations and trace
+00438337	runtime	console_output	Four handle combinations and trace
+0043844d	runtime	allocate_zeroed	Eight successful and failed allocations with simulated heap
+00438470	runtime	write_exponent	512 exponent and width combinations
+00438513	runtime	write_decimal	512 decimal point and precision combinations
+00438576	runtime	right_align	512 alignment cases
+00438a6b	runtime	special_number	512 finite and nonfinite formatting cases
+00438afe	runtime	runtime_ln	Natural log selector via 00438b49 on 256 positive inputs
+00438b00	runtime	runtime_log	Three bases via stack wrappers on 256 positive inputs within two ULP
+00438b41	runtime	runtime_log2	Binary log selector via 00438b61 on 256 positive inputs
+00438b45	runtime	runtime_log10	Decimal log selector via 00438b55 on 256 positive inputs
+00438b49	runtime	runtime_ln	256 positive arguments within two ULP
+00438b55	runtime	runtime_log10	256 positive arguments within two ULP
+00438b61	runtime	runtime_log2	256 positive arguments within two ULP
+00438b6d	runtime	runtime_floor	256 positive and negative arguments within two ULP
+00438bea	runtime	scale_decimal	256 power-of-ten scaling cases within one ULP
+00438ee4	runtime	split_double	512 bitwise integer and fraction pairs
+00438f74	runtime	parse_digits	512 unsigned decimal strings
+00438fbf	runtime	normalize_significand	512 significands with initial exponent 1075

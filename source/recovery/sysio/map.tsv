@@ -1,0 +1,6 @@
+address	listing_name	module	routine	evidence
+00437c81	FUN_00437c81	recovery/sysio/services	read_key	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437d8c	FUN_00437d8c	recovery/sysio/services	read_console	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437e02	FUN_00437e02	recovery/sysio/services	write_console	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437faa	thunk_FUN_00437fb2	recovery/sysio/services	resume_report	Post-INT3 return, stack adjustment and result verified
+00437fb2	FUN_00437fb2	recovery/sysio/services	resume_report	Post-INT3 return, stack adjustment and result verified

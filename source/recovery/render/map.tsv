@@ -1,0 +1,5 @@
+address	listing_name	module	routine	evidence
+0042ddf0	FUN_0042ddf0	recovery/render/render	renderer_init	Host state initialization and focal length fixture
+0042dea8	FUN_0042dea8	recovery/render/render	renderer_shutdown	Host ownership, teardown and shared atlas fixture
+004310ec	FUN_004310ec	recovery/render/render	render_tile	Four populated atlas tiles and scene preservation, host renderer and bounds checks. Pixel equivalence unverified
+00431ac8	FUN_00431ac8	recovery/render/render	build_panels	18 x86 comparisons on active face geometry and textured UVs. Host supplies texture data

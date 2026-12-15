@@ -1,0 +1,13 @@
+address	module	routine	evidence
+004206f8	controls	reset_results	Result state and frame resets
+00420e7c	controls	finish_controls	Delay, drag and action callbacks with native hit-testing path
+00420fa4	controls	mask_sample	Offset tests with inclusive endpoint padding
+00421020	controls	wheel_hit	Native x87 coordinate truncation and mask lookup
+004212e8	controls	draw_results	Time digits and frame changes
+00421488	controls	clear_clicks	Transient and button state
+00421740	controls	draw_pieces	Editor palette draw sequence
+00421ae4	controls	scroll_editor	Editor viewport offsets
+00421c9c	controls	set_variants	Piece variant writes
+00421cc8	controls	piece_hit	Editor palette selection index
+00425964	controls	hover_control	Hit index and control frame changes
+00425b54	controls	reset_controls	Initial frames and sticky controls

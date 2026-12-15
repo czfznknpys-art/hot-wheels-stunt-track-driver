@@ -1,0 +1,23 @@
+address	module	routine	evidence
+00416140	carmath/bank	bank_allocate_voices	48 variable-size and repeated allocation pairs. Native trailing null guard
+00416184	carmath/bank	bank_release_samples	96 slot sweeps with ordered Release calls
+004161cc	carmath/bank	bank_allocate_samples	48 variable-size and repeated allocation pairs. Native trailing null guard
+00416218	carmath/bank	bank_enable	96 enable writes
+00416220	carmath/bank	bank_init	96 empty and initialized states, counts and zeroed slots
+004162a4	carmath/bank	bank_stop	480 calls including sparse slots, inclusive bound and error results
+004162d8	carmath/bank	bank_master	96 master writes
+00416324	carmath/bank	bank_header_count	96 count fields from synthetic TID files
+00416358	carmath/bank	bank_offsets	96 offset tables and final file positions
+00416430	carmath/bank	bank_register	96 synthetic banks, groups, variants and base indices with decimal services
+004165bc	carmath/bank	bank_base	96 valid file base counts
+00416624	carmath/bank	bank_open	96 successful binary opens with host files
+00416634	carmath/bank	bank_read_word	192 word and short reads
+00416664	carmath/bank	bank_count	96 seek and count reads
+004166b0	carmath/bank	bank_close	96 close operations and return values
+004166bc	carmath/bank	bank_seek_clip	96 indexed clip searches with position and value
+00416754	carmath/bank	bank_release_sample	480 sparse, invalid, inclusive and occupied slot operations
+00416790	carmath/bank	bank_read_block	96 variable block and partial reads
+004167ac	carmath/bank	bank_read_wave	96 WAVE headers with truncated and incorrect tags
+004168f0	carmath/bank	create_sound_buffer	96 simulated DirectSound creates, flag, size, status and output
+00416930	carmath/bank	bank_stream_buffer	96 stream fills with mock locks, partial reads and unlock failures
+00416b00	carmath/bank	bank_copy_buffer	96 copies with mock split and unsplit locks including failed calls

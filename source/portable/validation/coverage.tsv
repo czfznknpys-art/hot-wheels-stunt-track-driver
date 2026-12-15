@@ -1,0 +1,792 @@
+address	module	C function	mapping	original evidence
+00410010	recovery/abi/hooks.c	text_start_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+00410011	jam.c	decode	C model	Reference runs verified on 1523 frames
+0041009f	jam.c	decode	C model	History runs verified on 16738 frames
+00410129	video.c	clip_copy	C model	512 clipping tests with a 128 byte pitch
+0041028e	recovery/early/early.c	early_expand	C model	Clipping and cumulative OR in complete four-pixel groups
+004103dc	video.c	clip_copy	C model	512 tests using the second viewport
+00410544	sprites/sprite.c	asp_draw	C model	ASP_NORMAL matched 3916 framebuffers including clipped draws and alpha ramps
+00410a98	sprites/sprite.c	asp_draw	C model	ASP_TINT matched 1966 framebuffers including clipped draws and alpha ramps
+00410dac	sprites/sprite.c	asp_draw	C model	ASP_REPLACE matched 1756 framebuffers on single-byte sprites
+00410f8c	video.c	copy_rows	C model	512 contiguous source cases
+00410fc4	video.c	copy_rows	C model	512 strided source cases
+00411000	assets/assets.c	asset_pcx	C model	16 PCX and 2 MAP images. 4792320 pixels and dimensions compared
+004111d8	winmedia/winmedia.c	save_pcx	C model	21 PCX files vs x86 with zeroed stack padding plus failed open
+00411550	winmedia/winmedia.c	read_registry_setting	C model	9 machine key and InstallPath results vs x86 with scripted registry
+00411608	winmedia/winmedia.c	read_cd_directory	C model	9 machine key and CDDATADIR results vs x86 with scripted registry
+004116c0	winmedia/winmedia.c	media_message	C model	3 formatted title and message pairs vs x86 with runtime formatter substituted
+00411710	winmedia/winmedia.c	media_close	C model	Open and absent file cases vs x86
+00411744	stream/stream.c	stream_release	C model	10 x86 stop and release state comparisons. Memory mode
+004117a4	stream/stream.c	stream_stop	C model	10 explicit x86 stops plus natural ends
+004117e8	winmedia/winmedia.c	media_shutdown	C model	4 active and file combinations with buffer release and cleared allocation pointers
+004118a8	winmedia/winmedia.c	init_dsound	C model	6 initialization paths vs x86 including existing device and both failures
+0041190c	winmedia/winmedia.c	media_word	C model	8 stream lengths vs x86 including short reads
+0041193c	winmedia/winmedia.c	media_read	C model	32 size and length combinations vs x86
+00411958	stream/stream.c	stream_probe	C model	23 x86 SLAG compressed lengths and sample rates
+00411ad0	winmedia/winmedia.c	media_file_buffer	C model	48 file and device scenarios vs x86 buffer requests and stream flags
+00411d34	winmedia/winmedia.c	media_default_buffer	C model	48 default descriptor cases vs x86 with varied prior state and host failures
+00411e24	winmedia/winmedia.c	media_prepare	C model	50 enabled and disabled scenarios vs x86 including null filename
+00412188	stream/stream.c	stream_loop	C model	10 guarded looping starts vs x86
+004121e4	audio/audio.c	audio_decode	C model	45,651,636 PCM samples and chunk states vs x86
+004122ec	audio/audio.c	audio_read	C model	12 chained x86 memory reads. Cursor, state and output only
+00412524	winmedia/winmedia.c	lock_unlock_audio_buffer	C model	18 lock cases vs x86 with split span copies and lock failure
+004125c0	stream/stream.c	stream_once	C model	10 guarded nonlooping starts vs x86
+0041261c	stream/stream.c	stream_service	C model	50 worker calls vs x86. Cursor, state, PCM ring and playback with simulated DirectSound
+00412b5c	stream/stream.c	stream_load	C model	23 complete packed payloads vs x86 memory loader. Caller owns source bytes
+00412d48	winmedia/winmedia.c	media_size	C model	8 file lengths and failed open vs x86
+00412d8c	audio/setup.c	audio_open_buffer	C model	23 in-memory streams vs x86, initial 128 KiB upload, state, split locks and synthetic short track
+00413298	recovery/early/early.c	early_open	C model	Sequential JAM header and two-frame slab, bounds checked
+0041338c	jam.c	jam_open	C model	Header and two buffers only. Host owns file and allocation
+00413468	jam.c	jam_read	C model	Rewind behavior on WIN.JAM only
+00413480	jam.c	jam_read	C model	2066 alternating frame reads
+0041361c	jam.c	jam_read	C model	16195 indexed frame reads
+00413860	recovery/early/early.c	early_close	C model	File and payload only, frame slab belongs to caller
+00413874	jam.c	jam_read	C model	16195 frame offset seeks. Metadata-first seek paths untested
+00413ac0	recovery/early/early.c	early_service	C model	Active channel test and service result offset
+00413aec	video.c	movie_due	C model	Frame counter arithmetic only
+00413b60	video.c	movie_due	C model	Clock logic only
+00413d24	recovery/early/early.c	early_exists	C model	Text file existence check
+00413d44	video.c	movie_due	C model	20 Hz clock only
+00413f88	jam.c	jam_set_reservation	C model	Caller setup modeled with the mask routine
+00413f90	stream/stream.c	stream_restart	C model	20 restarts with short and long tracks vs x86
+00414270	platform/platform.c	game_instance	C model	State getter checked in 32 host configurations
+00414278	platform/platform.c	game_window	C model	State getter checked in 32 host configurations
+00414280	recovery/early/early.c	early_release	C model	DirectDraw release order, callback for COM
+004142ec	recovery/early/early.c	early_release	C model	Duplicate DirectDraw release path
+00414358	platform/platform.c	destroy_window	C model	32 window and timer shutdown traces
+0041438c	recovery/early/early.c	early_shutdown	C model	Cursor, object and window cleanup via callbacks
+00414434	recovery/early/early.c	early_error	C model	Log, message box and shutdown via callbacks
+0041450c	recovery/early/early.c	early_mode	C model	63 DirectDraw x86 comparisons including all 240-line retries, descriptor, cooperative, failure and cleanup paths via mock COM and OS calls
+00414e84	recovery/abi/hooks.c	transition_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+00414e88	display/display.c	display_present	C model	216 presentation traces and full indexed buffers compared against x86 with a simulated display
+00414fe4	display/display.c	display_clear	C model	36 clears including 240 to 200 mode and adjacent guard bytes
+00415004	platform/platform.c	window_proc	C model	224 window messages with original timer and activation handlers
+004150c4	recovery/early/early.c	early_duplicate	C model	SLE mutex last error test
+004150f0	platform/platform.c	create_main_window	C model	Two window creation modes and 32 timer traces. Host handles fatal errors
+004152e8	recovery/early/early.c	early_acquire	C model	Driver choice and cooperative flags, COM work external
+00415434	platform/platform.c	pump_messages	C model	32 scripted queues via platform_pump
+00415480	platform/platform.c	wait_and_pump_messages	C model	32 scripted queues including exit at entry
+004154c4	assets/assets.c	asset_alf	C model	GARAGE.ALF full 1048576 bytes compared
+00415514	palette/palette.c	palette_from_file	C model	58 ASP tails and simulated open and seek failures. Host supplies file bytes
+00415598	assets/assets.c	asset_palette	C model	152 full or partial palette reads
+00415604	palette/palette.c	palette_update	C model	DirectDraw request traces including create, attach and SetEntries failures
+00415694	palette/palette.c	palette_black	C model	5 blackout tests against x86 with mock display
+004156c8	palette/palette.c	palette_load	C model	58 ASP files with new and retained palettes. Host owns cache and out-of-memory handling
+004157e8	assets/assets.c	asp_open	C model	58 archives. 1594 relocated slots and payloads compared with asp_frame
+00415914	recovery/early/early.c	early_load	C model	Sprite manifest and default font lookup, sheet loader external
+00415ae4	recovery/early/early.c	early_find	C model	Sixteen-byte name match with zero fallback
+00415b30	recovery/early/early.c	early_pixel	C model	Origin-relative indexed pixel write
+00415b78	recovery/early/early.c	early_invalid	C model	Sprite and frame bounds
+00415bc4	recovery/early/early.c	early_draw	C model	SCREEN mode, sprite fallback and destination
+00415c58	recovery/early/early.c	early_draw	C model	TARGET mode, supplied destination
+00415ce8	recovery/early/early.c	early_draw	C model	WORLD mode with origin subtraction
+00415d98	recovery/early/early.c	early_draw	C model	ALT_SCREEN mode, alternate blit arguments
+00415e34	recovery/early/early.c	early_draw	C model	ALT_WORLD mode, alternate origin-relative blit
+00415ef4	recovery/early/early.c	early_draw	C model	ALT_ZERO mode, alternate blit with zero final flag
+00415fb4	recovery/early/early.c	early_clip	C model	Clip rectangle assignment
+00415fcc	recovery/early/early.c	early_ticks	C model	Host tick service, register preservation outside portable ABI
+00415fd8	platform/platform.c	pump_status	C model	32 scripted queues and status returns
+00416020	display/display.c	display_vblank	C model	Vblank begin call arguments and result on success and error
+00416034	video.c	palette_entries	C model	Conversion only. Vertical blank and palette upload excluded
+00416088	video.c	palette_entries	C model	512 palette conversions before DirectDraw
+004160cc	video.c	expand_rows	C model	512 row expansions before presentation
+00416140	carmath/bank.c	bank_allocate_voices	C model	48 variable-size and repeated allocation pairs. Native trailing null guard
+00416184	carmath/bank.c	bank_release_samples	C model	96 slot sweeps with ordered Release calls
+004161cc	carmath/bank.c	bank_allocate_samples	C model	48 variable-size and repeated allocation pairs. Native trailing null guard
+00416218	carmath/bank.c	bank_enable	C model	96 enable writes
+00416220	carmath/bank.c	bank_init	C model	96 empty and initialized states, counts and zeroed slots
+004162a4	carmath/bank.c	bank_stop	C model	480 calls including sparse slots, inclusive bound and error results
+004162d8	carmath/bank.c	bank_master	C model	96 master writes
+004162e0	stream/live.c	live_event	C model	32-slot stop loop. Tested during offline playback
+00416324	carmath/bank.c	bank_header_count	C model	96 count fields from synthetic TID files
+00416358	carmath/bank.c	bank_offsets	C model	96 offset tables and final file positions
+00416398	stream/live.c	live_bank	C model	544 group and variant registrations vs x86 with formatted decimal conversion substituted
+00416430	carmath/bank.c	bank_register	C model	96 synthetic banks, groups, variants and base indices with decimal services
+004165bc	carmath/bank.c	bank_base	C model	96 valid file base counts
+00416624	carmath/bank.c	bank_open	C model	96 successful binary opens with host files
+00416634	carmath/bank.c	bank_read_word	C model	192 word and short reads
+00416664	carmath/bank.c	bank_count	C model	96 seek and count reads
+004166b0	carmath/bank.c	bank_close	C model	96 close operations and return values
+004166bc	carmath/bank.c	bank_seek_clip	C model	96 indexed clip searches with position and value
+00416754	carmath/bank.c	bank_release_sample	C model	480 sparse, invalid, inclusive and occupied slot operations
+00416790	carmath/bank.c	bank_read_block	C model	96 variable block and partial reads
+004167ac	carmath/bank.c	bank_read_wave	C model	96 WAVE headers with truncated and incorrect tags
+004168f0	carmath/bank.c	create_sound_buffer	C model	96 simulated DirectSound creates, flag, size, status and output
+00416930	carmath/bank.c	bank_stream_buffer	C model	96 stream fills with mock locks, partial reads and unlock failures
+004169f8	audio/audio.c	audio_decode	C model	45,651,636 PCM samples and chunk states vs second x86 decoder
+00416b00	carmath/bank.c	bank_copy_buffer	C model	96 copies with mock split and unsplit locks including failed calls
+00416bc0	audio/setup.c	audio_bank_buffers	C model	544 effects in 43 banks vs x86 simulated DirectSound, format, release, create, lock, PCM, unlock and synthetic packed entry
+00417250	recovery/early/early.c	early_audio_close	C model	Audio buffer release order, host stop and release
+004172c4	recovery/early/early.c	early_audio_init	C model	Capacity and buffer allocation, host device
+00417364	recovery/early/early.c	early_bank	C model	Effect group and variant index, sample loading external
+00417528	stream/live.c	live_event	C model	1532 selected sample indices vs x86 with isolated random state
+0041757c	audio/audio.c	audio_playing	C model	1024 status queries vs x86 with simulated DirectSound
+004175cc	audio/audio.c	audio_release	C model	1024 channel releases vs x86
+00417618	audio/audio.c	audio_available	C model	1024 free channel scans vs x86
+004176f4	audio/audio.c	audio_duplicate	C model	1024 duplicate attempts vs x86 with sample IDs for handles
+00417740	audio/audio.c	audio_prepare	C model	1024 allocations and duplicate calls vs x86
+004178a0	audio/audio.c	audio_start	C model	1024 play requests and last channel writes vs x86
+0041790c	audio/audio.c	audio_play_sample	C model	1024 raw sample starts vs x86
+00417ad8	audio/audio.c	audio_volume	C model	1024 volume dispatches vs x86
+00417b08	audio/audio.c	audio_pan	C model	1024 pan dispatches vs x86
+00417b38	audio/audio.c	audio_frequency	C model	1024 frequency dispatches vs x86
+00417b68	audio/audio.c	audio_play	C model	1024 effect starts vs x86. Calls, channel, slots and valid timers. Diagnostic globals excluded
+00417e24	audio/audio.c	audio_stop	C model	1024 stop dispatches vs x86
+00417e60	recovery/early/early.c	early_play	C model	Deadline loop, track markers and sound dispatch via event callbacks
+00417f88	recovery/early/early.c	early_launch	C model	Shared course ending setup
+00417fb8	recovery/early/early.c	early_launch	C model	Shared course ending setup
+00417fe8	recovery/early/early.c	early_launch	C model	Shared course ending setup
+00418018	recovery/early/early.c	early_finish	C model	Course selection and completion flags
+004180b0	recovery/early/early.c	early_stamp	C model	Full resolution draw arguments
+004180d4	recovery/early/early.c	early_render	C model	66 frame dispatches against x86, model records, camera state, events and pixels. See early README for service boundaries
+00418e28	recovery/early/early.c	early_stamp	C model	Full or half resolution draw arguments
+00418e8c	driver/camera.c	camera_height	C model	512 x86 comparisons including launch lock, shadow offset, wobble, speed smoothing and low-resolution depth
+0041902c	recovery/early/early.c	early_sign	C model	Stage one sign positions
+0041929c	driver/camera.c	camera_frame	C model	512 complete x86 frame calls and 5418 service events including crashes, shading, HUD, timing and cursor with renderer callbacks
+004199c4	recovery/early/early.c	early_digits	C model	Timer conversion and 9m59s clamp
+00419a30	recovery/early/early.c	early_camera	C model	Initial angle, fixed point coordinates and bounds, model selection external
+00419ae0	recovery/early/early.c	early_bounds	C model	Polygon extrema and inset scaled limits
+00419cbc	recovery/early/early.c	early_clamp	C model	Position clamp for integral bounds
+00419d48	recovery/early/early.c	early_animate	C model	Cue advance, overlay and rollover
+00419f68	recovery/early/early.c	early_overlay	C model	Transparent RGB zero and doubled scanlines, inclusive low-res bound
+0041a0cc	driver/camera.c	camera_viewport	C model	30 full buffer comparisons against x86 for half-width, normal and doubled viewports, 60 additional bounds checks
+0041a2f0	recovery/screens/screens.c	abort_run	C model	Listing translation with explicit state and host services, no byte-match claim
+0041a318	recovery/abi/hooks.c	window_event_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+0041a31c	platform/platform.c	timer_sample	C model	32 WM_TIMER cases
+0041a334	platform/platform.c	request_quit	C model	Active close system command during dispatch
+0041a340	platform/platform.c	activate	C model	32 activation cases with acquisition stub
+0041a368	platform/platform.c	deactivate	C model	32 deactivation cases
+0041a374	recovery/screens/screens.c	run_keys	C model	512 x86 input traces including pause, wall transitions and toggle consumption, model calls supplied by host
+0041a55c	recovery/screens/screens.c	run_clock	C model	Listing translation with explicit state and host services, no byte-match claim
+0041a578	recovery/screens/screens.c	run_present	C model	Listing translation with explicit state and host services, no byte-match claim
+0041a590	recovery/screens/screens.c	run_catchup	C model	Listing translation with explicit state and host services, no byte-match claim
+0041a644	tracks/tracks.c	track_config	C model	Configuration and names. Host supplies registry path and loads models separately
+0041a920	menu.c	select_sound	C model	36 track and resource mode cases
+0041ab78	recovery/screens/screens.c	run_session	C model	Race session timing and display modes, focal lengths, model and input service order, host calls unverified
+0041adb0	recovery/screens/screens.c	enter_loop	C model	Listing translation with explicit state and host services, no byte-match claim
+0041adcc	recovery/screens/screens.c	end_session	C model	Listing translation with explicit state and host services, no byte-match claim
+0041addc	recovery/screens/screens.c	load_effect	C model	Listing translation with explicit state and host services, no byte-match claim
+0041ae68	recovery/screens/screens.c	clear_effects	C model	Listing translation with explicit state and host services, no byte-match claim
+0041aea0	recovery/screens/screens.c	load_effects	C model	Resolution-specific menu or menu320 selection also observed at startup
+0041b274	recovery/screens/screens.c	free_effects	C model	Listing translation with explicit state and host services, no byte-match claim
+0041b2fc	recovery/screens/screens.c	start_screens	C model	16 x86 startup cases including display failure, sound fallback, path order, memory flags and asset handles
+0041b7ac	recovery/screens/screens.c	music_service	C model	Listing translation with explicit state and host services, no byte-match claim
+0041b8d0	tuning/tuning.c	tune_car	C model	0041b8e7-0041bdca only. Matched 12 fields and model paths for 13 cars and two fallback IDs. Excludes model loading
+0041bea8	recovery/screens/screens.c	screen_palette	C model	Listing translation with explicit state and host services, no byte-match claim
+0041bfb4	recovery/screens/screens.c	garage_setup	C model	Explicit wall basis, sharing, light angles and mode settings with host model services, unverified
+0041c1e4	recovery/abi/hooks.c	display_status_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+0041c1e8	trackio/trackio.c	game_startup	C model	Successful and failed initialization. Ordered service calls and startup flags
+0041c298	trackio/trackio.c	toggle_lights	C model	128 mixed toggles. Compared visibility, indices and all ten scene objects
+0041c390	trackio/trackio.c	toggle_wall	C model	128 mixed toggles. Empty shared vertex slot, model preparation hooked
+0041c450	garage/garage.c	garage_scan	C model	Cached and full GARG scans. All events, rebuilt SCN bytes, offsets and last image compared. See also assets/asset_scn for cached lookup.
+0041c590	race/race.c	race_clear_effects	C model	Reset 16 spark and 16 trail lifetimes
+0041c5c0	race/race.c	race_spark	C model	Side, fixed-point coordinates, slot and countdown
+0041c650	race/race.c	race_trail	C model	Side, coordinates, slot, timers and combo sounds
+0041c724	trackio/trackio.c	draw_trails	C model	256 trail arrays with original displacement tables. Draw order and sound requests
+0041c850	trackio/trackio.c	draw_sparks	C model	256 spark arrays. Side, drift, age, animation and sprite calls
+0041c938	trackio/trackio.c	advance_animation	C model	256 animation states including expiry. Frame and drawing arguments
+0041c9a0	trackio/trackio.c	take_key_press	C model	1024 key level and latch checks
+0041c9cc	tracks/tracks.c	track_records	C model	Fixed-length payload only. Host supplies file and rejects short records
+0041ca70	trackio/trackio.c	clear_actions	C model	Mapping and action state reset
+0041ca98	platform/platform.c	clear_scratch	C model	Compared 5120-byte reset on reactivation
+0041cab0	trackio/trackio.c	update_action	C model	Key callback in 1024 step differential trace
+0041cb38	trackio/trackio.c	assign_action	C model	1024 individual assignments. Compared mappings, event counters and callback registration
+0041cc08	trackio/trackio.c	remove_action	C model	Individual removals during input trace
+0041cc78	trackio/trackio.c	assign_actions	C model	61 batches of eight bindings
+0041cd6c	trackio/trackio.c	remove_actions	C model	61 batches of four removals
+0041cdf0	trackio/trackio.c	unbind_actions	C model	Nine passes across 295 device keys
+0041ce64	trackio/trackio.c	apply_action	C model	1024 explicit updates with hold and release durations
+0041cec0	trackio/trackio.c	record_action	C model	Recorded transition IDs, levels and delays in mixed input trace
+0041cfbc	trackio/trackio.c	start_action_log	C model	32 recording sessions with controlled clock
+0041cffc	trackio/trackio.c	stop_action_log	C model	32 count and callback restoration checks
+0041d04c	recovery/screens/screens.c	begin_changes	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d088	recovery/screens/screens.c	stop_changes	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d0d0	recovery/screens/screens.c	play_changes	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d140	recovery/screens/screens.c	reset_origin	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d158	recovery/screens/screens.c	restart_idle	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d170	recovery/screens/screens.c	music_suspend	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d1d8	recovery/screens/screens.c	music_resume	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d21c	loop.c	game_loop	C model	256 scripted runs with callbacks
+0041d464	recovery/screens/screens.c	tune_force	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d590	recovery/screens/screens.c	tune_times	C model	156 x86 cases including successive 480-byte writes and formatted text with host I/O
+0041d828	recovery/screens/screens.c	object_line	C model	Listing translation with explicit state and host services, no byte-match claim
+0041d8c4	recovery/screens/screens.c	version_screen	C model	Palette and framebuffer switching, version input loop, caller supplies draw and palette services, unverified
+0041da8c	recovery/screens/screens.c	timed_wheel	C model	32 timed wheel x86 service traces with scripted clock and page state
+0041dcfc	recovery/screens/screens.c	show_wheel	C model	32 wheel x86 traces including wheel bytes and open failures
+0041ded0	recovery/screens/screens.c	stats_line	C model	Listing translation with explicit state and host services, no byte-match claim
+0041df80	recovery/screens/screens.c	memory_line	C model	Listing translation with explicit state and host services, no byte-match claim
+0041e070	recovery/screens/screens.c	cursor_line	C model	Listing translation with explicit state and host services, no byte-match claim
+0041e100	times.c	times_default	C model	128 seeds plus reset_times in persistence/persistence.c
+0041e180	times.c	times_unpack	C model	480 byte format plus load_times in persistence/persistence.c
+0041e1bc	times.c	times_pack	C model	480 byte format plus save_times in persistence/persistence.c
+0041e1f8	persistence/persistence.c	save_switches	C model	12 writes matching x86 including the disc ONOFF.DAT
+0041e234	persistence/persistence.c	load_switches	C model	48 x86 reads including short and missing files
+0041e270	times.c	times_insert	C model	Ranking and placement flags
+0041e3b0	times.c	times_shift	C model	Shift positions 0 to 4
+0041e428	recovery/screens/screens.c	times_list	C model	Listing translation with explicit state and host services, no byte-match claim
+0041e544	recovery/screens/screens.c	speed_line	C model	Listing translation with explicit state and host services, no byte-match claim
+0041e5cc	input.c	update_menu_input	C model	4096 state checks with external calls replaced
+0041e930	recovery/screens/screens.c	size_notice	C model	Listing translation with explicit state and host services, no byte-match claim
+0041e9d8	recovery/screens/screens.c	measure_display	C model	Listing translation with explicit state and host services, no byte-match claim
+0041eb04	recovery/screens/screens.c	screen_step	C model	Listing translation with explicit state and host services, no byte-match claim
+0041eb44	recovery/screens/screens.c	first_car	C model	Listing translation with explicit state and host services, no byte-match claim
+0041eb8c	persistence/persistence.c	save_tracks	C model	12 selected scene block writes using synthetic track data
+0041ebdc	persistence/persistence.c	load_tracks	C model	48 x86 reads from simulated track blocks
+0041ec2c	recovery/screens/screens.c	unlock_course	C model	140 x86 unlock cases and 28-byte persistence with host I/O
+0041ecc0	championship/championship.c	request_wheel	C model	336 wheel request cases with x86 return and persistent flags
+0041ecf4	championship/championship.c	toggle_wheel	C model	336 wheel changes and file service traces
+0041ed68	recovery/screens/screens.c	cursor_sprite	C model	Listing translation with explicit state and host services, no byte-match claim
+0041ede4	scenes/scenes.c	enter_scene	C model	288 x86 comparisons of loader states and resource calls across eight scene kinds and one unknown
+0041f584	recovery/screens/screens.c	clear_special	C model	140 x86 special track reset comparisons
+0041f60c	recovery/screens/screens.c	load_border	C model	Listing translation with explicit state and host services, no byte-match claim
+0041f66c	recovery/screens/screens.c	load_glow	C model	Listing translation with explicit state and host services, no byte-match claim
+0041f6cc	recovery/screens/screens.c	setup_previews	C model	Listing translation with explicit state and host services, no byte-match claim
+0041f6d8	recovery/screens/screens.c	render_previews	C model	Explicit slot reset and text record parsing, host append and draw calls, sampling separately verified
+0041f6fc	recovery/screens/screens.c	allocate_thumbnails	C model	Listing translation with explicit state and host services, no byte-match claim
+0041fae0	recovery/screens/screens.c	thumbnail	C model	28800 indexed thumbnail pixels verified against x86
+0041fba4	recovery/screens/screens.c	menu_path	C model	caller-owned buffer replaces expired stack pointer
+0041fbd0	persistence/persistence.c	save_wheel	C model	12 writes matching x86 including the disc WHEEL.DAT
+0041fc0c	persistence/persistence.c	load_wheel	C model	48 x86 reads including short and missing files
+0041fc68	dispatch/dispatch.c	dispatch_frame	C model	640 x86 comparisons of menu dispatch, call arguments and state with direct callees replaced
+004205ec	recovery/results/results.c	vehicle_meters	C model	x86 three x87-scaled meter sprite traces
+004206f8	controls/controls.c	reset_results	C model	Result state and frame resets
+00420758	recovery/results/results.c	result_backdrop	C model	x86 PCX selection, release, copy and failure traces with path, decode and alert services
+00420acc	recovery/results/results.c	vehicle_preview	C model	x86 mask selection, model choice and angle progression, 3D setup grouped into renderer callbacks
+00420da4	recovery/results/results.c	selection_badges	C model	x86 selected frame and image calls with dimensions supplied by image service
+00420e7c	controls/controls.c	finish_controls	C model	Delay, drag and action callbacks with native hit-testing path
+00420fa4	controls/controls.c	mask_sample	C model	Offset tests with inclusive endpoint padding
+00421020	controls/controls.c	wheel_hit	C model	Native x87 coordinate truncation and mask lookup
+00421098	recovery/results/results.c	result_wheels	C model	x86 visible and hidden wheel blit traces with selected bank
+004210f8	garage/garage.c	garage_load	C model	All four original TRACK files loaded with Watcom I/O replaced
+00421218	garage/garage.c	garage_save	C model	Compared serialized text on two layouts
+004212e8	controls/controls.c	draw_results	C model	Time digits and frame changes
+00421488	controls/controls.c	clear_clicks	C model	Transient and button state
+004214a0	menu.c	draw_menu_objects	C model	512 draw lists. Sprite rendering excluded
+004215d8	recovery/results/results.c	piece_load	C model	x86 cached and uncached pieces.asp service calls
+0042162c	recovery/results/results.c	piece_editor	C model	x86 editor placement and draw sequence with pick and place callbacks
+00421740	controls/controls.c	draw_pieces	C model	Editor palette draw sequence
+004217d0	recovery/results/results.c	result_panels	C model	x86 three-panel blit trace with caller-selected destination
+00421844	recovery/results/results.c	result_controls	C model	x86 control blit trace with decoded page objects
+0042189c	garage/garage.c	garage_add	C model	Tested among 1024 edit operations with and without GARAGE.MAP
+00421ae4	controls/controls.c	scroll_editor	C model	Editor viewport offsets
+00421b40	recovery/results/results.c	piece_draw	C model	x86 forward and reverse valid piece placements
+00421c9c	controls/controls.c	set_variants	C model	Piece variant writes
+00421cc8	controls/controls.c	piece_hit	C model	Editor palette selection index
+00421dd0	recovery/results/results.c	piece_rect	C model	x86 framebuffer comparison for valid fill and outline coordinates
+00421f30	recovery/results/results.c	result_records	C model	x86 twelve glyph calls for three selected course records
+00422278	recovery/results/results.c	result_page	C model	x86 mode and timing transitions with trick and crash subphase callbacks
+004224c8	recovery/results/results.c	result_awards	C model	x86 award cap, present, cue and service traces with synthetic timer
+00422570	recovery/results/results.c	trick_row	C model	x86 score scaling, timer flags and sprite calls
+00422648	recovery/results/results.c	trick_count	C model	x86 explicit count, timer flags and sprite calls, excludes incidental register return
+0042271c	recovery/results/results.c	trick_phase	C model	x86 reveal timing, layered sprites and audio events with label service
+00422ee4	recovery/results/results.c	result_fireworks	C model	x86 input, timeout and effect control with spawn and update callbacks
+00423048	recovery/results/results.c	rocket_spawn	C model	x86 deterministic clock and RNG, byte compared particle records
+0042327c	recovery/results/results.c	rocket_update	C model	x86 all four particle states, framebuffer and list bytes at 30 fps
+00423660	recovery/results/results.c	rocket_burst	C model	x86 deterministic burst list with caller-provided storage
+00423814	recovery/results/results.c	particle_plot	C model	x86 640x480 framebuffer and 40-byte particle array comparison
+004238b8	recovery/results/results.c	trick_icon	C model	x86 animation column and frame blit calls
+004238fc	recovery/results/results.c	crash_icons	C model	x86 stacked rows and alternating frame calls
+004239cc	recovery/results/results.c	crash_phase	C model	x86 icon and audio reveal with score phase callback
+00423e4c	recovery/results/results.c	result_minutes	C model	x86 minute and offset separator sprite calls
+00423ea4	recovery/results/results.c	result_seconds	C model	x86 two-digit offset bank sprite calls
+00423f20	recovery/results/results.c	result_count	C model	x86 two and three digit layout calls
+00424024	recovery/results/results.c	small_minutes	C model	x86 small minute and separator calls
+00424074	recovery/results/results.c	small_seconds	C model	x86 small seconds sprite calls
+004240e0	recovery/results/results.c	result_sprite	C model	x86 caller-selected sprite bank and index
+004240fc	scenes/scenes.c	activate_scene	C model	576 x86 comparisons across action commands with service callbacks, state, save bytes and scene redraw order
+00424e68	garage/garage.c	garage_undo	C model	Compared record positions and orientations after undo and endpoint rejection
+00424f84	garage/garage.c	garage_save_clear	C model	Compared serialized text and cleared editor state on two layouts
+004250e4	recovery/mid/mid.c	clear_layout	C model	release live track pieces and restore pan, variants and origin
+00425180	tracks/compile.c	compile_course	C model	256 x86 course sequences, record tables and audio call counts. Caller supplies storage.
+00425494	recovery/mid/mid.c	release_pieces	C model	release handles and clear placement storage
+004254d4	recovery/mid/mid.c	menu_to_race	C model	96 x86 race transitions comparing saved wheel bytes, path and service order, flags, 50-trick threshold and result clamps
+00425854	recovery/results/results.c	cycle_display	C model	x86 all four low and crop flag combinations
+004258cc	recovery/mid/mid.c	redraw_screen	C model	clear input, reset selection twice and present with host palette
+00425930	recovery/mid/mid.c	blank_screen	C model	optional 640x480 clear with black and present callbacks
+00425964	controls/controls.c	hover_control	C model	Hit index and control frame changes
+00425b54	controls/controls.c	reset_controls	C model	Initial frames and sticky controls
+00425bbc	recovery/results/results.c	clear_page	C model	x86 null and non-null clear calls with fill service and sentinel
+00425bd4	recovery/mid/mid.c	start_front_end	C model	Startup service sequence, memory thresholds, intro paths and save order with host input and video. Not verified end-to-end.
+00426098	menusfx/menusfx.c	start_victory_audio	C model	72 cue and clock traces
+004260b0	menusfx/menusfx.c	restore_menu_audio	C model	72 selection, reset and audio service traces
+004260dc	recovery/mid/mid.c	config_scores	C model	40 x86 file contents and state comparisons including missing file and negative score repair. Avoids duplicate close.
+004262a8	menusfx/menusfx.c	draw_preview	C model	72 ordered service traces with phase and angle comparisons
+00426394	championship/championship.c	update_reward	C model	336 timer cases including deadline, wrap, effects and save payload
+004264b0	championship/championship.c	finish_reward	C model	336 reward commits, table bytes and file service calls
+00426534	menusfx/menusfx.c	spawn_particle	C model	216 allocations with scripted random values and full record checks
+00426620	menusfx/menusfx.c	move_particles	C model	72 arrays across all motion phases
+004266b0	menusfx/menusfx.c	draw_particles	C model	72 sprite, sound and frame reset cases
+0042676c	menusfx/menusfx.c	release_menu_devices	C model	72 ordered release callback pairs
+00426778	menusfx/menusfx.c	menu_message	C model	72 message box traces with signed decimal formatting
+004267d4	menusfx/menusfx.c	menu_fatal	C model	72 message box and termination traces
+00426838	menusfx/menusfx.c	cursor_forward	C model	72 forward index and cursor traces
+004268d0	menusfx/menusfx.c	cursor_back	C model	72 backward index and cursor traces
+00426958	menusfx/menusfx.c	bind_preview	C model	144 initial and repeated palette and viewport binding traces
+004269c4	menusfx/menusfx.c	copy_preview_colors	C model	72 page palette comparisons
+00426a90	menusfx/menusfx.c	load_preview	C model	72 vehicle load, position and rotation traces
+00426b00	menusfx/menusfx.c	load_menu_font	C model	72 installed font comparisons across all glyphs
+00426b64	menusfx/menusfx.c	create_menu_font	C model	72 returned font comparisons across all glyphs
+00426bc4	menusfx/menusfx.c	draw_menu_text	C model	72 complete framebuffer comparisons
+00426c24	menusfx/menusfx.c	draw_menu_glyph	C model	72 clipped framebuffer comparisons with padded stride
+00426cc8	recovery/mid/mid.c	load_menu_set	C model	Nine retail pages under two prefixes compared to x86, checking image and sprite loads, button frame counts, palettes, audio service order and dimensions with host codecs
+00427418	recovery/mid/mid.c	release_menu_set	C model	ordered menu object, shared and page disposal
+0042769c	recovery/mid/mid.c	memory_units	C model	both physical byte counts converted in units of 1024000
+004276dc	recovery/mid/mid.c	scaled_rand	C model	x87 arithmetic with host random integer
+00427700	recovery/mid/mid.c	disc_speed	C model	timed 614400-byte House read, caller supplies file and clock
+004277f0	recovery/mid/mid.c	wait_for_disc	C model	Icon and palette switching, disc poll, cancellation and cleanup with host media services. Unverified against x86.
+004279dc	recovery/mid/mid.c	disc_present	C model	strict 1000 ms poll gate and House file test
+00427a80	recovery/mid/mid.c	copy_indexed_rows	C model	128 indexed row copy cases matched x86
+00427aec	recovery/mid/mid.c	mirror_rows	C model	128 indexed mirror cases matched x86
+00427b70	platform/platform.c	remember_pad	C model	580-byte instance and enumeration stop checked
+00427b94	devices/devices.c	calibrate_pad	C model	256 axis property and threshold traces with x87 control word 037f
+00427df4	platform/platform.c	query_device	C model	Inlined equivalent exercised by initialization
+00427e1c	platform/platform.c	init_dinput	C model	49 matching host traces and one deliberate duplicate-release correction
+0042835c	devices/devices.c	acquire_devices	C model	8 acquisition and teardown paths with COM stubs
+004283d8	devices/devices.c	release_devices	C model	Compared handle clearing and call order
+004284bc	devices/devices.c	poll_devices	C model	1024 scripted x86 polls with simulated device reads and clock
+00428c7c	devices/devices.c	buffer_keys	C model	32 buffering resets across the poll trace
+00428c98	devices/devices.c	repeat_timing	C model	700 ms delay and 100 ms repeats in poll trace
+00428ca4	devices/devices.c	pop_key	C model	Dequeues interleaved with poll trace
+00428ccc	devices/devices.c	bind_key	C model	All 295 slots bound and callback traces compared
+00428cd4	input.c	take_motion	C model	Both axes in input checks
+00428d00	devices/devices.c	cursor_visible	C model	17 initial cursor counts for visible target
+00428d34	devices/devices.c	cursor_visible	C model	17 initial cursor counts for hidden target
+00428d68	devices/devices.c	pad_position	C model	One position read after poll trace
+00428d7c	devices/devices.c	pad_buttons	C model	32 button configuration in poll trace
+00428d84	devices/devices.c	pad_enable	C model	On and off with pad present
+00428da0	devices/devices.c	start_recording	C model	32 capture sessions with 48 entry buffers
+00428dec	devices/devices.c	stop_recording	C model	Compared captured counts and data
+00428e2c	devices/devices.c	start_playback	C model	32 replays of captured records
+00428e5c	devices/devices.c	stop_playback	C model	Compared playback counts at different deadlines
+00428eb4	devices/devices.c	first_device_guid	C model	Checked GUID copy and null output
+00428ed0	recovery/mid/mid.c	make_feedback	C model	Three joystick effect configurations and object lifetime, host enumeration and creation. Physical device behavior unverified.
+0042921c	recovery/mid/mid.c	play_feedback	C model	Effect parameter flags and start branches through host callbacks. Physical device behavior unverified.
+004293ac	devices/devices.c	poll_playback	C model	128 replay polls with scripted time increments
+00429460	recovery/results/results.c	result_approach	C model	x86 step-limited coordinate return in normal game range
+00429498	recovery/mid/mid.c	reset_air	C model	clear air flag and backdate by ten seconds
+004294b8	race/race.c	race_results	C model	Elapsed time, target, tricks and crashes
+00429540	recovery/mid/mid.c	spin_delay	C model	signed timer comparison with host clock
+00429558	race/race.c	race_sound	C model	Sound ID forwarding and zero return
+00429560	race/race.c	race_spawn	C model	Spawn reset with integrated pool clear
+004296b8	garage/garage.c	garage_frame	C model	1252 shuffled GARG.SCN seeks and 8 sequential frames compared including palette and stream position
+004296dc	recovery/mid/mid.c	advance_sequence	C model	five-bit track lookup, end flag and rewind
+0042974c	driver/driver.c	driver_run	C model	96 complete scripted runs against x86 including custom pieces, timing, service traces and results
+00429ee0	race/race.c	race_start	C model	Track message and spawn, counters and mode-dependent initial height
+00429fa4	race/race.c	race_motion	C model	Ramp launch, gravity and landing with integrated control and engine updates
+0042a190	race/race.c	race_land	C model	Landing state, scoring thresholds, crash ordering and debug messages vs x86
+0042a3f4	race/race.c	race_center	C model	Yaw and reverse wobble
+0042a49c	race/race.c	race_damp	C model	Decay pitch drift
+0042a4b8	race/race.c	race_set_flag	C model	Flag at 005f7458
+0042a4c4	race/race.c	race_reset	C model	Stunt state and previous samples
+0042a538	race/race.c	race_add	C model	Points from EAX
+0042a540	race/race.c	race_sample	C model	Three-axis rotations and bonuses, 4096 yaw positions and 42 linked sequences vs x86
+0042a7f4	race/race.c	race_score	C model	Landing credit for incomplete spins, combo and award priority, all 4096 quadrant masks vs x86
+0042aa3c	race/race.c	race_pitch	C model	Pitch rate and input
+0042aad8	race/race.c	race_roll	C model	Roll buttons
+0042ab08	race/race.c	race_orient	C model	Airborne rotation, stunt sampling and two-wheel balance
+0042afdc	race/race.c	race_control	C model	Drive and brake, contact bounds, timing, boost, integrated orientation, contact and trails
+0042b4c0	race/race.c	race_track_event	C model	Track code dispatch including next-frame jump check
+0042b6ec	race/race.c	race_steer	C model	Direction reversal and steering dispatch
+0042b808	race/race.c	race_axis	C model	Analog steering and lateral motion
+0042b970	race/race.c	race_keys	C model	Digital steering, skid and speed penalties
+0042bcb0	race/race.c	race_adjust_speed	C model	Throttle, drag and signed x86 boost product truncation
+0042bd64	race/race.c	race_speed_band	C model	Speed classification
+0042bdc0	race/race.c	race_contact	C model	Four-frame turn estimate, wall response, drag and crash markers
+0042c384	race/race.c	race_crash	C model	Crash initialization with injected timer
+0042c50c	race/race.c	race_impact	C model	Crash rotation and translation
+0042c584	recovery/mid/mid.c	recover_crash	C model	host test of 61 crash ticks, missed jump, recovery and demo exit using synthetic frame services
+0042c824	race/race.c	race_impact_frame	C model	Crash timer and audio events
+0042c8dc	recovery/mid/mid.c	run_countdown	C model	host test of countdown, sound order and early throttle with scripted clock and input
+0042cb20	race/race.c	race_skid_sound	C model	Grounded sound and skid timer
+0042cb54	race/race.c	race_steer_sound	C model	Grounded sound and steering timer
+0042cb88	race/race.c	race_engine	C model	Engine start, pitch bounds, frequency, channel selection and input edge
+0042ccb4	race/race.c	race_swap_axes	C model	Swap pitch and roll keys while preserving other bits
+0042ccd8	race/race.c	race_buttons	C model	Pad and keyboard direction precedence and action bits
+0042ce2c	race/race.c	race_input	C model	Mouse deltas, dead zone, axis remap and demo exit
+0042cf8c	championship/championship.c	stunt_marker	C model	336 stunt requests with marker placement and eligibility
+0042cff2	recovery/mid/mid.c	parse_stream_mode	C model	108 stream mode and default combinations matched x86
+0042d0c3	recovery/sound/runtime.c	open_descriptor	C model	Scripted host access flags and permissions
+0042d187	recovery/sound/runtime.c	open_shared	C model	Scripted mode parsing and allocation
+0042d1c0	recovery/sound/runtime.c	open_binary_file	C model	Scripted default sharing
+0042d1ca	recovery/sound/runtime.c	reuse_stream	C model	Scripted active and free lists
+0042d244	recovery/sound/runtime.c	reopen_file	C model	Scripted close and reopen policy
+0042d2ac	recovery/sound/support.c	stream_read_items	C model	288 text, binary and unbuffered read cases vs x86. Host supplies buffer and descriptor services
+0042d4ab	recovery/sound/runtime.c	close_registered	C model	Scripted registered and missing streams
+0042d4ea	recovery/sound/runtime.c	discard_stream	C model	Scripted cleanup
+0042d4ff	recovery/sound/support.c	digit_hex	C model	All 16 hex digit conversions vs x86
+0042d50b	recovery/sound/support.c	temp_name	C model	64 temporary names vs x86 with injected process identifier
+0042d570	recovery/sound/runtime.c	finish_stream	C model	Scripted descriptor position and release
+0042d61b	recovery/sound/runtime.c	heap_take	C model	Scripted arena selection, alignment and failure
+0042d70a	recovery/sound/support.c	seek_buffer	C model	408 in-buffer and rejected seek offsets vs x86
+0042d74c	recovery/sound/support.c	stream_seek	C model	21 read buffer cases vs x86 with descriptor stub
+0042d840	recovery/sound/support.c	stream_get_char	C model	288 character reads including CR and Ctrl-Z handling vs x86
+0042d8de	recovery/sound/support.c	stream_fetch	C model	288 fetch and advance operations vs x86
+0042d90d	recovery/sound/support.c	stream_refill	C model	288 non-console refills vs x86. Buffer supplied
+0042d9b9	recovery/sound/support.c	stream_write_items	C model	261 x86 comparisons including direct sector writes, text translation, lazy buffers, short writes and errors
+0042db9f	recovery/sound/support.c	stream_put_char	C model	1024 output bytes with 4 buffering modes vs x86. Host flush succeeds
+0042dc62	recovery/sound/runtime.c	copy_text	C model	128 examples vs x86
+0042dc81	recovery/sound/runtime.c	text_length	C model	128 examples vs x86
+0042dc9a	recovery/sound/support.c	format_char	C model	256 character appends and counts vs x86
+0042dcad	recovery/sound/runtime.c	format_string	C model	Host vsprintf substitution with sample output test
+0042dcc2	recovery/sound/runtime.c	pure_virtual	C model	Scripted once-only error callback
+0042dce7	recovery/sound/runtime.c	heap_return	C model	Scripted arena selection and cache
+0042dd80	recovery/sound/runtime.c	fill_bytes	C model	128 examples vs x86
+0042dd98	recovery/sound/support.c	buffered_position	C model	816 read and write buffer position adjustments vs x86. Host supplies descriptor offset
+0042ddf0	recovery/render/render.c	renderer_init	C model	Host state initialization and focal length fixture
+0042dea8	recovery/render/render.c	renderer_shutdown	C model	Host ownership, teardown and shared atlas fixture
+0042df1c	recovery/sound/support.c	render_mode	C model	16 render state stores vs x86
+0042df24	recovery/sound/support.c	render_attach	C model	16 external buffer bindings vs x86
+0042df44	recovery/sound/support.c	render_allocate	C model	16 successful owned allocations vs x86. Tested size and ownership
+0042dfa8	recovery/sound/support.c	render_release	C model	16 owned release transitions vs x86
+0042dfd8	models/raster.c	triangle	C model	Textured scene and clipped synthetic triangles
+0042eb98	models/raster.c	triangle	C model	Solid triangles with and without palette remapping
+0042f344	models/models.c	textured_draw	C model	Callback adapter inferred. Same triangle and quad dispatch as scene_draw
+0042f364	models/models.c	solid_draw	C model	Solid triangle dispatch compared. Quad split inferred
+0042f404	models/models.c	polygon_push	C model	Queue bytes compared for 19675 entries. Animation branch inferred
+0042f644	models/models.c	scene_sort	C model	Depth buckets tested via draw order
+0042f6bc	models/models.c	scene_draw	C model	19675 raster callbacks compared. Pixel output excluded
+0042f7d0	models/models.c	instances_clear	C model	All ten records compared
+0042f894	models/models.c	instance_add	C model	32 initial records via scene comparisons
+0042f998	models/models.c	instance_reset	C model	Record compared
+0042fa58	models/models.c	instance_model	C model	Record compared
+0042fa64	models/models.c	instance_rate	C model	Record compared
+0042fac4	models/models.c	instance_angles	C model	Record compared
+0042fb00	models/models.c	instance_set_angles	C model	96 passes
+0042fb18	models/models.c	instance_pitch	C model	Record compared
+0042fb24	models/models.c	instance_group	C model	Record compared
+0042fb30	models/models.c	instance_yaw	C model	Record compared
+0042fb3c	models/models.c	instance_roll	C model	Record compared
+0042fb48	models/models.c	instance_position	C model	Record compared
+0042fbac	models/models.c	instance_offset	C model	Record compared
+0042fc10	models/models.c	instance_scale	C model	Record compared
+0042fc1c	models/models.c	instance_shade	C model	96 passes
+0042fc3c	models/models.c	instance_light	C model	96 passes
+0042fc5c	models/models.c	instance_mode	C model	96 passes
+0042fc70	models/models.c	scene_clear	C model	96 passes
+0042fc7c	models/models.c	scene_render	C model	96 projected scenes across 32 models. Optional shared vertices inferred
+004303e0	models/models.c	axis_rotation	C model	Three rotations per scene
+00430578	models/models.c	vector_scale	C model	Equivalent inline scene scaling compared
+004305c0	models/models.c	matrix_product	C model	Two products per scene
+00430638	models/models.c	matrix_append	C model	In-place multiplication via scene path
+00430644	models/models.c	matrix_copy	C model	Compared via projected vertices
+00430684	models/models.c	scene_focal	C model	Projection tested at 300
+0043068c	models/models.c	project	C model	Projected geometry compared for all 32 models
+004307fc	models/models.c	model_load	C model	All 32 disc models and texture bindings compared. Optional SHR inferred
+00430b34	models/models.c	model_release	C model	Via bank reset. Host owns allocations
+00430be0	models/models.c	models_clear	C model	32 bank resets
+00430bf8	models/models.c	model_geometry	C model	All 32 geometry buffers compared
+00430c00	models/models.c	model_shared	C model	Null on all 32 models
+00430c08	models/models.c	model_palette	C model	All 32 palettes compared
+00430c10	models/models.c	model_pixels	C model	All 32 textures compared
+00430c18	models/models.c	model_bytes	C model	All 32 lengths compared
+00430c20	assets/assets.c	texture_bmp	C model	36 bottom-up textures of width 256
+00430cf4	assets/assets.c	texture_palette	C model	39 palettes compared in six-bit RGB
+00430d58	recovery/sound/support.c	binary_size	C model	4 file sizes vs x86 scripted runtime
+00430d9c	recovery/sound/support.c	binary_load	C model	4 successful file loads vs x86 scripted runtime
+00430e04	recovery/sound/support.c	binary_save	C model	4 file writes including zero length vs x86 scripted runtime
+00430e40	recovery/sound/runtime.c	marker_triangle	C model	128 records vs x86 excluding renderer
+00430eb4	assets/assets.c	texture_nearest	C model	624 color queries across 39 palettes
+00430f4c	recovery/sound/support.c	remap_texture	C model	8 texture lengths including table threshold vs x86
+00431080	recovery/sound/support.c	remap_texture_fast	C model	8 texture lengths using existing texture_nearest vs x86
+004310ec	recovery/render/render.c	render_tile	C model	Four populated atlas tiles and scene preservation, host renderer and bounds checks. Pixel equivalence unverified
+00431674	recovery/sound/support.c	texture_back	C model	16 texture counter decreases vs x86
+0043168c	recovery/sound/support.c	texture_reset	C model	16 counter resets vs x86
+00431698	recovery/sound/support.c	texture_allocate	C model	16 paired texture allocation lengths and counter resets vs x86
+004316d8	display/display.c	reduce_240	C model	17 converted frames with exact row selection and pitch padding
+0043177c	recovery/sound/runtime.c	make_face	C model	64 triangle records vs x86
+004318d8	recovery/sound/runtime.c	make_face	C model	64 quad records vs x86
+00431a94	recovery/sound/support.c	append_face	C model	64 appends of 128-byte face records and counts vs x86
+00431ac8	recovery/render/render.c	build_panels	C model	18 x86 comparisons on active face geometry and textured UVs. Host supplies texture data
+00432020	jam.c	jam_set_reservation	C model	Mask setup inferred from x86
+00432070	jam.c	jam_clear_mask	C model	Mask reset only
+0043208c	jam.c	jam_mask_range	C model	Exclusive end. Setup inferred from x86
+004320ac	jam.c	load_lookup	C model	16 row table state compared after indexed frames
+004321cc	recovery/sound/support.c	color_group	C model	512 RGB classifications and 512 fallback lookups vs x86
+004322ac	recovery/sound/support.c	color_nearest	C model	512 nearest color calls vs x86 with randomized and transparent palettes
+00432480	recovery/sound/support.c	shade_nearest	C model	512 light and dark searches vs x86
+00432618	recovery/sound/runtime.c	shade_table	C model	Full 4096-byte shade table vs x86
+004328b0	recovery/sound/runtime.c	shade_range	C model	8 complete 4096-byte outputs vs x86 covering allocation, reuse, full and masked palettes, empty windows and boundary indices
+00432bd4	recovery/sound/support.c	brighten	C model	512 three-channel brightness adjustments vs x86
+00432c04	recovery/sound/runtime.c	contrast_rgb	C model	201 adjustments vs x86
+00432ccc	models/raster.c	quad	C model	192 synthetic axis aligned and slanted quad comparisons
+00433660	mathlib/mathlib.c	quarter_offset	C model	4096 signed angles with random distances compared against x87
+004336f8	mathlib/mathlib.c	half_offset	C model	4096 signed angles with random distances compared against x87
+00433790	mathlib/mathlib.c	instance_rotated	C model	256 relative pointers across ten instances
+0043379c	mathlib/mathlib.c	instance_basis	C model	256 full instance comparisons after basis and order changes
+004337fc	mathlib/mathlib.c	instance_shared	C model	256 full instance comparisons after shared field changes
+00433808	mathlib/mathlib.c	count_indices	C model	256 lists including null pointers and unused indices
+00433858	recovery/crt/services.c	crt_save_page	C model	4096-byte temp file round trip with bounded load and explicit buffer
+00433870	recovery/crt/services.c	crt_load_page	C model	4096-byte temp file round trip with bounded load and explicit buffer
+00433894	mathlib/mathlib.c	alpha_path	C model	256 ALP paths and return lengths using original formatter
+004338a6	recovery/abi/hooks.c	runtime_event_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+004338a7	recovery/crt/descriptors.c	crt_normal_exit	C model	Callback order and exit code fixture, no OS termination
+004338bf	recovery/crt/descriptors.c	crt_quick_exit	C model	Callback order and exit code fixture, no OS termination
+004338e4	recovery/crt/streams.c	crt_file_get	C model	Scanner fixtures plus 512 game string scans against x86, native pointers
+00433900	recovery/crt/streams.c	crt_file_unget	C model	Scanner fixtures plus 512 game string scans against x86, native pointers
+00433908	recovery/crt/format.c	crt_vscan	C model	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00433945	recovery/crt/format.c	crt_scan	C model	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00433966	mathlib/mathlib.c	bounded_copy	C model	256 sizes including zero padding and return pointer
+0043398b	mathlib/mathlib.c	bounded_compare	C model	256 unsigned character comparisons including embedded zeroes
+004339b4	recovery/crt/descriptors.c	crt_resize	C model	Simulated heap expansion failure, rollback, copy and release
+00433a2e	recovery/crt/descriptors.c	crt_store_char	C model	Byte count fixture plus 1056 formatted output comparisons against x86
+00433a41	recovery/crt/format.c	crt_format	C model	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00433a71	mathlib/mathlib.c	decimal_value	C model	256 initial bytes before whitespace and signed overflowing decimal
+00433ade	mathlib/mathlib.c	seed_pointer	C model	256 relative seed offsets with simulated thread storage
+00433ae8	times.c	random15	C model	Watcom arithmetic with explicit seed. Also 3064 RNG steps in stream/live.c
+00433b0c	mathlib/mathlib.c	seed_random	C model	256 random seed assignments
+00433b1c	recovery/crt/primitives.c	crt_truncate	C model	Truncation semantics only, signed fixture, no control word side effects
+00433b3a	recovery/crt/services.c	crt_change_dir	C model	Descriptor service fixtures, caller provides OS hooks
+00433b54	recovery/crt/services.c	crt_entry	C model	Simulated runtime hooks and thread storage, no Windows startup
+00433bd2	recovery/crt/primitives.c	crt_move	C model	256 comparisons against original x86 on valid inputs
+00433c1f	recovery/crt/streams.c	crt_read_line	C model	Single-threaded stream fixture, simulated descriptor services
+00433c9a	recovery/crt/services.c	crt_setbuf	C model	Buffer mode fixtures with and without a supplied buffer
+00433cb7	mathlib/mathlib.c	ascii_lower	C model	All 256 byte inputs
+00433cc5	mathlib/mathlib.c	access_denied	C model	256 simulated thread states
+00433cca	mathlib/mathlib.c	runtime_error	C model	256 simulated thread states
+00433cd8	mathlib/mathlib.c	bad_address	C model	256 simulated thread states
+00433cdf	mathlib/mathlib.c	bad_descriptor	C model	256 simulated thread states and failure returns
+00433cef	mathlib/mathlib.c	system_error	C model	256 simulated thread states
+00433cfd	recovery/crt/services.c	crt_open_default	C model	Descriptor service fixtures, caller provides OS hooks
+00433d21	recovery/crt/descriptors.c	crt_open_shared	C model	2048 x86 comparisons of access, sharing, dispositions, retry, console and mode flags using simulated services
+00433ed8	recovery/crt/streams.c	crt_acquire	C model	Single-threaded stream fixture, simulated descriptor services
+00433f90	recovery/crt/streams.c	crt_recycle	C model	Single-threaded stream fixture, simulated descriptor services
+00433fc9	recovery/crt/streams.c	crt_dispose	C model	Single-threaded stream fixture, simulated descriptor services
+00433fe7	recovery/crt/streams.c	crt_terminal	C model	Single-threaded stream fixture, simulated descriptor services
+00434018	recovery/crt/services.c	crt_thread_field	C model	Simulated runtime hooks and thread storage, no Windows startup
+00434024	recovery/crt/services.c	crt_thread	C model	Simulated runtime hooks and thread storage, no Windows startup
+00434029	recovery/abi/hooks.c	single_thread_lock_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+0043402a	recovery/late/late.c	add_handle	tail jump	Direct tail call to runtime service. See recovery/late for callee.
+0043402f	recovery/late/late.c	forget_handle	tail jump	Direct tail call to runtime service. See recovery/late for callee.
+00434034	recovery/crt/descriptors.c	crt_startup	C model	512 x86 startup comparisons of executable, arguments, version and thread failure using simulated services
+0043415b	recovery/crt/services.c	crt_init_process	C model	Simulated runtime hooks and thread storage, no Windows startup
+004341a1	recovery/crt/descriptors.c	crt_exit_process	C model	Callback order and exit code fixture, no OS termination
+004341c0	recovery/crt/streams.c	crt_buffer	C model	Single-threaded stream fixture, simulated descriptor services
+00434237	recovery/crt/descriptors.c	crt_fd_read	C model	Descriptor callback fixtures, single threaded, console branch untested
+004342ab	recovery/crt/services.c	crt_process_id	C model	Host getpid substitution checked against process ID
+004342b5	recovery/crt/streams.c	crt_flush	C model	Single-threaded stream fixture, simulated descriptor services
+0043439f	recovery/crt/descriptors.c	crt_fd_seek	C model	Descriptor callback fixtures, single threaded, console branch untested
+004343d9	recovery/crt/descriptors.c	crt_fd_close	C model	Descriptor callback fixtures, single threaded, console branch untested
+00434448	recovery/late/late.c	remove_path	tail jump	Direct tail call to runtime service. See recovery/late for callee.
+0043444e	recovery/crt/arena.c	crt_arena_take	C model	3000 x86 comparisons of arena bytes and returned offsets on mixed requests
+004344f6	recovery/crt/arena.c	crt_arena_release	C model	3000 x86 comparisons of arena bytes and returned offsets on mixed requests
+00434601	recovery/crt/arena.c	crt_arena_link	C model	Three x86 comparisons of address-ordered arena insertion
+00434675	recovery/crt/arena.c	crt_grow	C model	Arena growth fixtures with simulated reservation and preparation callbacks
+00434705	recovery/crt/arena.c	crt_prepare_grow	C model	Arena growth fixtures with simulated reservation and preparation callbacks
+00434716	recovery/crt/primitives.c	crt_heap_extent	C model	256 comparisons against original x86 on valid inputs
+00434760	recovery/crt/services.c	crt_retry_allocation	C model	Retail heap failure callback returns zero, fixture checked
+00434763	recovery/crt/descriptors.c	crt_fd_tell	C model	Descriptor callback fixtures, single threaded, console branch untested
+004347a0	recovery/crt/streams.c	crt_flush_all	C model	Single-threaded stream fixture, simulated descriptor services
+004347a5	recovery/crt/streams.c	crt_flush_mask	C model	Single-threaded stream fixture, simulated descriptor services
+004347e0	recovery/crt/services.c	crt_get_echo	C model	Descriptor service fixtures, caller provides OS hooks
+00434802	recovery/crt/descriptors.c	crt_fd_write	C model	Descriptor callback fixtures, single threaded, console branch untested
+004348a8	recovery/crt/format.c	crt_vformat	C model	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00434c47	recovery/crt/format.c	crt_output_spec	C model	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00434d85	recovery/crt/primitives.c	crt_format_flags	C model	256 comparisons against original x86 on valid inputs
+00434de4	recovery/crt/primitives.c	crt_narrow_length	C model	256 comparisons against original x86 on valid inputs
+00434e08	recovery/crt/primitives.c	crt_wide_length	C model	256 comparisons against original x86 on valid inputs
+00434e2b	recovery/crt/primitives.c	crt_hex	C model	256 comparisons against original x86 on valid inputs
+00434e89	recovery/crt/primitives.c	crt_fixed	C model	256 comparisons against original x86 on valid inputs
+00434f7e	recovery/crt/format.c	crt_float_text	C model	Host decimal formatting compared against x86 for 32 field-pair outputs using the game float format
+00434f85	recovery/crt/format.c	crt_render	C model	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+0043546e	recovery/crt/primitives.c	crt_upper	C model	256 comparisons against original x86 on valid inputs
+00435488	recovery/crt/services.c	crt_report	C model	Descriptor service fixtures, caller provides OS hooks
+004354b0	recovery/crt/primitives.c	crt_fill_bytes	C model	256 comparisons against original x86 on valid inputs
+004354e7	recovery/crt/primitives.c	crt_fill_words	C model	256 comparisons against original x86 on valid inputs
+00435553	recovery/crt/streams.c	crt_fflush	C model	Single-threaded stream fixture, simulated descriptor services
+00435564	recovery/crt/primitives.c	crt_stamp	C model	256 comparisons against original x86 on valid inputs
+00435572	recovery/crt/primitives.c	crt_elapsed	C model	256 comparisons against original x86 on valid inputs
+00435589	recovery/crt/services.c	crt_single_precision	C model	256 x86 comparisons of initialized control, status and tags, preserved upper word and returned EAX
+004355af	recovery/crt/primitives.c	crt_rotate_int	C model	256 comparisons against original x86 on valid inputs
+0043560c	models/models.c	matrix_transform	C model	Projected vertices and basis vectors compared
+00435669	recovery/crt/primitives.c	crt_rotate_float	C model	256 comparisons against original x86 on valid inputs
+004356be	models/raster.c	textured_span	C model	16.16 UV stepping including shading and destination mapping
+00435a03	display/display.c	copy_words	C model	3400 row copies exercised through the 240 to 200 mode in 17 successful presentations
+00435a19	recovery/crt/primitives.c	crt_copy_forward	C model	256 comparisons against original x86 on valid inputs
+00435a2f	recovery/crt/streams.c	crt_pushback	C model	Single-threaded stream fixture, simulated descriptor services
+00435aca	recovery/crt/streams.c	crt_next	C model	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ad1	recovery/crt/streams.c	crt_return	C model	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ad9	recovery/crt/format.c	crt_scan_dispatch	C model	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00435d20	recovery/crt/format.c	crt_input_spec	C model	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00435e15	recovery/crt/streams.c	crt_spaces	C model	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435e54	recovery/crt/streams.c	crt_chars	C model	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ee9	recovery/crt/streams.c	crt_token	C model	Scanner fixtures plus 512 game string scans against x86, native pointers
+0043600c	recovery/late/late.c	assign_scanned	C model	C state and callback model, see late README for limits
+0043606a	recovery/late/late.c	scan_class	C model	256 retail calls compared on selected inputs
+004360ad	recovery/late/late.c	scan_members	C model	C state and callback model, see late README for limits
+004361a7	recovery/late/late.c	scan_real	C model	C state and callback model, see late README for limits
+004364be	recovery/late/late.c	scan_integer	C model	C state and callback model, see late README for limits
+004366ae	recovery/late/late.c	hex_digit	C model	256 retail calls compared on selected inputs
+004366d5	recovery/late/late.c	scan_limited	C model	C state and callback model, see late README for limits
+004366fb	recovery/late/late.c	allocation_payload	C model	256 retail calls compared on selected inputs
+00436704	recovery/late/late.c	expand_in_place	C model	C state and callback model, see late README for limits
+0043673e	recovery/late/late.c	resize_chunk	C model	C state and callback model, see late README for limits
+004368dc	recovery/late/late.c	load_float_io	C model	C state and callback model, see late README for limits
+004368f7	recovery/late/late.c	save_environment	C model	C state and callback model, see late README for limits
+004368fc	recovery/late/late.c	restore_environment	C model	C state and callback model, see late README for limits
+00436900	recovery/late/late.c	install_fp	C model	C state and callback model, see late README for limits
+00436931	recovery/late/late.c	reset_fp	C model	C state and callback model, see late README for limits
+0043693b	recovery/late/late.c	probe_fp	C model	C state and callback model, see late README for limits
+00436985	recovery/abi/hooks.c	float_context_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+00436986	recovery/late/late.c	check_os_status	C model	C state and callback model, see late README for limits
+00436991	recovery/late/late.c	record_os_error	C model	C state and callback model, see late README for limits
+004369e2	recovery/late/late.c	record_last_error	C model	C state and callback model, see late README for limits
+004369f1	recovery/late/late.c	launch_runtime	C model	C state and callback model, see late README for limits
+00436ae2	recovery/late/late.c	configure_buffer	C model	C state and callback model, see late README for limits
+00436b5b	recovery/late/late.c	descriptors_full	C model	256 retail calls compared on selected inputs
+00436ba0	recovery/late/late.c	add_handle	C model	C state and callback model, see late README for limits
+00436c19	recovery/late/late.c	replace_handle	C model	C state and callback model, see late README for limits
+00436cb5	recovery/late/late.c	forget_handle	C model	C state and callback model, see late README for limits
+00436ce1	recovery/late/late.c	standard_handles	C model	C state and callback model, see late README for limits
+00436d18	recovery/late/late.c	increment_serial	C model	256 retail calls compared on selected inputs
+00436d2a	recovery/late/late.c	create_access	C model	256 retail calls compared on selected inputs
+00436d57	recovery/late/late.c	open_access	C model	256 retail calls compared on selected inputs
+00436d83	recovery/late/late.c	share_access	C model	256 retail calls compared on selected inputs
+00436db2	recovery/late/late.c	compare_folded	C model	256 retail calls compared on selected inputs
+00436df9	recovery/late/late.c	character_device	C model	C state and callback model, see late README for limits
+00436e3a	recovery/late/late.c	file_mode	C model	256 retail calls compared on selected inputs
+00436e8f	recovery/late/late.c	set_file_mode	C model	256 retail calls compared on selected inputs
+00436ea4	recovery/late/late.c	control_event	C model	C state and callback model, see late README for limits
+00436ec8	recovery/late/late.c	console_signal	C model	C state and callback model, see late README for limits
+00436efd	recovery/late/late.c	needs_console_handler	C model	C state and callback model, see late README for limits
+00436f3c	recovery/late/late.c	register_console_handler	C model	C state and callback model, see late README for limits
+00436f68	recovery/late/late.c	remove_console_handler	C model	C state and callback model, see late README for limits
+00436f9f	recovery/late/late.c	raise_abort	C model	C state and callback model, see late README for limits
+00436fa4	recovery/late/late.c	raise_runtime_signal	C model	C state and callback model, see late README for limits
+00436fdd	recovery/late/late.c	raise_floating	C model	C state and callback model, see late README for limits
+00437024	recovery/late/late.c	set_signal	C model	C state and callback model, see late README for limits
+00437109	recovery/late/late.c	reset_signals	C model	C state and callback model, see late README for limits
+00437136	recovery/abi/hooks.c	thread_exit_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+00437154	recovery/late/late.c	dispatch_exception	C model	C state and callback model, see late README for limits
+00437507	recovery/late/late.c	link_exception_frame	C model	C state and callback model, see late README for limits
+00437545	recovery/late/late.c	unlink_exception_frame	C model	C state and callback model, see late README for limits
+00437594	recovery/abi/hooks.c	runtime_cleanup_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+00437595	recovery/late/late.c	destroy_gate	C model	C state and callback model, see late README for limits
+004375c1	recovery/late/late.c	lock_table	C model	C state and callback model, see late README for limits
+004375cb	recovery/late/late.c	unlock_table	C model	C state and callback model, see late README for limits
+004375d5	recovery/late/late.c	lock_file	C model	C state and callback model, see late README for limits
+004375e2	recovery/late/late.c	unlock_file	C model	C state and callback model, see late README for limits
+004375f2	recovery/late/late.c	add_handle	C model	C state and callback model, see late README for limits
+004375f7	recovery/late/late.c	discard_file	C model	C state and callback model, see late README for limits
+00437613	recovery/late/late.c	lock_heap	C model	C state and callback model, see late README for limits
+0043761a	recovery/late/late.c	unlock_heap	C model	C state and callback model, see late README for limits
+00437624	recovery/late/late.c	lock_other	C model	C state and callback model, see late README for limits
+0043762b	recovery/late/late.c	unlock_other	C model	C state and callback model, see late README for limits
+00437635	recovery/late/late.c	lock_output	C model	C state and callback model, see late README for limits
+0043763c	recovery/late/late.c	unlock_output	C model	C state and callback model, see late README for limits
+00437643	recovery/late/late.c	lock_signal	C model	C state and callback model, see late README for limits
+00437648	recovery/late/late.c	enter_gate	C model	C state and callback model, see late README for limits
+004376a5	recovery/late/late.c	unlock_signal	C model	C state and callback model, see late README for limits
+004376aa	recovery/late/late.c	leave_gate	C model	C state and callback model, see late README for limits
+004376cf	recovery/late/late.c	get_thread	C model	C state and callback model, see late README for limits
+004376ef	recovery/late/late.c	initialize_thread	C model	C state and callback model, see late README for limits
+0043772e	recovery/late/late.c	allocate_tls	C model	C state and callback model, see late README for limits
+0043777a	recovery/late/late.c	attach_thread	C model	C state and callback model, see late README for limits
+004377c7	recovery/late/late.c	detach_thread	C model	C state and callback model, see late README for limits
+00437814	recovery/late/late.c	shutdown_tls	C model	C state and callback model, see late README for limits
+0043781e	recovery/late/late.c	free_tls	C model	C state and callback model, see late README for limits
+0043783e	recovery/late/late.c	enable_threading	C model	C state and callback model, see late README for limits
+00437957	recovery/late/late.c	disable_threading	C model	C state and callback model, see late README for limits
+004379c2	recovery/late/late.c	duplicate_command	C model	C state and callback model, see late README for limits
+00437a08	recovery/late/late.c	run_initializers	C model	C state and callback model, see late README for limits
+00437a53	recovery/late/late.c	run_finalizers	C model	C state and callback model, see late README for limits
+00437aa2	recovery/late/late.c	list_streams	C model	C state and callback model, see late README for limits
+00437b19	recovery/late/late.c	cleanup_streams	C model	C state and callback model, see late README for limits
+00437b25	recovery/late/late.c	close_extra_streams	C model	C state and callback model, see late README for limits
+00437b2a	recovery/late/late.c	close_streams	C model	C state and callback model, see late README for limits
+00437b82	recovery/late/late.c	remove_path	C model	C state and callback model, see late README for limits
+00437b9b	recovery/late/late.c	exchange_threshold	C model	C state and callback model, see late README for limits
+00437bbc	recovery/late/late.c	trim_arenas	C model	C state and callback model, see late README for limits
+00437bd0	recovery/late/late.c	release_arena	C model	C state and callback model, see late README for limits
+00437c2e	recovery/late/late.c	unlink_arena	C model	C state and callback model, see late README for limits
+00437c81	recovery/sysio/services.c	read_key	C model	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437d8c	recovery/sysio/services.c	read_console	C model	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437e02	recovery/sysio/services.c	write_console	C model	Repeat, scan code, console mode and output fixtures. Host supplies filtered events and OS calls
+00437e89	recovery/late/late.c	format_unsigned	C model	256 retail calls compared on selected inputs
+00437ed3	recovery/late/late.c	format_signed	C model	256 retail calls compared on selected inputs
+00437eee	recovery/late/late.c	missing_float	C model	C state and callback model, see late README for limits
+00437f25	recovery/late/late.c	format_unsigned	C model	256 retail calls compared on selected inputs
+00437f6f	recovery/late/late.c	format_signed	C model	256 retail calls compared on selected inputs
+00437f8a	recovery/late/late.c	upper_ascii	C model	256 retail calls compared on selected inputs
+00437f98	recovery/late/late.c	debug_report	C model	C state and callback model, see late README for limits
+00437faa	recovery/sysio/services.c	resume_report	C model	Post-INT3 return, stack adjustment and result verified
+00437fb2	recovery/sysio/services.c	resume_report	C model	Post-INT3 return, stack adjustment and result verified
+00437fbe	recovery/late/late.c	fatal_exit	C model	C state and callback model, see late README for limits
+00437ff5	recovery/late/late.c	report_fatal	C model	C state and callback model, see late README for limits
+00438012	runtime/runtime.c	narrow_double	C model	512 binary64 inputs compared as float bits
+0043805e	recovery/tail/tail.c	tail_format	C model	678 real printf conversion comparisons across eEfFgG
+00438148	runtime/runtime.c	trim_decimal	C model	512 formatting cases with trailing zeros and exponent suffix
+004381a7	recovery/tail/tail.c	tail_scan_double	C model	267 parsed binary64 outputs
+004381b5	recovery/abi/hooks.c	thread_data_hook	C model	Retail function is a single RET, no side effects. Name inferred.
+004381b6	recovery/tail/tail.c	tail_probe_fpu	C model	FPU model with infinity comparison and control word callbacks, AL only
+004381dd	runtime/runtime.c	reserve_thread_data	C model	512 offset and size comparisons
+004381f2	runtime/runtime.c	stack_available	C model	Three simulated stack limits with thread lookup stubbed
+00438221	runtime/runtime.c	reset_heap_block_size	C model	512 reset comparisons
+0043822c	recovery/late/late.c	abort_with_hook	C model	C state and callback model, see late README for limits
+00438232	recovery/late/late.c	abnormal_exit	C model	C state and callback model, see late README for limits
+00438244	runtime/runtime.c	control_fp	C model	Eight masked x87 control word updates
+00438297	runtime/runtime.c	console_key	C model	512 console event filters
+004382c3	runtime/runtime.c	open_console	C model	Four handle combinations with simulated Win32 calls
+0043832c	runtime/runtime.c	console_input	C model	Four handle combinations and trace
+00438337	runtime/runtime.c	console_output	C model	Four handle combinations and trace
+00438342	recovery/late/late.c	require_thread	C model	C state and callback model, see late README for limits
+00438379	recovery/late/late.c	register_thread	C model	C state and callback model, see late README for limits
+004383da	recovery/late/late.c	unregister_thread	C model	C state and callback model, see late README for limits
+00438424	recovery/late/late.c	free_thread_list	C model	C state and callback model, see late README for limits
+0043844d	runtime/runtime.c	allocate_zeroed	C model	Eight successful and failed allocations with simulated heap
+00438465	recovery/late/late.c	free_thread_list	C model	C state and callback model, see late README for limits
+0043846a	recovery/tail/tail.c	tail_set_hook	C model	256 global pointer assignments
+00438470	runtime/runtime.c	write_exponent	C model	512 exponent and width combinations
+00438513	runtime/runtime.c	write_decimal	C model	512 decimal point and precision combinations
+00438576	runtime/runtime.c	right_align	C model	512 alignment cases
+004385e7	recovery/tail/tail.c	tail_field	C model	Field layout through 678 printf calls, width limited to 255
+00438821	recovery/tail/tail.c	tail_strtod	C model	267 return values and end positions, Watcom range error via out parameter
+00438a14	recovery/late/late.c	default_thread_hook	C model	C state and callback model, see late README for limits
+00438a17	recovery/late/late.c	thread_start	C model	C state and callback model, see late README for limits
+00438a1e	recovery/late/late.c	thread_stop	C model	C state and callback model, see late README for limits
+00438a25	recovery/late/late.c	thread_init	C model	C state and callback model, see late README for limits
+00438a2c	recovery/late/late.c	swap_thread_hooks	C model	C state and callback model, see late README for limits
+00438a6b	runtime/runtime.c	special_number	C model	512 finite and nonfinite formatting cases
+00438afe	runtime/runtime.c	runtime_ln	C model	Natural log selector via 00438b49 on 256 positive inputs
+00438b00	runtime/runtime.c	runtime_log	C model	Three bases via stack wrappers on 256 positive inputs within two ULP
+00438b41	runtime/runtime.c	runtime_log2	C model	Binary log selector via 00438b61 on 256 positive inputs
+00438b45	runtime/runtime.c	runtime_log10	C model	Decimal log selector via 00438b55 on 256 positive inputs
+00438b49	runtime/runtime.c	runtime_ln	C model	256 positive arguments within two ULP
+00438b55	runtime/runtime.c	runtime_log10	C model	256 positive arguments within two ULP
+00438b61	runtime/runtime.c	runtime_log2	C model	256 positive arguments within two ULP
+00438b6d	runtime/runtime.c	runtime_floor	C model	256 positive and negative arguments within two ULP
+00438ba9	recovery/tail/tail.c	tail_scale_round	C model	256 rounded integers and digit corrections
+00438bea	runtime/runtime.c	scale_decimal	C model	256 power-of-ten scaling cases within one ULP
+00438d07	recovery/tail/tail.c	tail_digits	C model	Sign and decimal point through 678 printf calls
+00438ee4	runtime/runtime.c	split_double	C model	512 bitwise integer and fraction pairs
+00438f74	runtime/runtime.c	parse_digits	C model	512 unsigned decimal strings
+00438fbf	runtime/runtime.c	normalize_significand	C model	512 significands with initial exponent 1075
+00439010	recovery/tail/tail.c	tail_thread_entry	C model	Host model of TLS setup, stack bound, ready event and entry
+004390bc	recovery/tail/tail.c	tail_thread_create	C model	Host callbacks for TLS startup, stack sizing and named event handshake
+00439190	recovery/tail/tail.c	tail_thread_exit	C model	Exit hooks and TLS teardown through host callbacks
+004391ba	recovery/late/late.c	log_failure	C model	C state and callback model, see late README for limits
+004391f6	recovery/late/late.c	fraction_part	C model	256 retail calls compared on selected inputs
+00439210	recovery/late/late.c	digit_correction	C model	256 retail calls compared on selected inputs
+0043924a	recovery/late/late.c	round_unsigned	C model	256 retail calls compared on selected inputs
+004392b5	recovery/late/late.c	fixed_digits	C model	256 retail calls compared on selected inputs
+0043931f	recovery/tail/tail.c	tail_thresholds	C model	Embedded decimal threshold table, all 22 values verified
+004393d4	recovery/tail/tail.c	tail_table_address	C model	POP EDI model returning the inline table pointer, exercised through 0043931f
+004393d8	recovery/late/late.c	adjusted_divide	C model	Arithmetic or exception model, excludes x87 state and traps
+004394ef	division/division.c	divide_registers	C model	64 selectors, finite nonzero normals, eight stack rotations. Invalid selectors report INT 6.
+0043998b	recovery/late/late.c	adjusted_divide	C model	Arithmetic or exception model, excludes x87 state and traps
+0043999e	recovery/late/late.c	reverse_divide	C model	Arithmetic or exception model, excludes x87 state and traps
+004399b1	recovery/late/late.c	reverse_divide	C model	Arithmetic or exception model, excludes x87 state and traps
+004399c4	recovery/late/late.c	divide_float	C model	Arithmetic or exception model, excludes x87 state and traps
+00439a10	recovery/late/late.c	divide_double	C model	Arithmetic or exception model, excludes x87 state and traps
+00439a5c	recovery/late/late.c	reverse_float	C model	Arithmetic or exception model, excludes x87 state and traps
+00439aa8	recovery/late/late.c	reverse_double	C model	Arithmetic or exception model, excludes x87 state and traps
+00439af4	recovery/late/late.c	extract_exponent	C model	256 retail calls compared on selected inputs
+00439b63	recovery/late/late.c	unary_failure	C model	Arithmetic or exception model, excludes x87 state and traps
+00439b6d	recovery/late/late.c	math_failure	C model	Arithmetic or exception model, excludes x87 state and traps
+00439c48	recovery/late/late.c	detect_divide_bug	C model	Arithmetic or exception model, excludes x87 state and traps
+00439c9d	recovery/late/late.c	install_handler	C model	C state and callback model, see late README for limits
+00439ca3	recovery/tail/tail.c	tail_math_message	C model	Error text labels and output ordering
+00439ceb	recovery/late/late.c	dispatch_failure	C model	C state and callback model, see late README for limits
+00439d1a	recovery/late/late.c	default_handler	C model	256 retail calls compared on selected inputs
+00439d1f	recovery/late/late.c	standard_stream	C model	256 retail calls compared on selected inputs
+00439d3e	recovery/tail/tail.c	tail_write	C model	Stream lock, buffer transition, character writes and flush via callbacks
+00439dcb	recovery/late/late.c	default_handler	C model	256 retail calls compared on selected inputs

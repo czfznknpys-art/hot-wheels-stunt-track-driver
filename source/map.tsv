@@ -1,0 +1,34 @@
+address	module	routine	evidence
+00410011	jam	decode	Reference runs verified on 1523 frames
+0041009f	jam	decode	History runs verified on 16738 frames
+00410129	video	clip_copy	512 clipping tests with a 128 byte pitch
+004103dc	video	clip_copy	512 tests using the second viewport
+00410f8c	video	copy_rows	512 contiguous source cases
+00410fc4	video	copy_rows	512 strided source cases
+0041338c	jam	jam_open	Header and two buffers only. Host owns file and allocation
+00413468	jam	jam_read	Rewind behavior on WIN.JAM only
+00413480	jam	jam_read	2066 alternating frame reads
+0041361c	jam	jam_read	16195 indexed frame reads
+00413874	jam	jam_read	16195 frame offset seeks. Metadata-first seek paths untested
+00413aec	video	movie_due	Frame counter arithmetic only
+00413b60	video	movie_due	Clock logic only
+00413d44	video	movie_due	20 Hz clock only
+00413f88	jam	jam_set_reservation	Caller setup modeled with the mask routine
+00416034	video	palette_entries	Conversion only. Vertical blank and palette upload excluded
+00416088	video	palette_entries	512 palette conversions before DirectDraw
+004160cc	video	expand_rows	512 row expansions before presentation
+0041a920	menu	select_sound	36 track and resource mode cases
+0041d21c	loop	game_loop	256 scripted runs with callbacks
+0041e100	times	times_default	128 seeds plus reset_times in persistence/persistence.c
+0041e180	times	times_unpack	480 byte format plus load_times in persistence/persistence.c
+0041e1bc	times	times_pack	480 byte format plus save_times in persistence/persistence.c
+0041e270	times	times_insert	Ranking and placement flags
+0041e3b0	times	times_shift	Shift positions 0 to 4
+0041e5cc	input	update_menu_input	4096 state checks with external calls replaced
+004214a0	menu	draw_menu_objects	512 draw lists. Sprite rendering excluded
+00428cd4	input	take_motion	Both axes in input checks
+00432020	jam	jam_set_reservation	Mask setup inferred from x86
+00432070	jam	jam_clear_mask	Mask reset only
+0043208c	jam	jam_mask_range	Exclusive end. Setup inferred from x86
+004320ac	jam	load_lookup	16 row table state compared after indexed frames
+00433ae8	times	random15	Watcom arithmetic with explicit seed. Also 3064 RNG steps in stream/live.c

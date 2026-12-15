@@ -1,0 +1,13 @@
+name: Portable C build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -j2 core models replay CC=${{ matrix.compiler }} CFLAGS="-Werror -pedantic"

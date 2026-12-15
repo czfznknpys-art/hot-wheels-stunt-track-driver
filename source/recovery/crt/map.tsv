@@ -1,0 +1,75 @@
+address	listing_name	module	routine	evidence
+00433858	FUN_00433858	recovery/crt/services	crt_save_page	4096-byte temp file round trip with bounded load and explicit buffer
+00433870	FUN_00433870	recovery/crt/services	crt_load_page	4096-byte temp file round trip with bounded load and explicit buffer
+004338a7	FUN_004338a7	recovery/crt/descriptors	crt_normal_exit	Callback order and exit code fixture, no OS termination
+004338bf	FUN_004338bf	recovery/crt/descriptors	crt_quick_exit	Callback order and exit code fixture, no OS termination
+004338e4	FUN_004338e4	recovery/crt/streams	crt_file_get	Scanner fixtures plus 512 game string scans against x86, native pointers
+00433900	FUN_00433900	recovery/crt/streams	crt_file_unget	Scanner fixtures plus 512 game string scans against x86, native pointers
+00433908	FUN_00433908	recovery/crt/format	crt_vscan	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00433945	FUN_00433945	recovery/crt/format	crt_scan	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+004339b4	FUN_004339b4	recovery/crt/descriptors	crt_resize	Simulated heap expansion failure, rollback, copy and release
+00433a2e	FUN_00433a2e	recovery/crt/descriptors	crt_store_char	Byte count fixture plus 1056 formatted output comparisons against x86
+00433a41	FUN_00433a41	recovery/crt/format	crt_format	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00433b1c	FUN_00433b1c	recovery/crt/primitives	crt_truncate	Truncation semantics only, signed fixture, no control word side effects
+00433b3a	FUN_00433b3a	recovery/crt/services	crt_change_dir	Descriptor service fixtures, caller provides OS hooks
+00433b54	entry	recovery/crt/services	crt_entry	Simulated runtime hooks and thread storage, no Windows startup
+00433bd2	FUN_00433bd2	recovery/crt/primitives	crt_move	256 comparisons against original x86 on valid inputs
+00433c1f	FUN_00433c1f	recovery/crt/streams	crt_read_line	Single-threaded stream fixture, simulated descriptor services
+00433c9a	FUN_00433c9a	recovery/crt/services	crt_setbuf	Buffer mode fixtures with and without a supplied buffer
+00433cfd	FUN_00433cfd	recovery/crt/services	crt_open_default	Descriptor service fixtures, caller provides OS hooks
+00433d21	FUN_00433d21	recovery/crt/descriptors	crt_open_shared	2048 x86 comparisons of access, sharing, dispositions, retry, console and mode flags using simulated services
+00433ed8	FUN_00433ed8	recovery/crt/streams	crt_acquire	Single-threaded stream fixture, simulated descriptor services
+00433f90	FUN_00433f90	recovery/crt/streams	crt_recycle	Single-threaded stream fixture, simulated descriptor services
+00433fc9	FUN_00433fc9	recovery/crt/streams	crt_dispose	Single-threaded stream fixture, simulated descriptor services
+00433fe7	FUN_00433fe7	recovery/crt/streams	crt_terminal	Single-threaded stream fixture, simulated descriptor services
+00434018	FUN_00434018	recovery/crt/services	crt_thread_field	Simulated runtime hooks and thread storage, no Windows startup
+00434024	FUN_00434024	recovery/crt/services	crt_thread	Simulated runtime hooks and thread storage, no Windows startup
+00434034	FUN_00434034	recovery/crt/descriptors	crt_startup	512 x86 startup comparisons of executable, arguments, version and thread failure using simulated services
+0043415b	FUN_0043415b	recovery/crt/services	crt_init_process	Simulated runtime hooks and thread storage, no Windows startup
+004341a1	FUN_004341a1	recovery/crt/descriptors	crt_exit_process	Callback order and exit code fixture, no OS termination
+004341c0	FUN_004341c0	recovery/crt/streams	crt_buffer	Single-threaded stream fixture, simulated descriptor services
+00434237	FUN_00434237	recovery/crt/descriptors	crt_fd_read	Descriptor callback fixtures, single threaded, console branch untested
+004342ab	FUN_004342ab	recovery/crt/services	crt_process_id	Host getpid substitution checked against process ID
+004342b5	FUN_004342b5	recovery/crt/streams	crt_flush	Single-threaded stream fixture, simulated descriptor services
+0043439f	FUN_0043439f	recovery/crt/descriptors	crt_fd_seek	Descriptor callback fixtures, single threaded, console branch untested
+004343d9	FUN_004343d9	recovery/crt/descriptors	crt_fd_close	Descriptor callback fixtures, single threaded, console branch untested
+0043444e	FUN_0043444e	recovery/crt/arena	crt_arena_take	3000 x86 comparisons of arena bytes and returned offsets on mixed requests
+004344f6	FUN_004344f6	recovery/crt/arena	crt_arena_release	3000 x86 comparisons of arena bytes and returned offsets on mixed requests
+00434601	FUN_00434601	recovery/crt/arena	crt_arena_link	Three x86 comparisons of address-ordered arena insertion
+00434675	FUN_00434675	recovery/crt/arena	crt_grow	Arena growth fixtures with simulated reservation and preparation callbacks
+00434705	FUN_00434705	recovery/crt/arena	crt_prepare_grow	Arena growth fixtures with simulated reservation and preparation callbacks
+00434716	FUN_00434716	recovery/crt/primitives	crt_heap_extent	256 comparisons against original x86 on valid inputs
+00434760	FUN_00434760	recovery/crt/services	crt_retry_allocation	Retail heap failure callback returns zero, fixture checked
+00434763	FUN_00434763	recovery/crt/descriptors	crt_fd_tell	Descriptor callback fixtures, single threaded, console branch untested
+004347a0	FUN_004347a0	recovery/crt/streams	crt_flush_all	Single-threaded stream fixture, simulated descriptor services
+004347a5	FUN_004347a5	recovery/crt/streams	crt_flush_mask	Single-threaded stream fixture, simulated descriptor services
+004347e0	FUN_004347e0	recovery/crt/services	crt_get_echo	Descriptor service fixtures, caller provides OS hooks
+00434802	FUN_00434802	recovery/crt/descriptors	crt_fd_write	Descriptor callback fixtures, single threaded, console branch untested
+004348a8	FUN_004348a8	recovery/crt/format	crt_vformat	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00434c47	FUN_00434c47	recovery/crt/format	crt_output_spec	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+00434d85	FUN_00434d85	recovery/crt/primitives	crt_format_flags	256 comparisons against original x86 on valid inputs
+00434de4	FUN_00434de4	recovery/crt/primitives	crt_narrow_length	256 comparisons against original x86 on valid inputs
+00434e08	FUN_00434e08	recovery/crt/primitives	crt_wide_length	256 comparisons against original x86 on valid inputs
+00434e2b	FUN_00434e2b	recovery/crt/primitives	crt_hex	256 comparisons against original x86 on valid inputs
+00434e89	FUN_00434e89	recovery/crt/primitives	crt_fixed	256 comparisons against original x86 on valid inputs
+00434f7e	FUN_00434f7e	recovery/crt/format	crt_float_text	Host decimal formatting compared against x86 for 32 field-pair outputs using the game float format
+00434f85	FUN_00434f85	recovery/crt/format	crt_render	1056 x86 format comparisons over 33 game literals and 128 wide string cases, native arguments
+0043546e	FUN_0043546e	recovery/crt/primitives	crt_upper	256 comparisons against original x86 on valid inputs
+00435488	FUN_00435488	recovery/crt/services	crt_report	Descriptor service fixtures, caller provides OS hooks
+004354b0	FUN_004354b0	recovery/crt/primitives	crt_fill_bytes	256 comparisons against original x86 on valid inputs
+004354e7	FUN_004354e7	recovery/crt/primitives	crt_fill_words	256 comparisons against original x86 on valid inputs
+00435553	FUN_00435553	recovery/crt/streams	crt_fflush	Single-threaded stream fixture, simulated descriptor services
+00435564	FUN_00435564	recovery/crt/primitives	crt_stamp	256 comparisons against original x86 on valid inputs
+00435572	FUN_00435572	recovery/crt/primitives	crt_elapsed	256 comparisons against original x86 on valid inputs
+00435589	FUN_00435589	recovery/crt/services	crt_single_precision	256 x86 comparisons of initialized control, status and tags, preserved upper word and returned EAX
+004355af	FUN_004355af	recovery/crt/primitives	crt_rotate_int	256 comparisons against original x86 on valid inputs
+00435669	FUN_00435669	recovery/crt/primitives	crt_rotate_float	256 comparisons against original x86 on valid inputs
+00435a19	FUN_00435a19	recovery/crt/primitives	crt_copy_forward	256 comparisons against original x86 on valid inputs
+00435a2f	FUN_00435a2f	recovery/crt/streams	crt_pushback	Single-threaded stream fixture, simulated descriptor services
+00435aca	FUN_00435aca	recovery/crt/streams	crt_next	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ad1	FUN_00435ad1	recovery/crt/streams	crt_return	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ad9	FUN_00435ad9	recovery/crt/format	crt_scan_dispatch	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00435d20	FUN_00435d20	recovery/crt/format	crt_input_spec	512 x86 scans across both game format addresses including stream state and EOF, number and set callbacks external
+00435e15	FUN_00435e15	recovery/crt/streams	crt_spaces	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435e54	FUN_00435e54	recovery/crt/streams	crt_chars	Scanner fixtures plus 512 game string scans against x86, native pointers
+00435ee9	FUN_00435ee9	recovery/crt/streams	crt_token	Scanner fixtures plus 512 game string scans against x86, native pointers

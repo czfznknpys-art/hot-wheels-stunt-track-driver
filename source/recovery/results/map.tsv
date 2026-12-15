@@ -1,0 +1,35 @@
+address	listing_name	module	routine	evidence
+004205ec	FUN_004205ec	recovery/results/results	vehicle_meters	x86 three x87-scaled meter sprite traces
+00420758	FUN_00420758	recovery/results/results	result_backdrop	x86 PCX selection, release, copy and failure traces with path, decode and alert services
+00420acc	FUN_00420acc	recovery/results/results	vehicle_preview	x86 mask selection, model choice and angle progression, 3D setup grouped into renderer callbacks
+00420da4	FUN_00420da4	recovery/results/results	selection_badges	x86 selected frame and image calls with dimensions supplied by image service
+00421098	FUN_00421098	recovery/results/results	result_wheels	x86 visible and hidden wheel blit traces with selected bank
+004215d8	FUN_004215d8	recovery/results/results	piece_load	x86 cached and uncached pieces.asp service calls
+0042162c	FUN_0042162c	recovery/results/results	piece_editor	x86 editor placement and draw sequence with pick and place callbacks
+004217d0	FUN_004217d0	recovery/results/results	result_panels	x86 three-panel blit trace with caller-selected destination
+00421844	FUN_00421844	recovery/results/results	result_controls	x86 control blit trace with decoded page objects
+00421b40	FUN_00421b40	recovery/results/results	piece_draw	x86 forward and reverse valid piece placements
+00421dd0	FUN_00421dd0	recovery/results/results	piece_rect	x86 framebuffer comparison for valid fill and outline coordinates
+00421f30	FUN_00421f30	recovery/results/results	result_records	x86 twelve glyph calls for three selected course records
+00422278	FUN_00422278	recovery/results/results	result_page	x86 mode and timing transitions with trick and crash subphase callbacks
+004224c8	FUN_004224c8	recovery/results/results	result_awards	x86 award cap, present, cue and service traces with synthetic timer
+00422570	FUN_00422570	recovery/results/results	trick_row	x86 score scaling, timer flags and sprite calls
+00422648	FUN_00422648	recovery/results/results	trick_count	x86 explicit count, timer flags and sprite calls, excludes incidental register return
+0042271c	FUN_0042271c	recovery/results/results	trick_phase	x86 reveal timing, layered sprites and audio events with label service
+00422ee4	FUN_00422ee4	recovery/results/results	result_fireworks	x86 input, timeout and effect control with spawn and update callbacks
+00423048	FUN_00423048	recovery/results/results	rocket_spawn	x86 deterministic clock and RNG, byte compared particle records
+0042327c	FUN_0042327c	recovery/results/results	rocket_update	x86 all four particle states, framebuffer and list bytes at 30 fps
+00423660	FUN_00423660	recovery/results/results	rocket_burst	x86 deterministic burst list with caller-provided storage
+00423814	FUN_00423814	recovery/results/results	particle_plot	x86 640x480 framebuffer and 40-byte particle array comparison
+004238b8	FUN_004238b8	recovery/results/results	trick_icon	x86 animation column and frame blit calls
+004238fc	FUN_004238fc	recovery/results/results	crash_icons	x86 stacked rows and alternating frame calls
+004239cc	FUN_004239cc	recovery/results/results	crash_phase	x86 icon and audio reveal with score phase callback
+00423e4c	FUN_00423e4c	recovery/results/results	result_minutes	x86 minute and offset separator sprite calls
+00423ea4	FUN_00423ea4	recovery/results/results	result_seconds	x86 two-digit offset bank sprite calls
+00423f20	FUN_00423f20	recovery/results/results	result_count	x86 two and three digit layout calls
+00424024	FUN_00424024	recovery/results/results	small_minutes	x86 small minute and separator calls
+00424074	FUN_00424074	recovery/results/results	small_seconds	x86 small seconds sprite calls
+004240e0	FUN_004240e0	recovery/results/results	result_sprite	x86 caller-selected sprite bank and index
+00425854	FUN_00425854	recovery/results/results	cycle_display	x86 all four low and crop flag combinations
+00425bbc	FUN_00425bbc	recovery/results/results	clear_page	x86 null and non-null clear calls with fill service and sentinel
+00429460	FUN_00429460	recovery/results/results	result_approach	x86 step-limited coordinate return in normal game range

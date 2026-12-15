@@ -1,0 +1,7 @@
+HOUS 2895 steps 13 RGB and state captures matched
+TOYS 1969 steps 9 RGB and state captures matched
+ATRI 2158 steps 10 RGB and state captures matched
+ATIC 2333 steps 11 RGB and state captures matched
+SAND 3090 steps 14 RGB and state captures matched
+BASE 2024 steps 10 RGB and state captures matched
+WIRE 3109 steps 14 RGB and state captures matched

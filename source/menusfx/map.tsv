@@ -1,0 +1,19 @@
+address	module	routine	evidence
+00426098	menusfx	start_victory_audio	72 cue and clock traces
+004260b0	menusfx	restore_menu_audio	72 selection, reset and audio service traces
+004262a8	menusfx	draw_preview	72 ordered service traces with phase and angle comparisons
+00426534	menusfx	spawn_particle	216 allocations with scripted random values and full record checks
+00426620	menusfx	move_particles	72 arrays across all motion phases
+004266b0	menusfx	draw_particles	72 sprite, sound and frame reset cases
+0042676c	menusfx	release_menu_devices	72 ordered release callback pairs
+00426778	menusfx	menu_message	72 message box traces with signed decimal formatting
+004267d4	menusfx	menu_fatal	72 message box and termination traces
+00426838	menusfx	cursor_forward	72 forward index and cursor traces
+004268d0	menusfx	cursor_back	72 backward index and cursor traces
+00426958	menusfx	bind_preview	144 initial and repeated palette and viewport binding traces
+004269c4	menusfx	copy_preview_colors	72 page palette comparisons
+00426a90	menusfx	load_preview	72 vehicle load, position and rotation traces
+00426b00	menusfx	load_menu_font	72 installed font comparisons across all glyphs
+00426b64	menusfx	create_menu_font	72 returned font comparisons across all glyphs
+00426bc4	menusfx	draw_menu_text	72 complete framebuffer comparisons
+00426c24	menusfx	draw_menu_glyph	72 clipped framebuffer comparisons with padded stride

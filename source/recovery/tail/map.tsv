@@ -1,0 +1,16 @@
+address	listing_name	module	routine	evidence
+0043805e	FUN_0043805e	recovery/tail/tail	tail_format	678 real printf conversion comparisons across eEfFgG
+004381a7	FUN_004381a7	recovery/tail/tail	tail_scan_double	267 parsed binary64 outputs
+004381b6	FUN_004381b6	recovery/tail/tail	tail_probe_fpu	FPU model with infinity comparison and control word callbacks, AL only
+0043846a	FUN_0043846a	recovery/tail/tail	tail_set_hook	256 global pointer assignments
+004385e7	FUN_004385e7	recovery/tail/tail	tail_field	Field layout through 678 printf calls, width limited to 255
+00438821	FUN_00438821	recovery/tail/tail	tail_strtod	267 return values and end positions, Watcom range error via out parameter
+00438ba9	FUN_00438ba9	recovery/tail/tail	tail_scale_round	256 rounded integers and digit corrections
+00438d07	FUN_00438d07	recovery/tail/tail	tail_digits	Sign and decimal point through 678 printf calls
+00439010	FUN_00439010	recovery/tail/tail	tail_thread_entry	Host model of TLS setup, stack bound, ready event and entry
+004390bc	FUN_004390bc	recovery/tail/tail	tail_thread_create	Host callbacks for TLS startup, stack sizing and named event handshake
+00439190	FUN_00439190	recovery/tail/tail	tail_thread_exit	Exit hooks and TLS teardown through host callbacks
+0043931f	load_table_address_in_edi	recovery/tail/tail	tail_thresholds	Embedded decimal threshold table, all 22 values verified
+004393d4	FUN_004393d4	recovery/tail/tail	tail_table_address	POP EDI model returning the inline table pointer, exercised through 0043931f
+00439ca3	FUN_00439ca3	recovery/tail/tail	tail_math_message	Error text labels and output ordering
+00439d3e	FUN_00439d3e	recovery/tail/tail	tail_write	Stream lock, buffer transition, character writes and flush via callbacks

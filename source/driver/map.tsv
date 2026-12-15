@@ -1,0 +1,5 @@
+address	module	routine	evidence
+0042974c	driver	driver_run	96 complete scripted runs against x86 including custom pieces, timing, service traces and results
+00418e8c	driver/camera	camera_height	512 x86 comparisons including launch lock, shadow offset, wobble, speed smoothing and low-resolution depth
+0041929c	driver/camera	camera_frame	512 complete x86 frame calls and 5418 service events including crashes, shading, HUD, timing and cursor with renderer callbacks
+0041a0cc	driver/camera	camera_viewport	30 full buffer comparisons against x86 for half-width, normal and doubled viewports, 60 additional bounds checks

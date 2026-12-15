@@ -1,0 +1,2 @@
+address	module	routine	evidence
+004394ef	division	divide_registers	64 selectors, 8 rotations. 3108 binary80 comparisons using divide_registers80, plus 512 native/lift comparisons. Reserved selectors report INT 6.

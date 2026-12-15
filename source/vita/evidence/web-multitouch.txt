@@ -1,0 +1,6 @@
+title [1, 'title', '3', None]
+tracks [16, 'tracks', '0', 'running']
+cars [31, 'cars', '2', 'running']
+go [90, 'drive', '0', 'running']
+['drive', 160, ['z', 'front', '-front', 'back', '-z', 'x', '-x', '-back', 'z', 'front', '-front', 'back'], 0]
+Manual pause, resume and pagehide passed

@@ -1,0 +1,45 @@
+address	module	routine	evidence
+0042f344	models	textured_draw	Callback adapter inferred. Same triangle and quad dispatch as scene_draw
+0042f364	models	solid_draw	Solid triangle dispatch plus 192 solid quad splits and framebuffers compared
+0042f404	models	polygon_push	Queue bytes compared for 19675 entries. 40 animated face and queue comparisons
+0042f644	models	scene_sort	Depth buckets tested via draw order
+0042f6bc	models	scene_draw	19675 raster callbacks compared. Pixel output excluded
+0042f7d0	models	instances_clear	All ten records compared
+0042f894	models	instance_add	32 initial records via scene comparisons
+0042f998	models	instance_reset	Record compared
+0042fa58	models	instance_model	Record compared
+0042fa64	models	instance_rate	Record compared
+0042fac4	models	instance_angles	Record compared
+0042fb00	models	instance_set_angles	96 passes
+0042fb18	models	instance_pitch	Record compared
+0042fb24	models	instance_group	Record compared
+0042fb30	models	instance_yaw	Record compared
+0042fb3c	models	instance_roll	Record compared
+0042fb48	models	instance_position	Record compared
+0042fbac	models	instance_offset	Record compared
+0042fc10	models	instance_scale	Record compared
+0042fc1c	models	instance_shade	96 passes
+0042fc3c	models	instance_light	96 passes
+0042fc5c	models	instance_mode	96 passes
+0042fc70	models	scene_clear	96 passes
+0042fc7c	models	scene_render	96 projected scenes across 32 models. Optional shared vertices inferred
+004303e0	models	axis_rotation	Three rotations per scene
+00430578	models	vector_scale	Equivalent inline scene scaling compared
+004305c0	models	matrix_product	Two products per scene
+00430638	models	matrix_append	In-place multiplication via scene path
+00430644	models	matrix_copy	Compared via projected vertices
+00430684	models	scene_focal	Projection tested at 300
+0043068c	models	project	Projected geometry compared for all 32 models
+004307fc	models	model_load	All 32 disc models and texture bindings compared. Optional SHR inferred
+00430b34	models	model_release	Via bank reset. Host owns allocations
+00430be0	models	models_clear	32 bank resets
+00430bf8	models	model_geometry	All 32 geometry buffers compared
+00430c00	models	model_shared	Null on all 32 models
+00430c08	models	model_palette	All 32 palettes compared
+00430c10	models	model_pixels	All 32 textures compared
+00430c18	models	model_bytes	All 32 lengths compared
+0043560c	models	matrix_transform	Projected vertices and basis vectors compared
+0042dfd8	models/raster	triangle	Textured scene and clipped synthetic triangles
+0042eb98	models/raster	triangle	Solid triangles with and without palette remapping
+00432ccc	models/raster	quad	192 synthetic axis aligned and slanted quad comparisons
+004356be	models/raster	textured_span	16.16 UV stepping including shading and destination mapping

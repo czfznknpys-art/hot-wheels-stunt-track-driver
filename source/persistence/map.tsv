@@ -1,0 +1,7 @@
+address	module	routine	evidence
+0041e1f8	persistence/persistence	save_switches	12 writes matching x86 including the disc ONOFF.DAT
+0041e234	persistence/persistence	load_switches	48 x86 reads including short and missing files
+0041eb8c	persistence/persistence	save_tracks	12 selected scene block writes using synthetic track data
+0041ebdc	persistence/persistence	load_tracks	48 x86 reads from simulated track blocks
+0041fbd0	persistence/persistence	save_wheel	12 writes matching x86 including the disc WHEEL.DAT
+0041fc0c	persistence/persistence	load_wheel	48 x86 reads including short and missing files
