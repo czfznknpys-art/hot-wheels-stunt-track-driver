@@ -20,6 +20,7 @@ static struct {
     FILE *file;
     Jam jam;
     unsigned next;
+    int intro;
     uint8_t pixels[2 * FILM_WIDTH * FILM_HEIGHT];
     uint8_t packet[PACKET_CAPACITY];
 } film;
@@ -112,6 +113,7 @@ int film_begin(const char *base)
         return 0;
     }
     film.next = 0;
+    film.intro = !strcmp(base,"INTRO");
     return 1;
 }
 
@@ -163,7 +165,9 @@ int film_draw(unsigned tick, uint32_t *wide)
         uint32_t line[960];
         int last=-1;
         for(int y=0;y<544;y++){
-            int sy=y*15/34;
+            /* INTRO.JAM uses rows 20 through 215. Keep the whole
+               horizontal image and leave the WIN movie unchanged. */
+            int sy=film.intro?20+y*196/544:y*15/34;
             if(sy!=last){
                 for(int x=0;x<320;x++){
                     uint32_t c=colors[src[sy*320+x]];

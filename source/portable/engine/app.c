@@ -448,7 +448,11 @@ int app_tick(App *a,unsigned held,unsigned pressed,uint32_t *screen) {
         show_result(a);
         if(status<0)warn("OUTRO READ FAILED");
     }
-    if(playing_movie && WIDE && !message_ticks){
+    int full_movie=WIDE;
+#if defined(__vita__) || defined(TEST_VITA_MENU)
+    if(a->page==INTRO)full_movie=1;
+#endif
+    if(playing_movie && full_movie && !message_ticks){
         if(film_draw(a->tick,screen)){a->tick++;return 1;}
         if(a->page==INTRO)title(a);
         else {film_end();playing_movie=0;soundtrack();}

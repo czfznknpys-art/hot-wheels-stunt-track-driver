@@ -127,3 +127,13 @@ earns Platinum on load. The original profile has no per-track medal history,
 so other progress starts with this build. The game alternates between
 `SAVES/TROPHY0.VIT` and `SAVES/TROPHY1.VIT` locally. These trophies do not sync
 to PSN. Back up both files with your game saves.
+
+## Settings and controls
+
+Press Start for Settings or Select for Controls, including during a race.
+Switch tabs with Start and Select or L and R. Cross saves and Circle cancels.
+The intro fills 960 × 544 in both display modes. The display setting applies
+again when the title screen appears.
+
+Hold L and press Start to pause or resume a race, or to save and race in the
+track editor. The top-center pause area and editor action bar still work.

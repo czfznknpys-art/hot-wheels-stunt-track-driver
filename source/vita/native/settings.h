@@ -1,3 +1,4 @@
+#include <string.h>
 #include <stdio.h>
 #include "viewport.h"
 #include "difficulty.h"
@@ -46,8 +47,18 @@ static unsigned driving_keys(unsigned raw){
     return keys;
 }
 
+/* Read physical shortcuts before touch adds synthetic START actions. */
+static unsigned settings_shortcut(unsigned pressed,int left_trigger,enum Page page){
+    if((pressed&UI_START) && left_trigger && !editing &&
+       (page==DRIVING || page==PAUSED || page==EDITOR))return 0;
+    if(pressed&UI_START)return UI_L;
+    if(pressed&UI_SELECT)return UI_R;
+    return 0;
+}
+
 static void settings_input(unsigned hit){
     if(!editing){
+        row=(hit&UI_R)?BUTTON_ROW:0;
         editing=1;
         failed=0;
         edit=config;
@@ -113,8 +124,8 @@ static void settings_draw(uint32_t *dst){
     unsigned end=first?TOTAL_ROWS:BUTTON_ROW;
     const unsigned gold=0xff26e9ff,white=0xffffffff;
     for(int i=0;i<640*480;i++)canvas[i]=0xff261708;
-    text_at("L   OPTIONS",160,24,3,first?white:gold);
-    text_at("R   BUTTONS",480,24,3,first?gold:white);
+    text_at("L   SETTINGS",160,24,3,first?white:gold);
+    text_at("R   CONTROLS",480,24,3,first?gold:white);
     for(unsigned i=first;i<end;i++){
         int y=SET_TOP+SET_STEP/2+SET_STEP*(i-first);
         if(row==i)for(int j=(y-14)*640+40;j<(y+14)*640+40;j+=640)

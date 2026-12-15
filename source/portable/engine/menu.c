@@ -66,17 +66,12 @@ static void title(const App *a)
     for(int row=0;row<3;row++){
         int id=title_order[3+row],chosen=a->choice==id;
         int y=SETTINGS_Y+row*TITLE_STEP;
-        rect(SETTINGS_X,y,SETTINGS_W,SETTINGS_H,chosen?RED:NAVY);
-        rect(SETTINGS_X,y+SETTINGS_H-2,SETTINGS_W,2,chosen?GOLD:RED);
         label(options[id],SETTINGS_X+SETTINGS_W/2,y+SETTINGS_H/2,chosen);
     }
-    rect(189,395,180,28,NAVY);
-    rect(189,395,180,2,GOLD);
-    text_at(options[a->choice],279,410,2,GOLD);
-    ribbon("GRAND PRIX",547,168,71,a->choice==1);
-    ribbon("BUILD A TRACK",540,330,85,a->choice==2);
-    ribbon("PRACTICE",533,461,61,a->choice==0);
-    label("TAP OR PRESS X",279,443,0);
+    label("GRAND PRIX",547,188,a->choice==1);
+    label("BUILD A TRACK",546,334,a->choice==2);
+    label("PRACTICE",541,463,a->choice==0);
+    if(a->choice==4)label("EXIT",143,451,1);
 #else
     if (touch_layout()) {
         rect(1,409,87,58,NAVY);

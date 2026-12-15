@@ -1,3 +1,11 @@
+# Vita 0.0.5 alpha
+
+[Download VPK](STUNT-v0.0.5-alpha.vpk?raw=true) · [Controls](../source/vita/README.md#settings-and-controls)
+
+VitaShell version 01.05. The intro fills the display, and the title menu uses the desktop lettering. Start opens Settings and Select opens Controls. Back up saves before updating.
+
+SHA-256 `c6f41100d3c79f184b9b95ef924088b57b4e305706765142622c23d00891f71d`
+
 # Desktop 0.0.4 alpha
 
 [Windows x64 download](STUNT-Windows-x64-v0.0.4-alpha.zip?raw=true) · [Mac install instructions](../source/mac/README.md#install-the-mac-application)
@@ -7,7 +15,7 @@ Click the trophy cup for Grand Prix, track pieces for the editor, or flags
 for Practice. The intro fills the window. Menus and driving retain their
 4:3 aspect ratio. The Windows archive was cross-compiled on macOS.
 
-The latest Vita build remains 0.0.3 alpha.
+
 
 # Version 0.0.3 alpha
 

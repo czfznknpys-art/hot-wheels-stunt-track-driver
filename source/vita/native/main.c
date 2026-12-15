@@ -270,20 +270,22 @@ int main(void) {
         if(sceCtrlPeekBufferPositive(0,&pad,1)<0){result=3;break;}
         unsigned held=controls(&pad),pressed=held&~previous;
         previous=held;
+        unsigned shortcut=settings_shortcut(pressed,pad.buttons&SCE_CTRL_LTRIGGER,app.page);
         front_input(&held,&pressed);
         int pointer_dirty=rear_input(&held,&pressed);
         air_stick(pad.rx,pad.ry,&held);
         /* Consume launch-button and touchscreen carryover. Both input
            sources have latched their state, so a fresh tap skips normally. */
-        if(tick==0 && app.page==INTRO)pressed=0;
+        if(tick==0 && app.page==INTRO)pressed=shortcut=0;
         unsigned page=tick&1;
         fb.base=(unsigned char *)base+page*PAGE;
         fb.width=fb.pitch=960;
         fb.height=544;
         race_small=0;
-        if(!editing && app.page==TITLE && app.choice==TITLE_SETTINGS &&
-           (pressed&(UI_OK|UI_START)))pressed=UI_SELECT;
-        if(editing || (pressed&UI_SELECT)){
+        if(!editing && !shortcut && app.page==TITLE && !trophy_shelf_open() &&
+           app.choice==TITLE_SETTINGS && (pressed&(UI_OK|UI_SELECT)))shortcut=UI_L;
+        if(!wait_release && (editing || shortcut)){
+            if(shortcut)pressed=shortcut;
 #ifdef RACE_PROFILE
             if(!editing && app.page==DRIVING)settings_opens++;
 #endif
@@ -302,7 +304,7 @@ int main(void) {
             wait_release=1;
         }
         if(wait_release){
-            if(!(pad.buttons&(SCE_CTRL_SELECT|SCE_CTRL_CROSS|SCE_CTRL_CIRCLE)))wait_release=0;
+            if(!(pad.buttons&(SCE_CTRL_SELECT|SCE_CTRL_START|SCE_CTRL_CROSS|SCE_CTRL_CIRCLE)))wait_release=0;
             held=pressed=0;
         }
         if(clear_pages&(1u<<page)){

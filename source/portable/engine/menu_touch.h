@@ -19,7 +19,7 @@ static unsigned menu_tap(App *a,int x,int y){
             return a->choice==TITLE_SETTINGS?UI_SELECT:a->choice==TITLE_TROPHIES?UI_SQUARE:UI_OK;
         }
         if(x<=445)return 0;
-        a->choice=title_order[y<193?0:y<350?1:2];
+        a->choice=title_order[y<205?0:y<350?1:2];
 #else
         if(x>445)a->choice=y<193?1:y<350?2:0;
         else if(back)a->choice=3;
