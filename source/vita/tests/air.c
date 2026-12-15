@@ -11,7 +11,51 @@ static int car_in_air(void){return airborne;}
 #include "../native/front_air.h"
 #include "../native/rear_air.h"
 
+/* Run equivalent gestures through both coordinate systems, including
+   a slower sample just before the finger lifts. */
+static int throw_steps(int front,int distance){
+    memset(&drag_air,0,sizeof drag_air);
+    SceTouchData d={1,{{3,960,675}}};
+    front_air.owner=-1;
+    front_air.count=front_air.active=0;
+    if(front){
+        d.reportNum=0;
+        assert(front_capture(3,320,300,320,300,1));
+    }
+    rear_motion(&d,100000);
+    if(front)front_capture(3,320+distance,300,320,300,1);
+    else d.report[0].x+=3*distance;
+    rear_motion(&d,120000);
+    int peak=-drag_air.roll;
+    assert(peak>0);
+    if(front)front_capture(3,323+distance,300,320,300,1);
+    else d.report[0].x+=9;
+    rear_motion(&d,140000);
+    assert(-drag_air.roll>=peak*2/3);
+    d.reportNum=0;
+    front_contacts(&d);
+    rear_motion(&d,155000);
+    int steps=0;
+    int32_t pitch=0,roll=0;
+    while(drag_air.roll){
+        int before=drag_air.roll;
+        assert(vita_air_step(&pitch,&roll)==1);
+        assert(drag_air.roll>before && drag_air.roll<=0);
+        steps++;
+        assert(steps<100);
+    }
+    assert(roll<0 && pitch==0);
+    return steps;
+}
+
 int main(void){
+    for(int i=0;i<=1;i++){
+        int soft=throw_steps(i,10),medium=throw_steps(i,36),hard=throw_steps(i,96);
+        assert(soft<medium && medium<hard && hard>20);
+    }
+    assert(flick_tail(400,-100,16000)==-100);
+    assert(coast(-700)==-coast(700));
+    memset(&drag_air,0,sizeof drag_air);
     int32_t pitch=0,roll=0;
     SceTouchData d={2,{{1,100,100},{2,400,400}}};
     rear_motion(&d,100000);
@@ -39,7 +83,7 @@ int main(void){
     airborne=0;
     air_stick(255,0,0);
     assert(!vita_air_step(&pitch,&roll));
-    assert(flick_speed(1800,1)==480 && flick_speed(-1800,1)==-480);
+    assert(flick_speed(1800,1)==800 && flick_speed(-1800,1)==-800);
     memset(&drag_air,0,sizeof drag_air);
     airborne=1;
     d=(SceTouchData){1,{{4,1200,800}}};

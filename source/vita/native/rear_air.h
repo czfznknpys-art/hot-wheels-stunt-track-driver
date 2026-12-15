@@ -12,8 +12,25 @@ static int stick_roll,stick_pitch;
 static int flick_speed(int delta,unsigned elapsed){
     if(delta>-6 && delta<6)return 0;
     if(elapsed<8000)elapsed=8000;
-    int speed=delta*38000/(int)elapsed;
-    return speed>480?480:speed< -480?-480:speed;
+    int speed=delta*52000/(int)elapsed;
+    /* Leave room below the 1024-unit scoring quadrant. */
+    return speed>800?800:speed< -800?-800:speed;
+}
+
+/* A finger often slows in the last sample before lift. Follow acceleration
+   and reversals immediately, but ease off over a short trailing window. */
+static int flick_tail(int previous,int speed,unsigned dt){
+    if(previous*speed<0 || speed*speed>=previous*previous || dt>=60000u)return speed;
+    return speed+(previous-speed)*(int)(60000u-dt)/60000;
+}
+
+/* Friction per physics step. Light nudges settle quickly, strong throws
+   retain more of their speed. Always converge to zero without reversing. */
+static int coast(int velocity){
+    int magnitude=velocity<0?-velocity:velocity;
+    int loss=9+magnitude/36;
+    if(magnitude<=loss)return 0;
+    return velocity<0?velocity+loss:velocity-loss;
 }
 
 static void rear_motion(const SceTouchData *data,unsigned now){
@@ -33,12 +50,16 @@ static void rear_motion(const SceTouchData *data,unsigned now){
         else if(!drag_air.tracking || id==drag_air.owner){
             AirContact old=drag_air.points[j];
             int dx=x-old.x,dy=y-old.y;
-            if(drag_air.tracking || dx*dx+dy*dy>=24*24){
+            if(drag_air.tracking || dx*dx+dy*dy>=16*16){
+                int continuing=drag_air.tracking;
                 drag_air.tracking=owner_present=1;
                 drag_air.owner=id;
                 if(dx*dx+dy*dy>=6*6){
-                    drag_air.roll=flick_speed(-dx,now-old.time);
-                    drag_air.pitch=flick_speed(dy,now-old.time);
+                    unsigned dt=now-old.time;
+                    unsigned tail=continuing && !drag_air.caught?
+                                  now-drag_air.last_move:60000u;
+                    drag_air.roll=flick_tail(drag_air.roll,flick_speed(-dx,dt),tail);
+                    drag_air.pitch=flick_tail(drag_air.pitch,flick_speed(dy,dt),tail);
                     drag_air.last_move=now;
                     drag_air.caught=0;
                 }else if(now-drag_air.last_move>55000u){
@@ -94,8 +115,8 @@ unsigned vita_air_step(int32_t *pitch,int32_t *roll){
     *roll+=x;
     *pitch+=y;
     if(!drag_air.tracking){
-        drag_air.roll=drag_air.roll*15/16;
-        drag_air.pitch=drag_air.pitch*15/16;
+        drag_air.roll=coast(drag_air.roll);
+        drag_air.pitch=coast(drag_air.pitch);
     }
     return mask;
 }

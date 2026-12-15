@@ -4,7 +4,7 @@ I wanted to play the original PC game on a PS Vita. That meant figuring out how 
 
 **[Play in the browser](https://stunt-track-driver-web.icynorth17.chatgpt.site)** · [Run the web player locally](source/web/README.md)
 
-[Web releases and changelog](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/tag/web-v0.0.9-alpha) · [Vita releases and changelog](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/tag/vita-v0.0.8-alpha)
+[Web releases and changelog](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/tag/web-v0.0.9-alpha) · [Vita releases and changelog](https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver/releases/tag/vita-v0.0.9-alpha)
 
 **[Install on PS Vita](source/vita/README.md#install)**
 

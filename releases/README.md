@@ -1,3 +1,9 @@
+# Vita 0.0.9 alpha
+
+[Download Vita VPK](STUNT-v0.0.9-alpha.vpk?raw=true) · [Changelog](notes/vita-v0.0.9-alpha.md)
+
+Front and rear flicks now respond sooner and carry more momentum after release. Tap again to catch the car.
+
 # Web 0.0.9 alpha
 
 [Play online](https://stunt-track-driver-web.icynorth17.chatgpt.site) · [Download web ZIP](STUNT-Web-v0.0.9-alpha.zip?raw=true) · [Changelog](notes/web-v0.0.9-alpha.md)
