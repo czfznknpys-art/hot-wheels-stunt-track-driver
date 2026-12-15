@@ -272,8 +272,8 @@ int main(void) {
         previous=held;
         unsigned shortcut=settings_shortcut(pressed,pad.buttons&SCE_CTRL_LTRIGGER,app.page);
         front_input(&held,&pressed);
-        int pointer_dirty=rear_input(&held,&pressed);
-        air_stick(pad.rx,pad.ry,&held);
+        int pointer_dirty=rear_input(&pressed);
+        air_stick(pad.ly,pad.rx,pad.ry);
         /* Consume launch-button and touchscreen carryover. Both input
            sources have latched their state, so a fresh tap skips normally. */
         if(tick==0 && app.page==INTRO)pressed=shortcut=0;

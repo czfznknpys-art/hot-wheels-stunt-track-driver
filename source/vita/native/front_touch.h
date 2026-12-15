@@ -18,34 +18,9 @@ static unsigned drive_zone(int x,int y){
     return 0;
 }
 
-int game_pitch_ready(void);
-enum { AIR_FRONT=1,AIR_BACK=2,AIR_LEFT=4,AIR_RIGHT=8 };
-static unsigned air_hit;
 static int car_in_air(void){
     return app.page==DRIVING && !app.launching && app.race_tick &&
            !app.info[11] && app.info[12]>0;
-}
-
-/* The chase camera uses heading 2048. Negative pitch lowers the nose. */
-
-static void apply_flip(unsigned *held,unsigned direction){
-    *held&=~(UI_UP|UI_DOWN|UI_OK|UI_SQUARE);
-    if(!game_pitch_ready())return;
-    if(direction==AIR_FRONT)*held|=UI_UP;
-    if(direction==AIR_BACK)*held|=UI_DOWN;
-}
-
-/* Both axes may be held together. Touch wins on a shared axis. */
-static void air_stick(int rx,int ry,unsigned *held){
-    if(!config.stick || editing || !car_in_air())return;
-    if(!(air_hit&(AIR_FRONT|AIR_BACK))){
-        if(ry<64)apply_flip(held,AIR_FRONT);
-        else if(ry>192)apply_flip(held,AIR_BACK);
-    }
-    if(!(air_hit&(AIR_LEFT|AIR_RIGHT))){
-        if(rx<64)*held=(*held&~UI_R)|UI_L;
-        else if(rx>192)*held=(*held&~UI_L)|UI_R;
-    }
 }
 
 static void front_input(unsigned *held,unsigned *pressed){

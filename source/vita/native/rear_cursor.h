@@ -74,11 +74,10 @@ static int cursor_sample(const SceTouchData *data,unsigned now,unsigned *pressed
 
 #include "rear_air.h"
 
-static int rear_input(unsigned *held,unsigned *pressed){
+static int rear_input(unsigned *pressed){
     static int context=-1;
     int driving=config.air && !editing && app.page==DRIVING;
     int active=driving || (config.rear && cursor.ready && cursor_menu());
-    air_hit=0;
     if(!driving || !car_in_air())memset(&drag_air,0,sizeof drag_air);
     int page=editing?-2:(int)app.page;
     if(context!=page || *pressed){
@@ -97,7 +96,7 @@ static int rear_input(unsigned *held,unsigned *pressed){
         return 0;
     }
     if(driving){
-        if(car_in_air())rear_motion(&data,(unsigned)sceKernelGetSystemTimeWide(),held);
+        if(car_in_air())rear_motion(&data,(unsigned)sceKernelGetSystemTimeWide());
         return 0;
     }
     return cursor_sample(&data,(unsigned)sceKernelGetSystemTimeWide(),pressed);

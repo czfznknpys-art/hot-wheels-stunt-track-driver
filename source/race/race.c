@@ -508,6 +508,13 @@ void race_orient(Race *s) {
             race_set_flag(s);
         if (s->air_frames == 2) race_reset(s);
         if (s->air_frames > 0) {
+#ifdef __vita__
+            extern unsigned vita_air_step(int32_t *,int32_t *);
+            unsigned axes=vita_air_step(&s->pitch,&s->roll);
+            if (axes & 2) s->rate=0;
+            else if (s->roll_first || s->flag_7458) race_pitch(s);
+            if (!(axes & 1) && (!s->roll_first || s->flag_7458)) race_roll(s);
+#else
             if (s->roll_first) {
                 if (s->flag_7458) race_roll(s);
                 race_pitch(s);
@@ -515,6 +522,7 @@ void race_orient(Race *s) {
                 if (s->flag_7458) race_pitch(s);
                 race_roll(s);
             }
+#endif
             race_sample(s);
         }
         return;

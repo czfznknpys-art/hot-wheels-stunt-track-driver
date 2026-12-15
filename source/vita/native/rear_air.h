@@ -1,45 +1,97 @@
 #pragma once
-
-/* Anchor each finger separately so a resting grip does not block a swipe.
-   Lock to the first finger that moves beyond the dead zone. */
-typedef struct { int id,x,y; } AirContact;
+/* Rear contacts are sampled at display rate. Rotation advances only when
+   the game advances physics, in 4096 units per turn. */
+typedef struct { int id,x,y; unsigned time; } AirContact;
 static struct {
     AirContact points[SCE_TOUCH_MAX_REPORT];
-    unsigned count,direction,last_move;
-    int owner;
+    unsigned count,last_move;
+    int owner,tracking,roll,pitch,caught;
 } drag_air;
+static int stick_roll,stick_pitch;
 
-static unsigned drag_axis(int delta,unsigned neg,unsigned pos){
-    int limit=(drag_air.direction&(neg|pos))?32:64;
-    return delta<=-limit?neg:delta>=limit?pos:0;
+static int flick_speed(int delta,unsigned elapsed){
+    if(delta>-6 && delta<6)return 0;
+    if(elapsed<8000)elapsed=8000;
+    int speed=delta*38000/(int)elapsed;
+    return speed>480?480:speed< -480?-480:speed;
 }
 
-static void rear_motion(const SceTouchData *data,unsigned now,unsigned *held){
+static void rear_motion(const SceTouchData *data,unsigned now){
     AirContact next[SCE_TOUCH_MAX_REPORT];
-    unsigned count=0,dir=0;
-    int found=0;
+    unsigned count=0;
+    int owner_present=0,new_contact=0;
     for(unsigned i=0;i<data->reportNum && i<SCE_TOUCH_MAX_REPORT;i++){
         int id=data->report[i].id,x=data->report[i].x,y=data->report[i].y;
-        AirContact origin={id,x,y};
-        for(unsigned j=0;j<drag_air.count;j++)
-            if(drag_air.points[j].id==id){origin=drag_air.points[j];break;}
-        if(!found && (!drag_air.direction || id==drag_air.owner)){
-            dir=drag_axis(x-origin.x,AIR_LEFT,AIR_RIGHT) |
-                drag_axis(y-origin.y,AIR_FRONT,AIR_BACK);
-            if(dir || drag_air.direction){
-                found=1;
+        AirContact p={id,x,y,now};
+        unsigned j=0;
+        while(j<drag_air.count && drag_air.points[j].id!=id)j++;
+        if(j==drag_air.count)new_contact=1;
+        else if(!drag_air.tracking || id==drag_air.owner){
+            AirContact old=drag_air.points[j];
+            int dx=x-old.x,dy=y-old.y;
+            if(drag_air.tracking || dx*dx+dy*dy>=24*24){
+                drag_air.tracking=owner_present=1;
                 drag_air.owner=id;
-            }
-        }else origin=(AirContact){id,x,y};
-        next[count++]=origin;
+                if(dx*dx+dy*dy>=6*6){
+                    drag_air.roll=flick_speed(-dx,now-old.time);
+                    drag_air.pitch=flick_speed(dy,now-old.time);
+                    drag_air.last_move=now;
+                    drag_air.caught=0;
+                }else if(now-drag_air.last_move>55000u){
+                    drag_air.pitch=drag_air.roll=0;
+                    drag_air.caught=1;
+                }
+            }else if(now-old.time<80000u)p=old;
+        }
+        next[count++]=p;
+    }
+    if(!owner_present){
+        drag_air.tracking=0;
+        if(new_contact && (drag_air.pitch || drag_air.roll)){
+            drag_air.roll=drag_air.pitch=0;
+            drag_air.caught=1;
+        }
     }
     memcpy(drag_air.points,next,count*sizeof *next);
     drag_air.count=count;
-    /* A quick flick must last through the throttle-release frame. */
-    if(found)drag_air.last_move=now;
-    else if(!count && now-drag_air.last_move<100000u)dir=drag_air.direction;
-    drag_air.direction=air_hit=dir;
-    if(dir&(AIR_FRONT|AIR_BACK))apply_flip(held,dir&(AIR_FRONT|AIR_BACK));
-    if(dir&AIR_LEFT)*held=(*held&~UI_R)|UI_L;
-    if(dir&AIR_RIGHT)*held=(*held&~UI_L)|UI_R;
+}
+
+static int stick_speed(int value){
+    int d=value-128;
+    if(d>30)return (d-30)*2;
+    if(d< -30)return (d+30)*2;
+    return 0;
+}
+
+static void air_stick(int ly,int rx,int ry){
+    stick_roll=stick_pitch=0;
+    if(!config.stick || editing || !car_in_air())return;
+    stick_roll=-stick_speed(rx);
+    stick_pitch=stick_speed(ry);
+    if(!stick_pitch)stick_pitch=stick_speed(ly);
+    /* A deliberate stick input takes over coasting on that axis. */
+    if(!drag_air.tracking){
+        if(stick_roll || stick_pitch)drag_air.caught=0;
+        if(stick_roll)drag_air.roll=0;
+        if(stick_pitch)drag_air.pitch=0;
+    }
+}
+
+/* Return a mask so the digital controls still work on unused axes. */
+unsigned vita_air_step(int32_t *pitch,int32_t *roll){
+    int x=drag_air.roll?drag_air.roll:stick_roll;
+    int y=drag_air.pitch?drag_air.pitch:stick_pitch;
+    unsigned mask=(x?1u:0u)|(y?2u:0u);
+    if(drag_air.caught){
+        mask=3;
+        if(!drag_air.count)drag_air.caught=0;
+        x=y=0;
+    }
+    *roll+=x;
+    *pitch+=y;
+    if(!drag_air.tracking){
+        drag_air.roll=drag_air.roll*15/16;
+        drag_air.pitch=drag_air.pitch*15/16;
+    }
+    return mask;
 }

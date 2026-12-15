@@ -1,4 +1,5 @@
 #include "prompts.h"
+#include "credit.h"
 #include "difficulty.h"
 #include "../../stream/live.h"
 #include "../../tuning/tuning.h"
@@ -8,6 +9,26 @@
 #define WHITE 0xfffefaf8u
 #define NAVY 0xff271308u
 #define RED 0xff1426cbu
+
+/* Continue the disc artwork's name and role columns at x=214 and 316. */
+static void port_credit(void)
+{
+    for (int pass=0; pass<2; ++pass) {
+        int shift=pass?0:2;
+        for (int y=0; y<14; ++y) for (int x=0; x<300; ++x) {
+            unsigned a=(credit_ink[y][x/2] >> ((x&1)?0:4)) & 15;
+            if (!a) continue;
+            if (!pass) a=a*2/3;
+            uint32_t *pixel=&canvas[(y+390+shift)*640+213+x+shift];
+            unsigned color=0xff000000u;
+            for (int bit=0; bit<24; bit+=8) {
+                unsigned bg=(*pixel>>bit)&255;
+                color|=((bg*(15-a)+(pass?255:24)*a)/15)<<bit;
+            }
+            *pixel=color;
+        }
+    }
+}
 
 static const char *const course_name[] = {
     "HOUSE", "TOYS", "ATRIUM", "ATTIC", "SAND", "BASEMENT", "WIRE"
@@ -334,6 +355,7 @@ void draw_menu(const App *a)
     case VICTORY: victory(a); break;
     case CREDITS:
         background("CREDITS");
+        port_credit();
         label(PROMPT_BACK, 320, 449, 1);
         break;
     default: return;

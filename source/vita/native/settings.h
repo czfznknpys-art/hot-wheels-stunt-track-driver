@@ -117,9 +117,9 @@ static void settings_draw(uint32_t *dst){
     static const char *labels[]={"OFF","GAS / PITCH","BRAKE / PITCH","STEER LEFT","STEER RIGHT","ROLL LEFT","ROLL RIGHT"};
     static const char *hints[]={"LEFT / RIGHT TO CHANGE SCREEN SIZE",
         "APPLIES AT THE NEXT RACE OR RESTART",
-        "REAR PAD   UP FRONT   DOWN BACK   L/R ROLL",
+        "FLICK TO SPIN   TAP AGAIN TO CATCH",
         "REAR PAD   SLIDE TO MOVE   TAP TO CLICK",
-        "RIGHT STICK   UP FRONT   DOWN BACK   L/R ROLL"};
+        "BOTH STICKS PITCH   RIGHT STICK ROLLS"};
     unsigned first=row<BUTTON_ROW?0:BUTTON_ROW;
     unsigned end=first?TOTAL_ROWS:BUTTON_ROW;
     const unsigned gold=0xff26e9ff,white=0xffffffff;

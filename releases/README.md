@@ -1,3 +1,9 @@
+# Vita 0.0.7 alpha
+
+[Download Vita VPK](STUNT-v0.0.7-alpha.vpk?raw=true) · [Controls](../source/vita/README.md#settings-and-controls)
+
+Vita 01.07 adds rear touch flicks with momentum, tap to catch, proportional airborne stick control and a decompilation credit. Enable Air Touch and Air Stick in Settings. Back up saves before installing.
+
 # Web 0.0.7 alpha
 
 [Download web build](STUNT-Web-v0.0.7-alpha.zip?raw=true) · [Launcher instructions](../source/web/README.md)
