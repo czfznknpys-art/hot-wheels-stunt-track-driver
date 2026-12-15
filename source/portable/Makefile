@@ -25,7 +25,7 @@ wasm:
 	    -sINITIAL_MEMORY=67108864 -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=4194304 \
 	    -lworkerfs.js -o $(OUT)/browser/game.js
 browser: wasm
-	cp web/browser/index.html web/browser/worker.js $(OUT)/browser/
+	cp web/browser/index.html web/browser/worker.js web/browser/layout.js web/browser/layout.css $(OUT)/browser/
 
 .PHONY: replay wasm-replay
 replay: $(OUT)/libstunt.a

@@ -43,7 +43,7 @@ compare: $(OUT)/stunt.elf
 stage: $(OUT)/stunt.self
 	mkdir -p $(OUT)/ux0/app/STNT00001/sce_sys
 	cp $(OUT)/stunt.self $(OUT)/ux0/app/STNT00001/eboot.bin
-	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=STNT00001 -s APP_VER=01.05 -s STITLE="Hot Wheels: Stunt Track Driver" "Hot Wheels: Stunt Track Driver" $(OUT)/ux0/app/STNT00001/sce_sys/param.sfo
+	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=STNT00001 -s APP_VER=01.06 -s STITLE="Hot Wheels: Stunt Track Driver" "Hot Wheels: Stunt Track Driver" $(OUT)/ux0/app/STNT00001/sce_sys/param.sfo
 
 .PHONY: package replay extended
 package: stage

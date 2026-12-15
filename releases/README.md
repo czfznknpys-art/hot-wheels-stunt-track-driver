@@ -1,3 +1,11 @@
+# Vita and web 0.0.6 alpha
+
+[Download Vita VPK](STUNT-v0.0.6-alpha.vpk?raw=true) · [Download web build](STUNT-Web-v0.0.6-alpha.zip?raw=true)
+
+Vita 01.06 restores the original car icon, LiveArea background and startup artwork. The title stays Hot Wheels: Stunt Track Driver and the app ID stays STNT00001. Back up your saves before updating with VitaShell.
+
+For web, extract the ZIP and serve its contents over HTTP. Select your prepared game folder in the browser. See [keyboard and folded screen controls](../source/web/README.md#controls-and-screen-layout). Neither package includes disc data.
+
 # Vita 0.0.5 alpha
 
 [Download VPK](STUNT-v0.0.5-alpha.vpk?raw=true) · [Controls](../source/vita/README.md#settings-and-controls)

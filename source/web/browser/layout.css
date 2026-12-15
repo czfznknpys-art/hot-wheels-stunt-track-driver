@@ -1,0 +1,49 @@
+#layoutTools{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px auto 0;color:#d7e7ff;font:600 12px system-ui}
+#layout{color:white;background:#14295b;border:1px solid #849ccc;border-radius:7px;padding:7px;font:inherit;min-height:36px}
+#layoutStatus{font-weight:500}
+#navigation{display:none}
+main>#layoutTools{margin:0;grid-column:1/-1}
+html[data-layout=keyboard] main .pad{display:none}
+html[data-layout=keyboard] main{width:min(96vw,calc((100dvh - 166px)*4/3),1100px);display:flex;flex-direction:column;gap:8px}
+html[data-layout=keyboard] main canvas{width:100%;height:auto}
+html[data-layout=keyboard] footer{display:flex;margin:0}
+html[data-layout=keyboard] body.racing .menu-help,html[data-layout=keyboard] body:not(.racing) .drive-help{display:none}
+html[data-layout=keyboard] main header{width:100%;margin:0}
+html[data-layout=touch] body:not(.racing) main{flex-direction:column}
+html[data-layout=touch] body:not(.racing) canvas{max-height:calc(100% - 52px)}
+html[data-layout=touch] body.racing #layoutTools{display:none}
+@media (vertical-viewport-segments:2){
+ :root{--screen-end:env(viewport-segment-bottom 0 0,50dvh);--deck-start:env(viewport-segment-top 0 1,50dvh)}
+}
+html[data-layout=folded] body{padding:0;min-height:0;height:100dvh;overflow:hidden;overscroll-behavior:none}
+html[data-layout=folded] #loader{position:absolute;top:calc(var(--deck-start,50dvh) + 6px);max-height:calc(100dvh - var(--deck-start,50dvh) - 12px - env(safe-area-inset-bottom));padding:12px}
+html[data-layout=folded] #loader p{margin:6px 0}
+html[data-layout=folded] main{
+ --edge:max(10px,env(safe-area-inset-left),env(safe-area-inset-right));
+ position:fixed;inset:0;display:grid;width:100%;height:100dvh;max-width:none;padding:0;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-rows:var(--screen-end,50dvh) max(0px,calc(var(--deck-start,50dvh) - var(--screen-end,50dvh))) 54px minmax(0,1fr);
+ gap:0;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+html[data-layout=folded] main canvas{
+ grid-area:1/1/2/-1;width:100%;height:100%;min-height:0;max-width:none;max-height:none;
+ padding:env(safe-area-inset-top) var(--edge) 0;object-fit:contain;outline:none;box-shadow:none;background:#030818;
+}
+html[data-layout=folded] main #layoutTools{grid-area:3/1/4/-1;justify-self:center;align-self:center}
+html[data-layout=folded] body.racing #layoutTools{grid-column:1;justify-self:start;margin-left:var(--edge)}
+html[data-layout=folded] body.racing #layoutStatus,html[data-layout=folded] :is(footer,#status,#full){display:none}
+html[data-layout=folded] body.racing header{
+ grid-area:3/2/4/-1;display:flex;justify-self:end;align-self:center;gap:6px;margin:0 var(--edge) 0 0;
+}
+html[data-layout=folded] header .tools{display:flex;gap:6px}
+html[data-layout=folded] header button{min-height:38px;padding:3px 7px;font-size:12px}
+html[data-layout=folded] body.racing .pad,html[data-layout=folded] body:not(.racing) #navigation{
+ display:grid;grid-area:4/1/5/2;align-self:stretch;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-rows:minmax(0,2fr) minmax(0,3fr);gap:10px;padding:6px 6px max(12px,env(safe-area-inset-bottom)) var(--edge);
+}
+html[data-layout=folded] body.racing .pad.right{grid-column:2;padding-left:6px;padding-right:var(--edge)}
+html[data-layout=folded] .rolls{gap:10px}
+html[data-layout=folded] main :is(.pad,#navigation) button{border-radius:14px;min-width:0;min-height:0;padding:2px;font-size:clamp(12px,2.5vw,20px);line-height:1.1}
+html[data-layout=folded] body:not(.racing) #navigation{grid-column:1/-1;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));padding-right:var(--edge)}
+#navigation button[data-k=enter]{background:#ffcf26;color:#161f43;text-shadow:none}
+html[data-layout=folded] body[data-mode=intro]:after{bottom:auto;top:calc(var(--screen-end,50dvh) - 42px)}

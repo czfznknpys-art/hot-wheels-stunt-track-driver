@@ -147,6 +147,8 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
 #loadMessage{font-size:13px;color:#ffe479;overflow-wrap:anywhere}
 #loadMessage:empty{display:none}
 </style>
+<link rel="stylesheet" href="layout.css">
+<script src="layout.js"></script>
 <body>
 <section id="loader" aria-labelledby="heading">
  <h1 id="heading">Stunt Track Driver</h1>
@@ -155,6 +157,14 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
  <button id="choose" type="button">Choose game folder</button>
  <p id="loadMessage" role="status" aria-live="polite"></p>
  <p><small>Game files stay on this device.</small></p>
+ <div id="layoutTools">
+  <select id="layout" aria-label="Screen layout">
+   <option value="auto">Auto layout</option>
+   <option value="folded">Folded</option>
+   <option value="standard">Standard</option>
+  </select>
+  <span id="layoutStatus" aria-live="polite"></span>
+ </div>
 </section>
 <main hidden>
 <header>
@@ -169,8 +179,8 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
   <button class="roll" data-k="x" aria-label="Roll right">Roll ↷</button>
  </div>
  
- <button class="steer" data-k="right" aria-label="Left"><i></i></button>
- <button class="steer" data-k="left" aria-label="Right"><i></i></button>
+ <button class="steer" data-k="left" aria-label="Left"><i></i></button>
+ <button class="steer" data-k="right" aria-label="Right"><i></i></button>
 </div>
 <div class="pad right">
  <button class="flip" data-k="front">Front<br>flip</button>
@@ -178,8 +188,18 @@ body.airborne .pad .flip,body.airborne .rolls button{border-color:#ffdc42 #cd741
  <button class="pedal" id="brake" data-k="down"><span>▼</span><strong>BRAKE</strong></button>
  <button class="pedal" id="gas" data-k="up"><span>▲</span><strong>GAS</strong></button>
 </div>
+<nav id="navigation" aria-label="Menu controls">
+ <button data-k="left" aria-label="Previous">◀</button>
+ <button data-k="up" aria-label="Up">▲</button>
+ <button data-k="down" aria-label="Down">▼</button>
+ <button data-k="right" aria-label="Next">▶</button>
+ <button data-k="menu-back">Back</button>
+ <button data-k="z" id="undo">Undo</button>
+ <button data-k="space" id="start">Start</button>
+ <button data-k="enter" id="confirm">Select</button>
+</nav>
 <footer class="menu-help"><span>Click an icon to choose</span><span><b>Arrows</b> Navigate</span><span><b>Enter</b> Confirm</span><span><b>Esc</b> Back</span></footer>
-<footer class="drive-help"><span><b>↑ ↓</b> Gas / brake / pitch</span><span><b>← →</b> Steer</span><span><b>Z X</b> Roll</span><span><b>Esc</b> Pause</span><span><b>R</b> Restart</span><span><b>M</b> Sound</span></footer>
+<footer class="drive-help"><span><b>↑ ↓ / W S</b> Gas / brake / pitch</span><span><b>← → / A D</b> Steer</span><span><b>Z X</b> Roll</span><span><b>Esc</b> Pause</span><span><b>R</b> Restart</span><span><b>M</b> Sound</span></footer>
 </main>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),statusEl=document.querySelector('#status')
@@ -208,6 +228,9 @@ function setPage({page,flags,choice,course}){
  if(next!==mode){
   if(next==="pause")stopAudio()
   clearKeys()
+  document.querySelector('#undo').disabled=next!=='editor'
+  document.querySelector('#start').textContent=next==='editor'?'Save / race':'Start'
+  document.querySelector('#confirm').textContent=next==='editor'?'Add':next==='intro'?'Skip':'Select'
   menuHint.textContent=hints[next]||'Click to select'
  }
  mode=next
@@ -227,6 +250,7 @@ function awaken(){
   if(audio.state!=='running')audio.resume().catch(()=>{})
  }catch{}
 }
+const layoutTools=document.querySelector('#layoutTools')
 function send(k){if(!game.hidden)worker?.postMessage(k)}
 function release(id){
  const k=down.get(id)
@@ -234,7 +258,7 @@ function release(id){
  down.delete(id)
  if(!Array.from(down.values()).includes(k)){
   send('-'+k)
-  document.querySelector('[data-k="'+k+'"]')?.classList.remove('held')
+  document.querySelectorAll('[data-k="'+k+'"]').forEach(b=>b.classList.remove('held'))
  }
 }
 function press(id,k){
@@ -242,12 +266,13 @@ function press(id,k){
  release(id)
  if(!Array.from(down.values()).includes(k)){
   send(k)
-  document.querySelector('[data-k="'+k+'"]')?.classList.add('held')
+  document.querySelectorAll('[data-k="'+k+'"]').forEach(b=>b.classList.add('held'))
  }
  down.set(id,k)
 }
 let pausePointer=null
 function clearKeys(){pausePointer=null;for(const id of down.keys())release(id)}
+setupLayout(clearKeys)
 function blurGame(){clearKeys();stopAudio();send('blur')}
 // Each output packet contains one interleaved stereo block at 48 kHz.
 function playSamples(block){
@@ -277,6 +302,7 @@ function showFrame(data){
  }
  setPage(data)
  if(game.hidden){
+  game.append(layoutTools)
   loader.hidden=true
   game.hidden=false
   statusEl.className='ok'
@@ -290,6 +316,7 @@ function fail(message){
  clearKeys()
  stopAudio()
  game.hidden=true
+ loader.append(layoutTools)
  loader.hidden=false
  choose.disabled=false
  choose.textContent='Choose game folder'
@@ -305,7 +332,7 @@ function launch(files){
  choose.textContent='Loading…'
  loadMessage.textContent='Opening game files…'
  try{
-  const current=worker=new Worker('worker.js?v=2')
+  const current=worker=new Worker('worker.js?v=5')
   current.onerror=e=>{
    if(worker===current)fail(e.message || 'Could not start the game worker.')
   }
@@ -350,7 +377,7 @@ if(location.protocol==='file:'){
 }
 function key(e){return e.key.toLowerCase().replace('arrow','').replace(' ','space')}
 onkeydown=e=>{
- if(game.hidden||e.ctrlKey||e.altKey||e.metaKey)return
+ if(game.hidden||e.target.matches?.("select")||e.ctrlKey||e.altKey||e.metaKey)return
  const k=key(e)
  if(!['up','down','left','right','enter','escape','space','q','e','w','s','a','d','z','x','r','p','m'].includes(k))return
  e.preventDefault()
@@ -389,7 +416,7 @@ for(const b of document.querySelectorAll('[data-k]:not([data-k="escape"])')){
  b.onpointermove=e=>{
   if(!down.has(e.pointerId))return
   const group=slideGroups.find(g=>g.includes(b.dataset.k))
-  if(!group)return
+  if(!group||b.closest("nav"))return
   const next=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k]')?.dataset.k
   if(group.includes(next) || (mode==='drive' && ['left','right','z','x'].includes(next) && !group.includes('up')))press(e.pointerId,next)
  }
@@ -411,8 +438,10 @@ canvas.onpointerdown=e=>{
  awaken()
  if(e.button!==0)return
  e.preventDefault()
- const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/640,r.height/480)
- const x=Math.floor((e.clientX-r.left-r.width/2)/scale+320),y=Math.floor((e.clientY-r.top-r.height/2)/scale+240)
+ const r=canvas.getBoundingClientRect(),css=getComputedStyle(canvas)
+ const top=parseFloat(css.paddingTop),side=parseFloat(css.paddingLeft)
+ const scale=Math.min((r.width-2*side)/640,(r.height-top)/480)
+ const x=Math.floor((e.clientX-r.left-r.width/2)/scale+320),y=Math.floor((e.clientY-r.top-(r.height+top)/2)/scale+240)
  if(x>=0&&y>=0&&x<640&&y<480)send('tap '+x+' '+y)
 }
 sound.onclick=()=>{awaken();muted=!muted;if(muted)stopAudio();sound.textContent=muted?'Muted':'Sound';sound.setAttribute('aria-pressed',String(!muted))}

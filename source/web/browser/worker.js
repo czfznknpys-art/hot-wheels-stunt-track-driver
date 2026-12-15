@@ -1,9 +1,9 @@
 'use strict'
-importScripts('game.js?v=2')
+importScripts('game.js?v=5')
 let engine, db, profile, previous, pending=0, page=10, due, stopped=false
 const held=new Set(), pulses=new Set(), events=[]
 const keys={up:1,w:1,front:4096,down:2,s:2,back:8192,left:4,a:4,right:8,d:8,
- enter:16,escape:32,p:64,space:64,z:256,q:256,x:512,e:512,r:0}
+ enter:16,'menu-back':32,escape:32,p:64,space:64,z:256,q:256,x:512,e:512,r:0}
 const drive=new Set('left right up down w a s d z x q e front back'.split(' '))
 const saveDir='/game/SAVES/'
 const mutable=/^(PROFILE[01]\.VIT|TRACK[0-3]\.(VIT|BAK))$/
