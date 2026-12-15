@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parent
 build=tempfile.TemporaryDirectory()
-subprocess.run(['make','-C',str(ROOT.parent/'vita'),'OUT='+build.name,'web'],check=True)
+subprocess.run(['make','-C',str(ROOT),'OUT='+build.name,'web'],check=True)
 lib=C.CDLL(build.name+'/web.so')
 lib.web_open.argtypes=[C.c_char_p]
 lib.web_tick.argtypes=[C.c_int]*5

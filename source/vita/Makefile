@@ -57,8 +57,3 @@ replay: $(OUT)/libstunt.a
 	$(CC_ARM) $(CFLAGS) $(ARMFLAGS) -DVITA_TEST $(TEST_FLAGS) -Inative -Wl,-q $(TEST_SOURCE) -Wl,--whole-archive $< -Wl,--no-whole-archive -lm -lSceCtrl_stub -lSceDisplay_stub -lSceAudio_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -o $(OUT)/replay.elf
 	$(VITASDK)/bin/vita-elf-create $(OUT)/replay.elf $(OUT)/replay.velf
 	$(VITASDK)/bin/vita-make-fself $(OUT)/replay.velf $(OUT)/replay.self
-
-.PHONY: web
-web:
-	@mkdir -p $(OUT)
-	$(CC) $(CFLAGS) -fPIC -shared -Inative $(addprefix ../,$(COMMON)) ../desktop/web/web.c -Wl,-z,defs -lm -o $(OUT)/web.so

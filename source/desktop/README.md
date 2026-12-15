@@ -31,10 +31,10 @@ From source/desktop on Linux with Python 3.12 and a C11 compiler installed, run 
     .venv/bin/python -m pip install pygame-ce==2.5.8 pycdlib==1.23.0
     .venv/bin/python drive.py "/path/to/disc.iso"
 
-The source launcher compiles the game modules into a temporary shared library. An optional single-player web frontend streams frames and stereo audio and relays input. It requires the ISO, an access-controlled network and a WebSocket-capable browser. It has no separate authentication. A new connection takes over the active game. The hosted preview uses the cloud workspace's private preview access.
+The source launcher compiles the game modules into a temporary shared library. An optional single-player web frontend streams frames and stereo audio and relays input. It requires a prepared STUNT folder, an access-controlled network and a WebSocket-capable browser. It has no separate authentication. A new connection takes over the active game. The hosted preview uses the cloud workspace's private preview access.
 
     .venv/bin/python -m pip install aiohttp Pillow
-    .venv/bin/python server.py "/path/to/disc.iso"
+    .venv/bin/python ../web/server.py /path/to/STUNT
 
 ## Scope
 

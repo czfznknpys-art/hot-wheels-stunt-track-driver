@@ -5,7 +5,7 @@ This server runs the same native game library as the Vita app. It serves one pla
 From the kit root on Linux with Python 3.12, make and a C compiler, prepare a separate STUNT folder according to source/vita/README.md. Then run
 
     python3 -m pip install aiohttp Pillow
-    HOST=127.0.0.1 python3 source/desktop/server.py STUNT
+    HOST=127.0.0.1 python3 source/web/server.py STUNT
 
 Open http://127.0.0.1:3000/ on that computer. For a managed cloud preview set HOST=0.0.0.0. The server compiles the library into a temporary directory. All saves go under STUNT/SAVES on the server. Keep the folder when upgrading. Old Quick Race session times were in memory only.
 

@@ -18,14 +18,14 @@ sdl: $(OUT)/libstunt.a
 	$(CC) $(FLAGS) $(SDL_CFLAGS) portable/sdl/main.c $< $(SDL_LIBS) -lm -o $(OUT)/stunt
 wasm:
 	@mkdir -p $(OUT)/browser
-	emcc $(FLAGS) $(COMMON) desktop/web/web.c portable/browser/video.c -lm \
+	emcc $(FLAGS) $(COMMON) web/browser/web.c web/browser/video.c -lm \
 	    -sMODULARIZE -sEXPORT_NAME=createStunt -sENVIRONMENT=worker \
 	    -sEXPORTED_FUNCTIONS=_browser_open,_web_tick,_web_audio,_web_rgba \
 	    -sEXPORTED_RUNTIME_METHODS=FS,WORKERFS,HEAPU8 \
 	    -sINITIAL_MEMORY=67108864 -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=4194304 \
 	    -lworkerfs.js -o $(OUT)/browser/game.js
 browser: wasm
-	cp portable/browser/index.html portable/browser/worker.js $(OUT)/browser/
+	cp web/browser/index.html web/browser/worker.js $(OUT)/browser/
 
 .PHONY: replay wasm-replay
 replay: $(OUT)/libstunt.a

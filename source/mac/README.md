@@ -1,0 +1,28 @@
+# Build on macOS
+
+You can use the same SDL2 target as the Linux build to compile a native Mac executable. I haven't tested this on a Mac yet.
+
+Open Terminal and run `xcode-select --install` if you don't already have Apple's Command Line Tools. Once the installer finishes, install [Homebrew](https://brew.sh/) if you need it, then grab the build tools.
+
+```sh
+brew install make pkgconf sdl2 python
+```
+
+If you've already downloaded the source, open the repo folder in Terminal and skip the first two commands below. Keep the project in a path without spaces so Make can find the files.
+
+```sh
+git clone https://github.com/czfznknpys-art/hot-wheels-stunt-track-driver.git
+cd hot-wheels-stunt-track-driver
+gmake -j4 mac
+```
+
+Homebrew calls GNU Make `gmake`. Run that last command again whenever you change the C code. It builds `build/mac/stunt`, which you launch from Terminal.
+
+If the build can't find `SDL.h`, point `pkg-config` at Homebrew's SDL2 installation and try again.
+
+```sh
+export PKG_CONFIG_PATH="$(brew --prefix sdl2)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+gmake -j4 mac
+```
+
+Once you've [prepared the game data](../../README.md#get-the-files-from-your-disc), run `./build/mac/stunt "$PWD/STUNT"` from the repo root.
